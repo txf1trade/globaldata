@@ -17,12 +17,20 @@
    "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5WVTdMNmV4WmpqLThOQTBBWklQSkgzRnR5ejRCSEt3VjQtYWxLSFBhQWlJX2xxdkZ5N1J4NEotai1WbjJUYWw5QjBXM21LZXc?oc=5"
   },
   {
-   "id": "n7",
+   "id": "n5",
    "date": "2026-11-27",
    "topic": "聯準會",
-   "title": "美股下跌可能阻止不了 Fed 於12月再度升息",
-   "source_name": "經濟日報",
-   "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1PdTNYcTBEQXI0U1hGVTZkeUprenRVclEwczNmODZkOURja2VFQjRkUFBvdTVTeS1saF9fT2Yta01HcVlvUFN5SThsazI0WkNkMUdSQkcyaF9oYk9I0gFiQVVfeXFMUEQtbnExbXN0ZnlEcE9iTS1kTmdDbnRUS2dCTl9rU3VRSzQ1Q2ZzU21Fb1lHcFRoRmFYVjZjYTNqX29HVEtUd3BxZjYzM0NtZXI4Y1FfNVlGTkZTSjlWbzJBbVE?oc=5"
+   "title": "第一金法說2》估聯準會12月、明年3月各升息1碼 台灣央行按兵不動...「這情況」才跟進",
+   "source_name": "Yahoo股市",
+   "source_url": "https://news.google.com/rss/articles/CBMihwRBVV95cUxNRzRmdkRsSGJTZ2M4OFMzaHM4cHJCVmkyQlFvQWg5WG9MSHhnRWVlU1BaR1RhRTRJTnZibVA5OGRMSVNwU3VIOVFZV0dyM1lYS2VXaXJmU1dWVHdlcmxwNTNqLV9LdUVlS1FNejc5ajUxVGJsMGx5SWZlc0M0RzFxUm01NmhnWjdSVUJGcnJUN3B2WHVkVXV1akpEcnVDS3VtcFJ4WWluLWhBU0ZmT1RWRXZreEZLbkVZbHBaVWFjQWhkNHNhU0pWT2g0eC1HOXM3eFk4MEkzMGtFNjVKZ2M4dndXaWlyV084WHludWNxYlVRSXVCTkU2Slduc1JHdHFnVnAtdlVIZTZoZExpX2J0a2hsbUJwVWxiY2JVejlscDdYak9DN0xCUm1pRFJ4NjNBWUUzU0xrRk1YZGVXRHFJR1I0ZVg4bW91ZDhhSXlIVjZyZjNCMnFSbDRtUGlSXzVGUDhIM3NPMEo1RnFrVFVoeUdYby1NdEpfRmFCV2NGaEFLX014d0ZwR2dfV2JUS0w2Rmhub1ZhejV2Q2VxTUwzT01KbzdOVFBzaXg5QjEwbVNXamFHZ3RSNlhpNGU3NzlBVUZIN283V1pxVW10d2dJZncxT3kwTGtkNW1DencyNDlkNjBHQ2l4bFFsWk43UzBsVUJaWThMcW1RRHBPbnFzT0Z5QUFMMlk?oc=5"
+  },
+  {
+   "id": "n8",
+   "date": "2026-11-27",
+   "topic": "聯準會",
+   "title": "〈第一金法說〉央行年底升息？一銀估台灣按兵不動 惟Fed明年Q1前有望升息2次",
+   "source_name": "TradingView",
+   "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1xMWQtMjJCcXFoX00xS243Mk9JWTdwMEFtNzVDMGZUNk1tWndPUVBvUDZDTVdVX2JobmdLbnBVekJ4UnNyS3c2aDJ3TUVWN2FiMXZhUnBPWl81clFzUnZJNlk3TXk?oc=5"
   },
   {
    "id": "n9",
@@ -39,6 +47,14 @@
    "title": "亞股反彈壓抑避險需求 美國公債殖利率隨之攀升",
    "source_name": "鉅亨網",
    "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBzTGRIdS1aSlJtcUgtOG9NdkVyX0lVX0dfUHpGcVJOY2R2cGVRQzdVNEpKVlI0bjhBNGF5YVVZdkFUYlN3MjV4dDl6MkE2QWs?oc=5"
+  },
+  {
+   "id": "n20",
+   "date": "2026-11-27",
+   "topic": "台股",
+   "title": "外資20天狂賣1.2兆不是真撤退！MSCI權重飆29.01%創高：這類股已先吹反攻號| 股市要聞| 股市",
+   "source_name": "UDN",
+   "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBrWXg4NExxZHVsUlJzcmE4WlRuaXhnekRMWGNxdVMwZG1DZFJVQmZVRWg3SmpqVThEWEZYcTdIbEhBTjgwUGFKTnYzaFgyeFZK?oc=5"
   },
   {
    "id": "n2",
@@ -65,36 +81,20 @@
    "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFAzZlZOZDRCNnRUczg2cVlFRzhrTDJDTHpERHZpUHJEekQ5azVUYlhFQl9RWkNSdS1ueU1ZTWRhNllTVXlTUjNUR1QzdnZSSFU?oc=5"
   },
   {
+   "id": "n7",
+   "date": "2026-11-26",
+   "topic": "聯準會",
+   "title": "股市跌不停…Fed會暫停升息？聯準會傳聲筒：華許2018年曾這麼建議| 全球財經| 全球",
+   "source_name": "UDN",
+   "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE44OHVDREk5aUl0RVltWUE1Q1dmR1k0VUJwNDJUVjRJYTlqWk53UHEzRDJMWjRqMUZSeVBCTVFCTjZVXzAtYi1iVkJyRlJYa3BH?oc=5"
+  },
+  {
    "id": "n11",
    "date": "2026-11-26",
    "topic": "美債殖利率",
    "title": "《美債》避險買盤湧入 10年債殖利率跌破4.9%",
    "source_name": "MoneyDJ",
    "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQLVdsY1J6ZnJUdjdQempEbHhRbHpiRW9vUzBOU3pObVlqQ3RtZ2pJdnRNWnJwNE1nSHNITFVocFJSR1RLQ0VpX2ZHZEttaWhoanNOcGlpY05pZjc0Qk9qMTg0M1JqYzYxSV9nZUM5clpIZjhzU09lWFh6QUo3a3NJSFptbFBETGVOaTdBX0IzMjNSQQ?oc=5"
-  },
-  {
-   "id": "n16",
-   "date": "2026-11-26",
-   "topic": "AI",
-   "title": "《焦點》AI股拋售愈演愈烈，Anthropic一度低見74美元",
-   "source_name": "TradingView",
-   "source_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9vOEpkZmc2MTJ0NmNFNHkwTGhmN1BIRnNBY0hzYmQ2dDR5V2s5bTc1ZmQ1NU9UNUZGVlJMR01aQVhUM1BNVHJMa0UwbGFtdV9WOWZ4T0stdEJjMzVVM1pBLXJQZHdyZVZvY0tsVEd2R3BMZWc4eFQ0?oc=5"
-  },
-  {
-   "id": "n20",
-   "date": "2026-11-26",
-   "topic": "台股",
-   "title": "三大法人不甩台股反彈778點！聯手再賣超511.77億元 外資占多少？",
-   "source_name": "經濟日報",
-   "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9xcnc0NjVTb2VJcXFvME4ta2p2VC13SHlWVXJHOVhVOWlZX0lncGtiYjBDc3BESDNVSzFjbUNxenl2SHZvWjJISzVIT2JmdDZsbkdZX3owblZBUdIBX0FVX3lxTE9rcWRJeHVtaEFTTF9ZYUdJUVZRTmg1RzRJVHUyd1hjRWpRUWM0Nm1uOEdjWFYxUlVKQkpoY1pMQmNFTmdqTEhseUNlaWJSellqdU80b3UzcjlzQk1ZS01N?oc=5"
-  },
-  {
-   "id": "n5",
-   "date": "2026-11-25",
-   "topic": "聯準會",
-   "title": "聯準會升息衝擊股市？歷史數據顯示一年內多能重拾漲勢",
-   "source_name": "Yahoo股市",
-   "source_url": "https://news.google.com/rss/articles/CBMi8gJBVV95cUxOcWNMM1l5Q1JySFpPdk5uZzh4Wk44dXVmS2VtZU5iYmFQcnFUX1oxdTFCY004TUtTd1ZhaVRZR0xSV0VDUndxNDZCbmF0NE1TR0ZHaktsRlBSZ1VpeDFXWHpsLTlzVzdXcW02NkZuVXNZYzNnWjc4dHlzdV9OVDlUZGJscGxQVWNxRVp6Vzh5Q1IwbVc5RExkQXkwd1kyb1RjVHhQa1VWQTA3RzNYbDRmWl9CazlNRWRldGlFeFF2T1N2Q2NpNldTQVR1YWZDX2FkN0l4bWhUYVp2dFlTdGV6Q0dUZWtXT05Vdmc2M2E5N0ota2J1T1ZJMHEtYnhoOTJwQi15MzR1UDV6MzUtR0FITThIaGRFNFVzd29heGstSW0wM3otZnRnQWVadW5IeWRvR3BaemFrWUhvcjNETzJ5dkwyWUNZUTlTZXM0cE9VSGVZUnppR3hOeTRRN3pUSjhQeHFIemVsWmlEY1BUZks4OVdR?oc=5"
   }
  ]
 }
