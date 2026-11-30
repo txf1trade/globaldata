@@ -1,12 +1,20 @@
 {
  "rows": [
   {
-   "id": "n8",
+   "id": "n2",
    "date": "2026-11-30",
-   "topic": "聯準會",
-   "title": "通膨升溫擴散 美國聯準會官員噤聲前暗示升息一碼",
-   "source_name": "商傳媒",
-   "source_url": "https://news.google.com/rss/articles/CBMi6wJBVV95cUxNaXVxM3kyUlBUZW8xYTF3eHhnZUV2VnN6NlZQYVFXOHpybGloMVVHTkdyTHZ6VWdGU05vRkhtTnBwci02S2tKVVlWbnAwc3dXdDk0ZEktRDBQWmFYcHRkNDAtZ2NIS2Z4Qm5kUkR5Mjl4WE9BM29jbHU4aktIcXc5SkVFZFRVaHc1aWt3RjZvdVp5QlRyRVU5XzNzdEpDOXZNblFhQ2FpdjVSdlNMZTdodjFLczd3d3UyeXFRXzE4ZzVLb0NveFJRcUx2SHNGU2M3NHYwUHpRYjFUTjE5ZzZCU0pPLW5USUVnWldFT2trOUZGU2c3bWY5aE9EVG1panRubnhBckJqU3FCdTF3ZllpbnlNUldJZkprNHRKQm93Rndyc0plbGZRcl9tRFVWZWNyUHluZDB0LVBsUmdtblg3NDJaNHBpZUowVm1CQ2VwbEhMVGNFN05MTTQ4NjhNSVBEOUtNM3hwSVBDWjA?oc=5"
+   "topic": "全球股市",
+   "title": "全球股市齊跌，買債券就更安全嗎？",
+   "source_name": "鉅亨買基金",
+   "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNMzdkLTVpekh6bUhCZHdwSmU5YzZBVURFS2FGY1ZObTFyd01ablkyby1zX0p3WDVBVnozSWUxWlBnNHJaakRxVFdPWnhUTF9uLTlvbVhKeTNJcUdGYlVKU0N1dllZVVRkMVB0NHh2dTZXalZzc3FmaVV2NHNBX2tUVVNVRjNadTNCaUViajV6SWtESUx0UWRPbW5n?oc=5"
+  },
+  {
+   "id": "n15",
+   "date": "2026-11-28",
+   "topic": "AI",
+   "title": "AI 股拋售潮——發生了什麼事？｜The Plain Bagel",
+   "source_name": "BigGo 財經",
+   "source_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBxN1N1ZDdINTBBZGJDcE5KMmFqWjkxTEx6UTZSOFkxUU9qX1A0ZXhaY0Q4a3hIVzFpbW44YWp1blNvOWJTR01WZmxaTXBsYklCRzY3UnlJcWpEWTJQbVVaX1ZKNA?oc=5"
   },
   {
    "id": "n1",
@@ -15,22 +23,6 @@
    "title": "市場不缺錢，為何爆發流動性危機？離金融危機有多遠？美元收緊下的台美股震盪｜豐雲學堂2026 年 11 月",
    "source_name": "永豐金證券",
    "source_url": "https://news.google.com/rss/articles/CBMilwRBVV95cUxNaDFBcEZCTnJtcDBRVnJhTlNpMkdnVENhWXdzNjNobUw0TmplckF6aDdJeTJra0xvMWNlVEhJWm1pUjJxazY5U3RPUm9xYS1yVUYtRmpTalAwTG1PY0dCeEladkdRR3g5aVQ0UWs4cnh2a2RidGMwb2dHdmNNVG00clhRODRua2FxSnMwMUhEYWhuczZ3emJSUE5SaW43b2d5bFYxZTJwQ2U0YXppbS0yWEJWWDY3cUhPeDFxNXFHbUhjTk5uT3dRNlF4M1VwdlBuT29fTi1sZzJCLUpJeUszV3NxU1hkUm9scWxOT0NOVmIxZnN6OWhRdnFsTENzUDhfel81VFI2V3poY3ZicHlEQUhHMHk0WW1ucjZCSDVaM1RrUXc0MkpMR040U2tHU01RQXFQeEdYSVN5X1g3Q3NHaXZkZDRIS3hzMDZETVlzVy0tYmtncjdPUEVjcUphYURNNi1kdURJaE04WWVCNjhaQ1ZTZGFfcEJKLUl3eUF3REUzVVF2Zl9tSzdtZGVUelRuSkNvWEFKUTdXTU1CUHdOQmZuU1FKR3hsb3VXcVpfeWxiTGV6Vjd3VUI1LS0xaXBLRk9qcEw4WnAtSGgwYzZJaU1hSjBFLUszbWhmWjByTWphc09yTkRXbUgzb3pRUmlxeDBNZ3ZJQW9pYTlLeVRvQUtwLVVrRE5GRktfUzAxTFFJUEw2bXIw?oc=5"
-  },
-  {
-   "id": "n4",
-   "date": "2026-11-27",
-   "topic": "全球股市",
-   "title": "比特幣黃金先跌、股市慢半拍 策略師揭示這波資金退潮順序",
-   "source_name": "鉅亨網",
-   "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5WVTdMNmV4WmpqLThOQTBBWklQSkgzRnR5ejRCSEt3VjQtYWxLSFBhQWlJX2xxdkZ5N1J4NEotai1WbjJUYWw5QjBXM21LZXc?oc=5"
-  },
-  {
-   "id": "n5",
-   "date": "2026-11-27",
-   "topic": "聯準會",
-   "title": "第一金法說2》估聯準會12月、明年3月各升息1碼 台灣央行按兵不動...「這情況」才跟進",
-   "source_name": "Yahoo股市",
-   "source_url": "https://news.google.com/rss/articles/CBMihwRBVV95cUxNRzRmdkRsSGJTZ2M4OFMzaHM4cHJCVmkyQlFvQWg5WG9MSHhnRWVlU1BaR1RhRTRJTnZibVA5OGRMSVNwU3VIOVFZV0dyM1lYS2VXaXJmU1dWVHdlcmxwNTNqLV9LdUVlS1FNejc5ajUxVGJsMGx5SWZlc0M0RzFxUm01NmhnWjdSVUJGcnJUN3B2WHVkVXV1akpEcnVDS3VtcFJ4WWluLWhBU0ZmT1RWRXZreEZLbkVZbHBaVWFjQWhkNHNhU0pWT2g0eC1HOXM3eFk4MEkzMGtFNjVKZ2M4dndXaWlyV084WHludWNxYlVRSXVCTkU2Slduc1JHdHFnVnAtdlVIZTZoZExpX2J0a2hsbUJwVWxiY2JVejlscDdYak9DN0xCUm1pRFJ4NjNBWUUzU0xrRk1YZGVXRHFJR1I0ZVg4bW91ZDhhSXlIVjZyZjNCMnFSbDRtUGlSXzVGUDhIM3NPMEo1RnFrVFVoeUdYby1NdEpfRmFCV2NGaEFLX014d0ZwR2dfV2JUS0w2Rmhub1ZhejV2Q2VxTUwzT01KbzdOVFBzaXg5QjEwbVNXamFHZ3RSNlhpNGU3NzlBVUZIN283V1pxVW10d2dJZncxT3kwTGtkNW1DencyNDlkNjBHQ2l4bFFsWk43UzBsVUJaWThMcW1RRHBPbnFzT0Z5QUFMMlk?oc=5"
   },
   {
    "id": "n9",
@@ -49,7 +41,7 @@
    "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBzTGRIdS1aSlJtcUgtOG9NdkVyX0lVX0dfUHpGcVJOY2R2cGVRQzdVNEpKVlI0bjhBNGF5YVVZdkFUYlN3MjV4dDl6MkE2QWs?oc=5"
   },
   {
-   "id": "n2",
+   "id": "n3",
    "date": "2026-11-26",
    "topic": "全球股市",
    "title": "美股已陷熊市了？資深策略師：流動性觸頂下滑 比特幣、金價跌是前兆",
@@ -57,7 +49,7 @@
    "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB2ZHlNQnN1YnptU0ZfOERzRmFjYnBsRm5HSndPVzdSckVXdzFEX21NU2hQVmgwYWQ5VkhqZVFuaFNJWXBPNFQ0cWdIaUlqbHdTU3VxdnlNVWM3Nnoz0gFiQVVfeXFMUDVxdG1ZSm54M3N2dmdwazhtSFVRMUhCZmNtbUxkc0Y5Qm5xN1J5SFd2eGlZZWJJVm01LUhoeTlsZk5uQ1N2OWRRamtaOF9EQ1RVeUFrakdvakFSakYtaGZmaWc?oc=5"
   },
   {
-   "id": "n3",
+   "id": "n4",
    "date": "2026-11-26",
    "topic": "全球股市",
    "title": "全球流動性週期2025年底觸頂 策略師示警股市恐一路艱困到2027年上半",
@@ -89,12 +81,20 @@
    "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQLVdsY1J6ZnJUdjdQempEbHhRbHpiRW9vUzBOU3pObVlqQ3RtZ2pJdnRNWnJwNE1nSHNITFVocFJSR1RLQ0VpX2ZHZEttaWhoanNOcGlpY05pZjc0Qk9qMTg0M1JqYzYxSV9nZUM5clpIZjhzU09lWFh6QUo3a3NJSFptbFBETGVOaTdBX0IzMjNSQQ?oc=5"
   },
   {
-   "id": "n16",
+   "id": "n14",
    "date": "2026-11-26",
    "topic": "AI",
-   "title": "《焦点》AI股抛售愈演愈烈，Anthropic一度低见74美元",
+   "title": "《焦點》AI股拋售愈演愈烈，Anthropic一度低見74美元",
    "source_name": "TradingView",
-   "source_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9NdnRfMXdHRWJZMXYzU2FkR1phajdXOUJoMkZTWGJNMXJuZ2dkaUdVUDJwbll5T05yNUs3Nkt0d3ZHbmlZX0hMdXF6VS1TZWhiZWNacm1mR0ZqTWFXNGQyVnd1VkQ3Zk5uUHlQN2FGSE51eWlpaFZZ?oc=5"
+   "source_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9vOEpkZmc2MTJ0NmNFNHkwTGhmN1BIRnNBY0hzYmQ2dDR5V2s5bTc1ZmQ1NU9UNUZGVlJMR01aQVhUM1BNVHJMa0UwbGFtdV9WOWZ4T0stdEJjMzVVM1pBLXJQZHdyZVZvY0tsVEd2R3BMZWc4eFQ0?oc=5"
+  },
+  {
+   "id": "n19",
+   "date": "2026-11-26",
+   "topic": "台股",
+   "title": "三大法人不甩台股反彈778點！聯手再賣超511.77億元 外資占多少？",
+   "source_name": "經濟日報",
+   "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9xcnc0NjVTb2VJcXFvME4ta2p2VC13SHlWVXJHOVhVOWlZX0lncGtiYjBDc3BESDNVSzFjbUNxenl2SHZvWjJISzVIT2JmdDZsbkdZX3owblZBUdIBX0FVX3lxTE9rcWRJeHVtaEFTTF9ZYUdJUVZRTmg1RzRJVHUyd1hjRWpRUWM0Nm1uOEdjWFYxUlVKQkpoY1pMQmNFTmdqTEhseUNlaWJSellqdU80b3UzcjlzQk1ZS01N?oc=5"
   }
  ]
 }
