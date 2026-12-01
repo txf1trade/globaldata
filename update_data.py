@@ -550,7 +550,7 @@ def fetch_cpi(rows_by_id):
         m = int(d1[5:7])
         rows_by_id["us_cpi"] = {
             "id": "us_cpi", "group": "利率與央行", "name": f"美國CPI年增率（{m}月）", "value": round(yoy, 1), "unit": "%",
-            "change": round((yoy - prev_yoy) * 100), "change_unit": "bp", "as_of": d1,
+            "change": round((yoy - prev_yoy) * 100), "change_unit": "bp", "as_of": d1, "freq": "monthly",
             "signal": "red" if yoy >= 4 else "yellow" if yoy >= 3 else "green",
             "note": "通膨越高，聯準會越難降息；3%以上屬偏高",
             "source_name": "FRED", "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL"}
@@ -583,6 +583,92 @@ def fetch_ftw(rows_by_id):
             "source_name": "HiStock嗨投資", "source_url": url}
     except Exception as e:
         print(f"富台指更新失敗，保留舊值：{e}", file=sys.stderr)
+
+# ---------- 原本手動的台股、日債指標：改用官方公開資料自動更新 ----------
+def _twse(path, **params):
+    q = "&".join(f"{k}={v}" for k, v in params.items())
+    return json.loads(_get(f"https://www.twse.com.tw/rwd/zh/{path}?response=json&{q}"))
+
+
+def _num(x):
+    import re
+    return float(re.sub(r"[^\d.\-]", "", str(x).split("(")[0]) or "nan")
+
+
+def fetch_tw_breadth(rows_by_id):
+    """台股上漲家數占比：證交所每日收盤行情「漲跌證券數合計」（上市股票）。"""
+    try:
+        d = _twse("afterTrading/MI_INDEX", type="MS")
+        t = next(t for t in d.get("tables", []) if "漲跌證券數" in str(t.get("title", "")))
+        col = t["fields"].index("股票") if "股票" in t["fields"] else 2
+        get = lambda key: next(r for r in t["data"] if str(r[0]).startswith(key))[col]
+        up, down = _num(get("上漲")), _num(get("下跌"))
+        lim_up = str(get("上漲")).split("(")[-1].rstrip(")") if "(" in str(get("上漲")) else "0"
+        lim_dn = str(get("下跌")).split("(")[-1].rstrip(")") if "(" in str(get("下跌")) else "0"
+        share = up / (up + down) * 100
+        ds = d["date"]
+        rows_by_id["tw_breadth"] = {
+            "id": "tw_breadth", "group": "恐慌與流動性", "name": "台股上漲家數占比", "value": round(share, 1), "unit": "%",
+            "change": None, "change_unit": "", "as_of": f"{ds[:4]}-{ds[4:6]}-{ds[6:8]}",
+            "signal": "red" if share < 20 else "yellow" if share < 40 else "green",
+            "note": f"上市股票 {int(up)} 家漲（漲停 {lim_up}）、{int(down)} 家跌（跌停 {lim_dn}）；占比以漲＋跌家數計算",
+            "source_name": "臺灣證券交易所", "source_url": "https://www.twse.com.tw/zh/trading/historical/mi-index.html"}
+    except Exception as e:
+        print(f"台股上漲家數更新失敗，保留舊值：{e}", file=sys.stderr)
+
+
+def fetch_tw_margin(rows_by_id):
+    """台股融資餘額一週變化：證交所信用交易統計（上市），和約 7 天前比較。"""
+    def bal(date=None):
+        d = _twse("marginTrading/MI_MARGN", selectType="MS", **({"date": date} if date else {}))
+        if d.get("stat") != "OK":
+            return None, None
+        row = next(r for r in d["tables"][0]["data"] if str(r[0]).startswith("融資金額"))
+        return _num(row[-1]) / 1e5, d["date"]  # 仟元 → 億元
+    try:
+        now, ds = bal()
+        if now is None:
+            raise ValueError("今天沒有資料")
+        base = datetime.strptime(ds, "%Y%m%d").date() - timedelta(days=7)
+        old = None
+        for k in range(6):  # 遇假日往前找
+            old, _ = bal((base - timedelta(days=k)).strftime("%Y%m%d"))
+            if old:
+                break
+        if not old:
+            raise ValueError("找不到一週前的資料")
+        diff = now - old
+        pct = diff / old * 100
+        rows_by_id["tw_margin"] = {
+            "id": "tw_margin", "group": "恐慌與流動性", "name": "台股融資餘額（一週）", "value": round(diff, 1), "unit": "億元",
+            "change": round(pct, 1), "change_unit": "%", "as_of": f"{ds[:4]}-{ds[4:6]}-{ds[6:8]}",
+            "signal": "red" if pct <= -10 else "yellow" if pct <= -3 or pct >= 8 else "green",
+            "note": f"上市融資餘額 {now:,.0f} 億元，與一週前相比增減；快速減少＝斷頭與被迫賣出",
+            "source_name": "臺灣證券交易所", "source_url": "https://www.twse.com.tw/zh/trading/margin/mi-margn.html"}
+    except Exception as e:
+        print(f"台股融資更新失敗，保留舊值：{e}", file=sys.stderr)
+
+
+def fetch_jgb10(rows_by_id):
+    """日本10年期公債殖利率：日本財務省每日公布的 CSV。"""
+    import re
+    try:
+        text = _get("https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv")
+        rows = list(csv.reader(io.StringIO(text)))
+        head = next(r for r in rows if r and r[0].strip() == "Date")
+        col = head.index("10Y")
+        pts = [(r[0], float(r[col])) for r in rows if r and re.match(r"\d{4}/\d{1,2}/\d{1,2}$", r[0].strip()) and r[col] not in ("", "-")]
+        (d1, v1), (_, v0) = pts[-1], pts[-2]
+        y, m, dd = map(int, d1.split("/"))
+        rows_by_id["jgb10"] = {
+            "id": "jgb10", "group": "利率與央行", "name": "日本10年期公債殖利率", "value": round(v1, 3), "unit": "%",
+            "change": round((v1 - v0) * 100, 1), "change_unit": "bp", "as_of": f"{y:04d}-{m:02d}-{dd:02d}",
+            "signal": "red" if v1 >= 3 else "yellow" if v1 >= 1.5 else "green",
+            "note": "日本長期利率；越高，日本資金越可能從海外搬回日本",
+            "source_name": "日本財務省", "source_url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm"}
+    except Exception as e:
+        print(f"日債殖利率更新失敗，保留舊值：{e}", file=sys.stderr)
+
 
 def fetch_otc_backup(rows_by_id):
     """櫃買指數：Yahoo（^TWOII）抓不到時，改用鉅亨網報價 API（盡力而為，抓不到就保留舊值）。"""
@@ -627,6 +713,9 @@ def main():
     fetch_cpi(rows_by_id)
     fetch_ftw(rows_by_id)
     fetch_otc_backup(rows_by_id)
+    fetch_tw_breadth(rows_by_id)
+    fetch_tw_margin(rows_by_id)
+    fetch_jgb10(rows_by_id)
 
     for i in list(YAHOO) + list(FRED):
         if i not in order:
