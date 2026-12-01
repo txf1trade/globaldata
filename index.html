@@ -117,6 +117,32 @@ summary { cursor: pointer; color: var(--fg); }
 .icons button { padding: 4px; border-radius: 16px; border: 2px solid transparent; background: none; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
 .icons button img { width: 60px; height: 60px; border-radius: 13px; display: block; }
 .icons button.on { border-color: var(--fg); color: var(--fg); font-weight: 600; }
+/* 編輯版面（拖拉排序、隱藏） */
+.sheet { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: flex; flex-direction: column; }
+.sheet[hidden] { display: none; }
+.sheet-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: calc(10px + env(safe-area-inset-top)) 14px 10px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.sheet-bar b { font-size: 16px; }
+.sheet-bar .linkbtn:last-child { justify-self: end; }
+.linkbtn { background: none; border: 0; padding: 6px 2px; font-size: 15px; color: var(--hol); }
+.linkbtn.strong { font-weight: 700; }
+.sheet-body { overflow-y: auto; padding: 8px 14px calc(30px + env(safe-area-inset-bottom)); max-width: 680px; width: 100%; margin: 0 auto; }
+.sheet-body h3 { font-size: 13px; color: var(--muted); font-weight: 600; margin: 18px 0 6px; }
+.ed-tip { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.ed-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); overflow: hidden; }
+.ed-list li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--panel); font-size: 15px; }
+.ed-list li:last-child { border-bottom: 0; }
+.ed-list li.off .ed-name { color: var(--muted); text-decoration: line-through; }
+.ed-list li.dragging { position: relative; z-index: 2; box-shadow: 0 6px 18px rgba(0,0,0,.18); opacity: .95; }
+.ed-name { flex: 1; }
+.ed-ico, .ed-vis { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 18px; line-height: 1; border: 0; padding: 0; flex: none; }
+.ed-ico { width: 18px; height: 18px; font-size: 13px; vertical-align: -3px; }
+.rm { background: var(--bad); } .add { background: var(--ok); }
+.ed-handle { flex: none; width: 36px; height: 30px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 22px; touch-action: none; cursor: grab; }
+.ed-mode { display: flex; gap: 6px; margin-bottom: 8px; }
+.ed-mode button { flex: 1; padding: 7px; font-size: 13px; }
+.ed-mode button.on { border-color: var(--fg); font-weight: 700; }
+.ed-list.locked .ed-handle { visibility: hidden; }
+.sec-off { display: none !important; }
 /* 加到主畫面後的下拉更新 */
 .standalone body { overscroll-behavior-y: contain; }
 .standalone .wrap { padding-top: calc(14px + env(safe-area-inset-top)); }
@@ -144,6 +170,7 @@ summary { cursor: pointer; color: var(--fg); }
     <div class="head">
       <h1>全球市場風險監控</h1>
       <div class="btns">
+        <button id="edit" type="button">編輯</button>
         <button id="reload" type="button">重新載入</button>
         <a id="run-update" class="btn" target="_blank" rel="noopener" hidden>抓新數據</a>
       </div>
@@ -151,7 +178,7 @@ summary { cursor: pointer; color: var(--fg); }
     <p class="sub">資料日期 <b id="asof">—</b>（括號內為日期不同的項目）· 更新 <span id="updated">—</span> · 讀取 <span id="loaded">—</span> <span id="status" aria-live="polite"></span></p>
   </header>
 
-  <section class="hero">
+  <section class="hero" data-sec="hero">
     <div class="verdict" id="verdict">
       <span class="label">整體風險</span>
       <span class="level" id="level">—</span>
@@ -164,13 +191,13 @@ summary { cursor: pointer; color: var(--fg); }
     <div class="key" id="key" aria-label="四大重點指標"></div>
   </section>
 
-  <section>
+  <section data-sec="eq">
     <h2>主要股市</h2>
     <div class="eq-row eq-head"><span>指數</span><span>最新價格</span><span id="eq-chg-head" class="tog">漲跌% ⇄</span><span class="eq-sp"></span></div>
     <div id="eq"></div>
   </section>
 
-  <section>
+  <section data-sec="cal">
     <div class="bar">
       <h2>接下來要注意<span class="hint">台灣時間・點一下看說明</span></h2>
       <select id="calfilter" aria-label="篩選行事曆">
@@ -183,7 +210,7 @@ summary { cursor: pointer; color: var(--fg); }
     <div id="cal"></div>
   </section>
 
-  <section>
+  <section data-sec="ind">
     <div class="bar">
       <h2>指標燈號<span class="hint">點一下看說明</span></h2>
       <select id="filter" aria-label="篩選指標">
@@ -195,7 +222,7 @@ summary { cursor: pointer; color: var(--fg); }
     <div class="list" id="list"></div>
   </section>
 
-  <section>
+  <section data-sec="news">
     <h2>近期新聞</h2>
     <ul class="news" id="news"></ul>
   </section>
@@ -214,6 +241,25 @@ summary { cursor: pointer; color: var(--fg); }
     <summary>燈號怎麼判斷、資料從哪來</summary>
     <p>整體風險依紅燈占全部指標的比例判斷：一半以上為「高風險」，四分之一以上為「偏高」，否則為「正常」。行情類指標由 Yahoo Finance 取得，高收益債利差與2年期美債來自 FRED，新聞來自 Google 新聞 RSS，由 GitHub Actions 定時自動更新，燈號門檻在 update_data.py。標示「手動」的指標需要自己編輯 indicators.json，超過 14 天沒更新會變淡。行事曆中紅色字為最重要事件（FOMC、美國CPI、非農、台指期與富台指結算、美股四巫日、日銀）；藍色字為美股、台股休市與提前收盤。期貨結算日依交易所休市曆推算，FOMC、CPI、非農日期自動從官方網站抓取，其他央行會議等事件可在 calendar.json 手動補充。這是市場數據與新聞整理，不構成投資建議。</p>
   </details>
+</div>
+
+<div id="editor" class="sheet" hidden role="dialog" aria-modal="true" aria-label="編輯版面">
+  <div class="sheet-bar">
+    <button type="button" id="ed-reset" class="linkbtn">恢復預設</button>
+    <b>編輯版面</b>
+    <button type="button" id="ed-done" class="linkbtn strong">完成</button>
+  </div>
+  <div class="sheet-body">
+    <p class="ed-tip">按住右邊 ≡ 上下拖拉調整順序；按 <span class="ed-ico rm">−</span> 隱藏、<span class="ed-ico add">＋</span> 顯示。</p>
+    <h3>區塊順序</h3>
+    <ul class="ed-list" id="ed-secs"></ul>
+    <h3>主要股市</h3>
+    <div class="ed-mode" role="radiogroup" aria-label="股市排序方式">
+      <button type="button" data-mode="custom">自訂順序</button>
+      <button type="button" data-mode="change">依漲跌排序</button>
+    </div>
+    <ul class="ed-list" id="ed-stocks"></ul>
+  </div>
 </div>
 
 <script>
@@ -254,6 +300,23 @@ const daysUntil = (s) => {
 const twNow = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(5, 16).replace('T', ' ').replace('-', '/');
 const fail = (id, msg) => $(id).replaceChildren(mk('p', 'empty', msg));
 
+// 版面設定（存在這台手機）：區塊順序、隱藏的區塊、股市指數順序與隱藏
+const SECS = { hero: '整體風險與重點指標', eq: '主要股市', cal: '接下來要注意', ind: '指標燈號', news: '近期新聞' };
+const DEFAULT_LAYOUT = () => ({ sections: Object.keys(SECS), hiddenSections: [], stockMode: 'change', stocks: [], hiddenStocks: [] });
+let LAYOUT = DEFAULT_LAYOUT();
+try { const L = JSON.parse(localStorage.getItem('layout') || 'null'); if (L && Array.isArray(L.sections)) LAYOUT = Object.assign(DEFAULT_LAYOUT(), L); } catch (e) {}
+Object.keys(SECS).forEach((k) => { if (!LAYOUT.sections.includes(k)) LAYOUT.sections.push(k); });
+const saveLayout = () => { try { localStorage.setItem('layout', JSON.stringify(LAYOUT)); } catch (e) {} };
+function orderedStocks() {
+  const st = IND.filter((r) => r.group === '股市');
+  if (LAYOUT.stockMode !== 'custom') return st.slice().sort((a, b) => Number(a.change ?? 0) - Number(b.change ?? 0));
+  const pos = (id) => { const i = LAYOUT.stocks.indexOf(id); return i < 0 ? 999 : i; };
+  return st.slice().sort((a, b) => pos(a.id) - pos(b.id));
+}
+function applySections() {
+  const wrap = document.querySelector('.wrap'), anchor = $('icon-set');
+  LAYOUT.sections.forEach((k) => { const el = document.querySelector('[data-sec="' + k + '"]'); if (el) { wrap.insertBefore(el, anchor); el.classList.toggle('sec-off', LAYOUT.hiddenSections.includes(k)); } });
+}
 let chgPt = false; try { chgPt = localStorage.getItem('chgMode') === 'pt'; } catch (e) {}
 let IND = [], CAL = [], NEWS = [], filter = 'alert', allCal = false, allNews = false, REF = '', calFilter = 'key';
 // 重要程度：calendar.json 可用 "importance": "critical"（最重要，紅色）/ "high"（重要）/ "normal"（一般）指定，否則依關鍵字判斷
@@ -301,7 +364,7 @@ function drawSummary() {
 function drawEq() {
   const box = $('eq'); box.replaceChildren();
   $('eq-chg-head').textContent = chgPt ? '漲跌點 ⇄' : '漲跌% ⇄';
-  const rows = IND.filter((r) => r.group === '股市').sort((a, b) => Number(a.change ?? 0) - Number(b.change ?? 0));
+  const rows = orderedStocks().filter((r) => !LAYOUT.hiddenStocks.includes(r.id));
   if (!rows.length) return box.appendChild(mk('p', 'empty', '沒有股市資料'));
   const maxAbs = Math.max(1, ...rows.map((r) => Math.abs(Number(r.change) || 0)));
   rows.forEach((r) => {
@@ -438,6 +501,66 @@ function loadAll() {
 })();
 
 $('reload').addEventListener('click', loadAll);
+
+// ---------- 編輯版面：拖拉排序＋隱藏 ----------
+(() => {
+  const sheet = $('editor');
+  function row(id, name, off, list) {
+    const li = mk('li', off ? 'off' : ''); li.dataset.id = id;
+    const vis = mk('button', 'ed-vis ' + (off ? 'add' : 'rm'), off ? '＋' : '−'); vis.type = 'button';
+    vis.setAttribute('aria-label', (off ? '顯示' : '隱藏') + name);
+    vis.addEventListener('click', () => {
+      const arr = list === 'secs' ? LAYOUT.hiddenSections : LAYOUT.hiddenStocks;
+      const i = arr.indexOf(id); if (i < 0) arr.push(id); else arr.splice(i, 1);
+      commit(); render();
+    });
+    const h = mk('span', 'ed-handle', '≡'); h.setAttribute('aria-label', '拖拉調整順序');
+    li.append(vis, mk('span', 'ed-name', name), h);
+    drag(h, li, list);
+    return li;
+  }
+  function render() {
+    const secs = $('ed-secs'); secs.replaceChildren();
+    LAYOUT.sections.forEach((k) => secs.append(row(k, SECS[k], LAYOUT.hiddenSections.includes(k), 'secs')));
+    const st = $('ed-stocks'); st.replaceChildren();
+    orderedStocks().forEach((r) => st.append(row(r.id, r.name, LAYOUT.hiddenStocks.includes(r.id), 'stocks')));
+    st.classList.toggle('locked', LAYOUT.stockMode !== 'custom');
+    document.querySelectorAll('.ed-mode button').forEach((b) => b.classList.toggle('on', b.dataset.mode === LAYOUT.stockMode));
+  }
+  function commit() { saveLayout(); applySections(); drawEq(); }
+  // 用手指按住 ≡ 拖拉：移動時跟上下一列比較位置後交換
+  function drag(handle, li, list) {
+    handle.addEventListener('pointerdown', (e) => {
+      if (list === 'stocks' && LAYOUT.stockMode !== 'custom') return;
+      e.preventDefault(); handle.setPointerCapture(e.pointerId);
+      const ul = li.parentNode; let lastY = e.clientY, dy = 0;
+      li.classList.add('dragging');
+      const move = (ev) => {
+        dy += ev.clientY - lastY; lastY = ev.clientY;
+        li.style.transform = 'translateY(' + dy + 'px)';
+        const prev = li.previousElementSibling, next = li.nextElementSibling;
+        if (next && dy > next.offsetHeight / 2) { dy -= next.offsetHeight; ul.insertBefore(next, li); li.style.transform = 'translateY(' + dy + 'px)'; }
+        else if (prev && dy < -prev.offsetHeight / 2) { dy += prev.offsetHeight; ul.insertBefore(li, prev); li.style.transform = 'translateY(' + dy + 'px)'; }
+      };
+      const up = () => {
+        handle.removeEventListener('pointermove', move); handle.removeEventListener('pointerup', up); handle.removeEventListener('pointercancel', up);
+        li.classList.remove('dragging'); li.style.transform = '';
+        const ids = [...ul.children].map((x) => x.dataset.id);
+        if (list === 'secs') LAYOUT.sections = ids; else LAYOUT.stocks = ids;
+        commit();
+      };
+      handle.addEventListener('pointermove', move); handle.addEventListener('pointerup', up); handle.addEventListener('pointercancel', up);
+    });
+  }
+  document.querySelectorAll('.ed-mode button').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.mode === 'custom' && LAYOUT.stockMode !== 'custom') LAYOUT.stocks = orderedStocks().map((r) => r.id); // 從目前看到的順序開始調整
+    LAYOUT.stockMode = b.dataset.mode; commit(); render();
+  }));
+  $('edit').addEventListener('click', () => { render(); sheet.hidden = false; document.body.style.overflow = 'hidden'; });
+  $('ed-done').addEventListener('click', () => { sheet.hidden = true; document.body.style.overflow = ''; });
+  $('ed-reset').addEventListener('click', () => { LAYOUT = DEFAULT_LAYOUT(); commit(); render(); });
+  applySections();
+})();
 // 點「漲跌」欄（或欄名）切換 漲跌% ／ 漲跌點，記住選擇
 document.querySelector('.eq-head').parentNode.addEventListener('click', (e) => {
   if (!e.target.closest('.tog')) return;
@@ -475,7 +598,7 @@ document.querySelector('.eq-head').parentNode.addEventListener('click', (e) => {
   const bar = $('ptr'), txt = bar.firstChild, MAX = 90, GO = 60;
   let y0 = null, d = 0, busy = false;
   const show = (h, t) => { bar.style.height = h + 'px'; txt.textContent = t; };
-  addEventListener('touchstart', (e) => { if (!busy && scrollY <= 0 && e.touches.length === 1) { y0 = e.touches[0].clientY; d = 0; bar.classList.remove('go'); } }, { passive: true });
+  addEventListener('touchstart', (e) => { if (!busy && $('editor').hidden && scrollY <= 0 && e.touches.length === 1) { y0 = e.touches[0].clientY; d = 0; bar.classList.remove('go'); } }, { passive: true });
   addEventListener('touchmove', (e) => {
     if (y0 === null) return;
     d = e.touches[0].clientY - y0;
