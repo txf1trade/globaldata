@@ -347,7 +347,8 @@ function refDate() {
 }
 const daysBetween = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 864e5);
 // 超過 14 天沒更新的指標視為過舊
-const isStale = (r) => r.as_of && REF && daysBetween(REF, r.as_of) > 14;
+// 月資料（如CPI）每月才公布一次，60 天內都算最新
+const isStale = (r) => r.as_of && REF && daysBetween(REF, r.as_of) > (r.freq === 'monthly' ? 62 : 14);
 const nameWithDate = (cls, r) => { const e = mk('span', cls, r.name); if (r.as_of && REF && r.as_of !== REF) e.append(mk('span', 'old', '(' + md(r.as_of) + ')')); return e; };
 
 // 指標「怎麼看」：每項指標的級距（由低到高，[上限, 狀態, 色調]）與白話說明。by:'change' 表示依漲跌幅判斷，否則依數值
