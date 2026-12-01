@@ -584,6 +584,37 @@ def fetch_ftw(rows_by_id):
     except Exception as e:
         print(f"富台指更新失敗，保留舊值：{e}", file=sys.stderr)
 
+def fetch_otc_backup(rows_by_id):
+    """櫃買指數：Yahoo（^TWOII）抓不到時，改用鉅亨網報價 API（盡力而為，抓不到就保留舊值）。"""
+    if rows_by_id.get("otc", {}).get("as_of", "") >= _last_tw_session():
+        return
+    url = "https://ws.api.cnyes.com/ws/api/v1/charting/history?symbol=TWS:OTC01:INDEX&resolution=D&quote=1"
+    try:
+        q = json.loads(_get(url))["data"]["quote"]
+        value, pt, pct = float(q["6"]), float(q["11"]), float(q["56"])
+        if not 50 < value < 5000:
+            raise ValueError(f"數值不合理：{value}")
+        rows_by_id["otc"] = {
+            "id": "otc", "group": "股市", "name": "櫃買指數", "value": round(value, 2), "unit": "點",
+            "change": round(pct, 2), "change_unit": "%", "change_pt": round(pt, 2), "as_of": _last_tw_session(),
+            "signal": worst(signal_for("twii", value, pct, None), rows_by_id.get("twii", {}).get("signal", "green")),
+            "note": "中小型股與電子題材股為主，散戶比重高，反映市場投機與資金熱度",
+            "source_name": "鉅亨網", "source_url": "https://www.cnyes.com/twstock/OTC01"}
+    except Exception as e:
+        print(f"櫃買指數（備援）更新失敗，保留舊值：{e}", file=sys.stderr)
+
+
+def _last_tw_session():
+    """最近一個已收盤（13:30 後）的台股交易日。"""
+    now = datetime.now(TW)
+    d = now.date() if now.hour * 60 + now.minute >= 13 * 60 + 35 else now.date() - timedelta(days=1)
+    cal = _cal("XTAI")
+    for _ in range(15):
+        if _is_session(cal, d):
+            return d.isoformat()
+        d -= timedelta(days=1)
+    return d.isoformat()
+
 
 def main():
     ind_path = DATA / "indicators.json"
@@ -595,12 +626,14 @@ def main():
     fetch_fred(rows_by_id)
     fetch_cpi(rows_by_id)
     fetch_ftw(rows_by_id)
+    fetch_otc_backup(rows_by_id)
 
     for i in list(YAHOO) + list(FRED):
         if i not in order:
             order.append(i)
-    if "ftw" in rows_by_id and "ftw" not in order:  # 富台指排在台股加權後面
-        order.insert(order.index("twii") + 1 if "twii" in order else len(order), "ftw")
+    for k in ("ftw", "otc"):  # 富台指、櫃買指數排在台股加權後面
+        if k in rows_by_id and k not in order:
+            order.insert(order.index("twii") + 1 if "twii" in order else len(order), k)
     rows = [rows_by_id[i] for i in order if i in rows_by_id]
     for r in rows:
         for k in ("value", "change"):
