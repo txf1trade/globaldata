@@ -82,6 +82,13 @@ select { font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 8px; 
 .item { cursor: pointer; }
 .item.open .note { display: block; }
 .src { margin-left: 6px; }
+.lvl { display: inline-block; font-size: 11px; font-weight: 600; padding: 0 6px; margin-left: 6px; border-radius: 999px; border: 1px solid currentColor; vertical-align: 2px; line-height: 1.5; white-space: nowrap; }
+.t-bad { color: var(--bad); } .t-warn { color: var(--warn); } .t-ok { color: var(--ok); } .t-mute { color: var(--muted); }
+.gbox { margin: 4px 0 6px; padding: 8px 10px; border-left: 3px solid var(--line); background: var(--panel); border-radius: 4px; color: var(--fg); }
+.scale { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.band { font-size: 12px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.band.on { font-weight: 700; border-color: currentColor; }
+.gtip { font-size: 13px; line-height: 1.6; }
 .cal { width: 100%; border-collapse: collapse; font-size: 14px; }
 .cal td { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .cal td.t { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; width: 1%; }
@@ -212,7 +219,7 @@ summary { cursor: pointer; color: var(--fg); }
 
   <section data-sec="ind">
     <div class="bar">
-      <h2>指標燈號<span class="hint">點一下看說明</span></h2>
+      <h2>指標燈號<span class="hint">點一下看怎麼判斷</span></h2>
       <select id="filter" aria-label="篩選指標">
         <option value="alert">只看紅燈與黃燈</option>
         <option value="">全部指標</option>
@@ -343,6 +350,65 @@ const daysBetween = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 864e5
 const isStale = (r) => r.as_of && REF && daysBetween(REF, r.as_of) > 14;
 const nameWithDate = (cls, r) => { const e = mk('span', cls, r.name); if (r.as_of && REF && r.as_of !== REF) e.append(mk('span', 'old', '(' + md(r.as_of) + ')')); return e; };
 
+// 指標「怎麼看」：每項指標的級距（由低到高，[上限, 狀態, 色調]）與白話說明。by:'change' 表示依漲跌幅判斷，否則依數值
+const DAY = [[-3, '重挫', 'bad'], [-1.5, '大跌', 'bad'], [-0.5, '小跌', 'warn'], [0.5, '持平', 'mute'], [1.5, '小漲', 'ok'], [Infinity, '大漲', 'ok']];
+const STOCK = (what) => ({ by: 'change', unit: '%', bands: DAY, tip: what + '單日漲跌 ±0.5% 內算持平，跌超過 1.5% 算大跌、超過 3% 是重挫；連續重挫或距一年高點跌超過 10%（修正）、20%（熊市）才是真正的壓力。' });
+const GUIDE = {
+  spx: STOCK('美股大盤。'), ixic: STOCK('科技股為主，AI 股漲跌最先反映在這裡。'), sox: STOCK('半導體股，和台積電、台股電子股連動最高。'),
+  twii: STOCK('台股大盤。'), otc: STOCK('中小型股，散戶多、波動通常比加權指數大。'), ftw: STOCK('外資在新加坡交易的台股期貨，台股收盤後仍在交易，可先看出隔天台股方向。'),
+  n225: STOCK('日本股市，也受日圓與日銀升息影響。'), kospi: STOCK('韓國股市，記憶體股比重高。'),
+  vix: { bands: [[15, '平靜', 'ok'], [20, '正常', 'ok'], [30, '緊張', 'warn'], [40, '恐慌', 'bad'], [Infinity, '極度恐慌', 'bad']],
+    tip: '美股的「恐慌溫度計」。數字越高，代表投資人越急著買保險（避險），股市容易大起大落；回到 20 以下通常代表市場情緒穩下來。' },
+  us10y: { bands: [[4, '低', 'ok'], [4.5, '正常', 'ok'], [4.8, '偏高', 'warn'], [5, '高', 'warn'], [Infinity, '危險區', 'bad']],
+    tip: '全世界借錢利率的基準。殖利率越高，企業借錢越貴、股票（尤其科技成長股）越不吸引人；突破 5% 常引發股市賣壓。' },
+  us2y: { bands: [[3.5, '預期降息', 'ok'], [4.5, '中性', 'mute'], [Infinity, '預期續升息', 'warn']],
+    tip: '最能反映市場猜聯準會接下來怎麼做。比現行利率低很多＝市場猜會降息；比現行利率高＝市場猜還要升息。' },
+  dxy: { bands: [[100, '偏弱', 'ok'], [103, '正常', 'mute'], [106, '偏強', 'warn'], [Infinity, '很強', 'bad']],
+    tip: '美元對歐元、日圓等主要貨幣的平均強弱。美元走強時，外資比較會把錢從台股等新興市場搬回美國，新台幣容易貶值、台股承壓；美元轉弱則對台股較有利。' },
+  usdjpy: { bands: [[145, '日圓偏強', 'warn'], [155, '正常', 'mute'], [160, '日圓很弱', 'warn'], [Infinity, '干預警戒', 'bad']],
+    tip: '1 美元換多少日圓，數字越大代表日圓越弱。160 附近日本政府可能出手干預；若日圓突然急升（數字快速變小），借日圓投資全球的資金會被迫賣股票還錢，容易引發全球股市下跌。' },
+  usdtwd: { bands: [[31, '台幣強', 'ok'], [32.5, '正常', 'mute'], [33.5, '台幣偏弱', 'warn'], [Infinity, '台幣很弱', 'bad']],
+    tip: '1 美元換多少新台幣，數字越大代表台幣越弱。台幣急貶通常代表外資在賣台股、把錢匯出；台幣升值代表資金流入。' },
+  jgb10: { bands: [[1.5, '低', 'ok'], [2.5, '上升中', 'warn'], [Infinity, '高', 'warn']],
+    tip: '日本長期利率。日本利率越高，日本資金越可能從海外（包含美股、台股）搬回日本，全球股市少了一股買盤。' },
+  hy_oas: { bands: [[3.5, '平靜', 'ok'], [4.5, '留意', 'warn'], [6, '緊張', 'bad'], [Infinity, '危機', 'bad']],
+    tip: '體質較差的公司借錢要多付多少利息。利差擴大＝市場擔心企業還不出錢，常早於股市反映景氣變差；超過 6% 多半是金融壓力大的時期。' },
+  wti: { bands: [[70, '偏低', 'ok'], [90, '正常', 'mute'], [100, '偏高', 'warn'], [Infinity, '高', 'bad']],
+    tip: '油價越高，通膨越難降，央行越難降息；油價太低則可能代表景氣轉弱。' },
+  gold: { by: 'change', unit: '%', bands: [[-2, '急跌', 'bad'], [-0.5, '小跌', 'mute'], [0.5, '持平', 'mute'], [2, '上漲', 'ok'], [Infinity, '大漲', 'warn']],
+    tip: '避險資產。股市跌時金價通常會漲；若黃金和股市「一起大跌」，代表投資人缺現金、什麼都賣，是流動性壓力的警訊。' },
+  btc: { by: 'change', unit: '%', bands: [[-5, '重挫', 'bad'], [-2, '下跌', 'warn'], [2, '持平', 'mute'], [5, '上漲', 'ok'], [Infinity, '大漲', 'ok']],
+    tip: '高風險、高槓桿資產，常最早反映市場資金是否充裕。比特幣重挫往往代表風險胃口變差。' },
+  fed_hike: { bands: [[30, '不太可能', 'ok'], [70, '五五波', 'warn'], [Infinity, '幾乎確定', 'bad']],
+    tip: '市場押注聯準會下次開會升息的機率。機率很高時，結果多半已反映在股價；真正影響股市的是「意外」：該升沒升或升更多。' },
+  us_cpi: { bands: [[2.5, '接近目標', 'ok'], [3, '略高', 'mute'], [4, '偏高', 'warn'], [Infinity, '高', 'bad']],
+    tip: '美國物價漲幅，聯準會目標是 2%。越高代表越難降息、甚至要升息，對股市不利。' },
+  us_core_pce: { bands: [[2.5, '接近目標', 'ok'], [3, '略高', 'mute'], [Infinity, '偏高', 'warn']],
+    tip: '聯準會最看重的通膨指標（扣除食物與能源），目標 2%。' },
+  jp_tokyo_cpi: { bands: [[2, '溫和', 'ok'], [3, '偏高', 'warn'], [Infinity, '高', 'bad']],
+    tip: '日本通膨的先行指標。越高，日銀越可能升息，日圓可能急升（見「美元兌日圓」）。' },
+  nyse_breadth: { bands: [[1, '上漲較多', 'ok'], [2, '普通', 'mute'], [3, '偏弱', 'warn'], [Infinity, '全面殺盤', 'bad']],
+    tip: '下跌家數是上漲家數的幾倍。大於 3 代表不只少數股票跌，而是幾乎全面下跌。' },
+  tw_breadth: { bands: [[20, '全面下跌', 'bad'], [40, '偏弱', 'warn'], [60, '普通', 'mute'], [Infinity, '普漲', 'ok']],
+    tip: '當天台股有幾成股票上漲。指數漲但這個數字低，代表只有少數權值股在撐盤。' },
+  tw_margin: { by: 'change', unit: '%', bands: [[-10, '斷頭潮', 'bad'], [-3, '減少', 'warn'], [3, '持平', 'mute'], [Infinity, '增加', 'warn']],
+    tip: '散戶借錢買股的金額變化。一週大減超過 10% 通常是股價大跌、融資被追繳斷頭；大增代表散戶積極加碼，過熱時也是風險。' },
+  ai_debt: { tip: 'AI 大型科技公司為了蓋資料中心借的錢。借越多，一旦 AI 獲利不如預期，還款壓力會拖累股價與信用市場。' },
+};
+const levelOf = (r) => {
+  const g = GUIDE[r.id]; if (!g || !g.bands) return null;
+  const x = Number(g.by === 'change' ? r.change : r.value);
+  if ((g.by === 'change' && (r.change === null || r.change === undefined || r.change === '')) || !isFinite(x)) return null;
+  const i = g.bands.findIndex((b) => x < b[0]);
+  return { i, label: g.bands[i][1], tone: g.bands[i][2] };
+};
+// 級距文字，例如「<100 偏弱｜100–103 正常｜…」
+const bandText = (g, i) => g.bands.map((b, k) => {
+  const lo = k === 0 ? null : g.bands[k - 1][0], hi = b[0], u = g.unit || '';
+  const range = lo === null ? '<' + hi + u : hi === Infinity ? '≥' + lo + u : lo + '～' + hi + u;
+  return { text: range + ' ' + b[1], on: k === i, tone: b[2] };
+});
+
 function drawSummary() {
   const n = (s) => IND.filter((r) => r.signal === s).length;
   ['red', 'yellow', 'green'].forEach((s) => { $('n-' + s).textContent = n(s); });
@@ -357,6 +423,7 @@ function drawSummary() {
     const name = mk('span', 'kpi-name'); const dot = mk('span', 'dot ' + (r.signal || '')); dot.title = SIG[r.signal] || '';
     name.append(mk('span', '', r.name), dot);
     const v = mk('div'); v.append(mk('span', 'kpi-val', fmt(r.value))); if (r.unit) v.append(mk('span', 'unit', r.unit));
+    const L = levelOf(r); if (L) v.append(mk('span', 'lvl t-' + L.tone, L.label));
     k.append(name, v, chg(r)); box.appendChild(k);
   });
 }
@@ -388,12 +455,22 @@ function drawList() {
     if (isStale(r)) it.title = '資料較舊（' + r.as_of + '），請手動更新 indicators.json';
     const dot = mk('span', 'dot ' + (r.signal || '')); dot.title = SIG[r.signal] || '';
     const v = mk('span', 'item-val', fmt(r.value));
-    const note = mk('div', 'note', r.note || '');
+    const note = mk('div', 'note');
+    const G = GUIDE[r.id], L = levelOf(r);
+    if (G) {
+      const gb = mk('div', 'gbox');
+      if (G.bands) { const sc = mk('div', 'scale'); bandText(G, L ? L.i : -1).forEach((b) => sc.append(mk('span', 'band' + (b.on ? ' on t-' + b.tone : ''), b.text))); gb.append(sc); }
+      gb.append(mk('div', 'gtip', G.tip));
+      note.append(gb);
+    }
+    note.append(mk('div', '', r.note || ''));
     const src = mk('span', 'src');
     src.append(document.createTextNode(r.manual ? '· 手動 · ' : '· '), link(r.source_url, r.source_name || '來源'));
     note.append(src);
     it.addEventListener('click', (e) => { if (e.target.tagName !== 'A') it.classList.toggle('open'); });
-    it.append(dot, nameWithDate('item-name', r), v, mk('span', 'item-unit', r.unit || ''), chg(r), note);
+    const nm = nameWithDate('item-name', r);
+    if (L) nm.append(mk('span', 'lvl t-' + L.tone, L.label));
+    it.append(dot, nm, v, mk('span', 'item-unit', r.unit || ''), chg(r), note);
     box.appendChild(it);
   });
   if (!rows.length) box.appendChild(mk('p', 'empty', filter === 'alert' ? '目前沒有紅燈或黃燈指標' : '這個類別目前沒有指標'));
