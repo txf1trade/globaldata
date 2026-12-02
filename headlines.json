@@ -1,6 +1,46 @@
 {
  "rows": [
   {
+   "id": "n8",
+   "date": "2026-12-02",
+   "topic": "聯準會",
+   "title": "「日銀註定跟著聯準會走」：弱勢日圓逼出史上最被動升息循環",
+   "source_name": "CMoney投資網誌",
+   "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQNEx6OS11U0JodGE5TVV1Tkp6Z3dDNkMxUGtoRkM1LWdmT3F2XzVUNTlZem1jS2ZyNlBNM2Q4Yks0VkROc0JFN3NCZnJGRTRxaU85U2FkdVJ1WW5QQTk3NGVUTUhubTJleC1US1BCQ0FkNjFpc2pITFZkQVEtWVNlMzRIcjdkM2ZmeHVaaVJn?oc=5"
+  },
+  {
+   "id": "n9",
+   "date": "2026-12-02",
+   "topic": "美債殖利率",
+   "title": "10年期美債殖利率重返5% 美股照樣走揚",
+   "source_name": "鉅亨網",
+   "source_url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBjUjVFYnByaWUzeUVUdGpnVi0zYkhRamd0MUU0NmpVZWg3V3dMdmFrQ0w1TmY0c20xdHR4ajdBUzFxV1FkSDhMTGNrTQ?oc=5"
+  },
+  {
+   "id": "n17",
+   "date": "2026-12-02",
+   "topic": "台股",
+   "title": "三大法人買賣超 – 外資買超(2330)台積電、(2603)長榮，投信買超(2383)台光電、(2313)華通，法人合計賣超10.61億元",
+   "source_name": "永豐金證券",
+   "source_url": "https://news.google.com/rss/articles/CBMi0gRBVV95cUxPZTYyVWYzdnYzbGg5bk93dmk3c3BsN3pBa2gtTWZDQkZUNEZhMFlOVDZmQXFEX29MMWR3ejU3LUlvS1hPQ3BGY2N1Sk02dUpnOGlFZzRGLXpobmVaeGgySno3cVY5bTc4OUtIMExFamJNblpyXzctNGlvX2dkeWtLdHl6cXplMm9jck9OdGdRQ1ZzQTM2cV9GZUZtZ1JoT1BvUGZQV2dwQ1ZpR1VhY1dwYXB4N2dWcWNCLXBBeGZkenl3dEpfOGhnZUE0UElUNG50My1LbW9XamVVaTJxSXdYenNjMVp1Z2UtUHZRUEhZclIyLUt2cUMxd1ZHQ29BWVNaTjlrQkd0VXBabllScWlXS1B0VGpXbEVGeF8xSnVqVUMtcHU0STlKY2VDVjJnTmo4ZWgzRkZjNWM5WHJRNDNPRUVoT0NqREg1b0x6aXd4NjIwdjhBdW9xS3JhZC1RN3JSQXVQaW95RkFRc3pFTmxUMnh1QmpMQVpZQW5aM3pqMUp6MlA2QlcwTV9vWmxLekU5UjZfLUk4MWdScXZZeUJwM3pPc2gyQTdHeERmMGs4Z3hJMWFILXQ3cHVrdTlTWF9LVl9UZGxIRklKV0tzRWhLVTU5aFNvcFVCNXdNMTVLTndFSUw0V0FVdXZDakZWZXBqd21Zc1Jrd0RyNnAxd29PZDZ1RHYzT3pVT2xJOG9QRzRXZGM1ZUdfMTNMajBnMzltWVJ0RlQzUFUtMEhMN2lhaFN3dkkzaU9GUjNwXy1ja1lTOWFrTGpNd1ZhdXlXTWNrZXc?oc=5"
+  },
+  {
+   "id": "n18",
+   "date": "2026-12-02",
+   "topic": "台股",
+   "title": "【Follow法人】台股翻黑兇手抓到了！外資終止連2買 三大法人小幅賣超10億元",
+   "source_name": "Yahoo股市",
+   "source_url": "https://news.google.com/rss/articles/CBMi0ANBVV95cUxQSXFYbDJaaFYyMUwzOHBHRjJRMjFvdWJwMUdvSE9fOWJ5VldsczB4Ym9VQkdFalRJclFHYkpUOUxCdzZyc20wZVczaEl3YlI5bHB1WmpyaWdxWFBteDloVUF1MHFYOXc1SnZZZzBSUWV1QnJIWWdPam55ZGZHYjFJclBaWmp6a19iUXVRMzE5Y1VwdU9yVzQ5d05KMWZ3SFQ2UEN1YXVTdHg2VG9iOXo0bkk1X3NsNnRNbHp4ZU9tcWk5SmotWXdGVHdFLUg0dENYUVVrR1dGVGYyaU1fOGMtTzU2YXo1NUlTdUZ6YU9Mcld3R1hGUi1WX2Z2T0RjMndUM3JhYm41SlhMQ3MzTlo2ZUdBaUZOMXo2X1FFejBlVTU4RlVmRmwyYU9CZUxrbzVGZkpmZFpabkJHY1B6Z3BYLWdUQ0w0ZlhnRFpHanhPRWYtVjBrcmsxV091ZDk0ZW03cjVubzcyZjJ2WEN6ejR2b195cTJYY3dXdzRoN2h4a0V5bnBaYTlMckFQbVRNczRaSlBVUUVnUzM0cW5NcklQSzdSdl84ejE4R2Zad3FNQTcwLW9Ra19ESVRBeGR4SXZ5YU1aY1pZQ2ZBeW9Ha1M3Nw?oc=5"
+  },
+  {
+   "id": "n20",
+   "date": "2026-12-02",
+   "topic": "台股",
+   "title": "外資大賣台股，該停扣還是繼續投資？歷史回測告訴你！",
+   "source_name": "鉅亨買基金",
+   "source_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPVDhlTWhRYktUVDBNWmYtZjg3dnFJSVoyN2RGVXZuNlMxQ2hnN0xZWXY3OXdqc1dkel83RFlqR2RGUWtMMnNESFRpV20tajB2ZFdSNEs1elpfQmQtOTdkVDlhN1pQbGdRTDJLel9HX1RJcUZzemxNVzRoWnNWaVBhbEI4ajZxM1ZJQ1Bv?oc=5"
+  },
+  {
    "id": "n1",
    "date": "2026-12-01",
    "topic": "全球股市",
@@ -17,7 +57,7 @@
    "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5qNEY5aXBvYjYteGVrU1F5dGdBbnpJT2ktYnBvWEFlM2MtdHZESWlsa2dYaE4zZm4tejQ5bkRhWUkxRHBYQ041MEhXcjZVV3dEY05VbF9YQ1dRTmVlbEZoMW5XWXc3MnJIclVWRHhjRE9SalRGNnBIYkh1OUNxZ28?oc=5"
   },
   {
-   "id": "n10",
+   "id": "n11",
    "date": "2026-12-01",
    "topic": "美債殖利率",
    "title": "科技股高檔震盪：美債的避險功能回來了嗎？",
@@ -25,12 +65,12 @@
    "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE80SU01RWJjSnlRSlpMcDVtVmdoR2dHM1lCSWs3ams2QnRLM2pjSXNoUHJYV0RHa1YzZ0xkSlBwMXBUUHdycnRrYnlpTmVhR0hlTG4zLVYxQXpCdEZqbHRsRUNJbG5TZ054Y0dGeUdROGxTRFpSLXNMWmwzSWVkTXc?oc=5"
   },
   {
-   "id": "n20",
+   "id": "n12",
    "date": "2026-12-01",
-   "topic": "台股",
-   "title": "三大法人買賣超 – 外資買超(6274)台燿、(8046)南電，投信買超(2330)台積電、(3711)日月光投控，法人合計賣超632.07億元",
-   "source_name": "永豐金證券",
-   "source_url": "https://news.google.com/rss/articles/CBMi6wRBVV95cUxQUUtfZlBqODZrZ3JfSGt2eWZ6a1p5RGcxcjJBLWlFVDlZV3RNVnNYX19BTGhMTno5NXltZmtQSjRlYmwzY2ZiWnJISW1LV0RrcmFiam5iU3ZXLTNQUUF3UGFwcFc5aFVJcU4xakdPbC05dm56bEJhM0JUVTcwOXNSVHpaS1FfU0hyQ0pHS0RXMklDNi1CbnJrYjFXbkdaNHF6ZkJfdHRIdW9pZzgtVkg3bHpVMmpSbEJKZ2d2SjYyd3NNVk9veFNpWXRHb2FSSlRPdV9MMjNTOS0xOVEzdTkwZ3VTcHo4WVhCZTZPLXI2SnVBcGU1SzRNNEhRU2lxV2RaLVhkS3pURDlZcERuaUZzbVRJT1NRc29kQmNSQWJXNEZKSHpqd2VRZUo1cFFNaUVaZHdNRWs4Yjlqd0NyTTVLeWg5Z2lRd1FFRHFlTnE3dkVnaHlfaWh2Y2tkeUtpSGJuSlFtVVFUMHBXTGg2cm1vamRwR05HY3djRUJrMUZfMWoyUVR1LXQ4cWE3c2JFQ3VfemJRSUNhRGlQcl9PZkFtSXFNaGM5eHJjOVg1SkFPekE3ODZMX3B2b0ZKUGljX2tsYlM5SmNTVDJ3YjBhS1BTYTlWQXV4SGNaeFZ6bnc2dTVwM0xXSXRULU1ibmgzM0V3YjdzbnRobFVYTUcwVWR6ZTRYQmQwdE5PeEV4bEF6TlpleUt2dkdpRkFYRWJPa2RtQ0w4cl83WlFSTzVieFQ1Nk1nZks5akZjQlhIb2FhV3hwUjBCQTBrQTBXWXI2c1FUNUUtN3p4OUN5Q2FZMm5QUGVFZ3dMMHFiZXpF?oc=5"
+   "topic": "美債殖利率",
+   "title": "2026政經大事》美債殖利率牽動全球資金貝森特搬出十八般武藝救債市- 國際",
+   "source_name": "工商時報",
+   "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE54SzlOY1hIbHhUcjRISlVZVHZVMEJTV0NkNEt4VTVMMTVfR0ZzREJ6dTNFR2YxcEZyUnBmQkxIX3NPaVpiajBmZVNubVdHVHZ6WC1UUnR2VWZkOWc0aGhv?oc=5"
   },
   {
    "id": "n2",
@@ -38,7 +78,7 @@
    "topic": "全球股市",
    "title": "全球股市齊跌，買債券就更安全嗎？",
    "source_name": "鉅亨買基金",
-   "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNMzdkLTVpekh6bUhCZHdwSmU5YzZBVURFS2FGY1ZObTFyd01ablkyby1zX0p3WDVBVnozSWUxWlBnNHJaakRxVFdPWnhUTF9uLTlvbVhKeTNJcUdGYlVKU0N1dllZVVRkMVB0NHh2dTZXalZzc3FmaVV2NHNBX2tUVVNVRjNadTNCaUViajV6SWtESUx0UWRPbW5n?oc=5"
+   "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOUGR3NmMzLUp1U1ZsMTdGRGtWTk5BRWNaTkZaaE45ekowcjVTOE1hcmctTnp0TFdwcXN1ZDZnaXNWZUxFaEs5eHdHckM4dnJfRzZFTkFscENEUnlKS08xVWhxakJQZUlRdFBqRmpIa1JmanlXSHJEYWNXSjdpdTUxZXdmUkJadHZqM0E?oc=5"
   },
   {
    "id": "n5",
@@ -49,52 +89,12 @@
    "source_url": "https://news.google.com/rss/articles/CBMi2gJBVV95cUxQeHVZTU9JRmJTQWpIbFprNjlYTW4yV2RIZDlRTW92QW4wOS1VbG8xZzBzeVdDeTItMWxCNUdaVks2ZUlvbG8tR21pUlVGeXlXdnRudWplV1prUGxvWXdZZ2tKNHB1MUJNYXNPR3BqR1M0S1pGSUxKcWE2RXBoQl8yWVhuZ2Fpc2wwdDRLUzU5STMtdUVIc2RscWhacGRDZHJBTDZyNG1vWVBicjljRDN2ZWtRaUQ1bGVkUldKVHprQjBYM3FNSDUySncyb3V3bDVGMFVLcTVEWnlZQVJrY29FSkJ0cngwcER3YW9OcHFlOHFiZUd5X2MtUTUzTFdZWmpvM3BMUHYtVXRtMGw1bG1DeVJrc2NOMUZOVWM1UFlIcmVXcVJSbzE0VFc5b1h1d016bGlNNlBkeC1ZUDdCRXlyMFdGU05CRnNiRDdSYU1oQlNGTFhrUkpZYUlB?oc=5"
   },
   {
-   "id": "n8",
-   "date": "2026-11-30",
-   "topic": "聯準會",
-   "title": "聯準會和台灣央行會怎麼升息？合庫首席經濟學家這麼看",
-   "source_name": "UDN",
-   "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9TNHhBZHZiMTJGQmpGckt4WE5RczhDdC1QX0pUSUZrTDVxSEJQLV95VnNCNldBWE80TzVSaTFtdXE5SkNJbVdxU3hmUWZJbzJtYnE1TXNn0gFWQVVfeXFMT1M0eEFkdmIxMkZCakZyS3hYTlFzOEN0LVBfSlRJRmtMNXFIQlAtX3lWc0I2V0FYTzRPNVJpMW11cTlKQ0ltV3FTeGZRZklvMm1icTVNc2c?oc=5"
-  },
-  {
-   "id": "n11",
+   "id": "n10",
    "date": "2026-11-30",
    "topic": "美債殖利率",
    "title": "《美債》靜待11月非農報告 10年債殖利率逼近5%",
    "source_name": "MoneyDJ",
    "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQdnB1bXNiRGlPcW5sekJHNTJ1NEFCbTZSMDJ4c05nTnFjLXV3dG92Q0NBYjhZZ0dTTjVibU9wRFdvaGlodHJzZ3VNbnZkTXJXcWF2N0RJa0k1WHFTb2lHNGJ6Qnh6UTVybHBEQWNOYkNaR1VlWVA5VGNBSkRtWkFMdHUzZGNqTEJ0RXozR1pxYkdaQQ?oc=5"
-  },
-  {
-   "id": "n19",
-   "date": "2026-11-30",
-   "topic": "台股",
-   "title": "別被外資賣超數字嚇到亂砍股票！數據揭台股4大被迫調節真相：不是跑光而是留太多| 股市要聞| 股市",
-   "source_name": "UDN",
-   "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE10T0lBbWo5ck5uRGdWdHA2UXdsSlhjbTF3OFJfbHJxZmItYjZQRkpJMERDTU4wTldydjN4dkNkaEhvN3V6S3JHQTFveUdCRVh3?oc=5"
-  },
-  {
-   "id": "n16",
-   "date": "2026-11-28",
-   "topic": "AI",
-   "title": "AI 股拋售潮——發生了什麼事？｜The Plain Bagel",
-   "source_name": "BigGo 財經",
-   "source_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBxN1N1ZDdINTBBZGJDcE5KMmFqWjkxTEx6UTZSOFkxUU9qX1A0ZXhaY0Q4a3hIVzFpbW44YWp1blNvOWJTR01WZmxaTXBsYklCRzY3UnlJcWpEWTJQbVVaX1ZKNA?oc=5"
-  },
-  {
-   "id": "n9",
-   "date": "2026-11-27",
-   "topic": "美債殖利率",
-   "title": "美債殖利率大漲 外資為何還在買？",
-   "source_name": "工商時報",
-   "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9pT082NUNETWdoU2JKVnJFbFJLQmdUeGJGc0xRNUt4NGJ0V2ZIQmNpTG9uNTF6Zi05WWhTVTRuRFM5T19OT3RHVXJMSHFHV1F3N0VBUjlobTFtNzZ1aFAw?oc=5"
-  },
-  {
-   "id": "n12",
-   "date": "2026-11-27",
-   "topic": "美債殖利率",
-   "title": "亞股反彈壓抑避險需求 美國公債殖利率隨之攀升",
-   "source_name": "鉅亨網",
-   "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBzTGRIdS1aSlJtcUgtOG9NdkVyX0lVX0dfUHpGcVJOY2R2cGVRQzdVNEpKVlI0bjhBNGF5YVVZdkFUYlN3MjV4dDl6MkE2QWs?oc=5"
   }
  ]
 }
