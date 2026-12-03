@@ -1,17 +1,6 @@
 {
  "rows": [
   {
-   "id": "gdp_pce_nov",
-   "date": "2026-11-25",
-   "tw_time": "21:30",
-   "region": "美國",
-   "event": "GDP＋10月PCE",
-   "why": "通膨高於預期＝偏熱，12月升息幾成定局",
-   "source_url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-november-25-dow-sp-500-nasdaq-pce-inflation-data-091428237.html",
-   "result": "核心PCE年增3.3%、PCE年增3.8%；Q3 GDP上修至年化4.3%",
-   "guide": "Fed最看重的通膨指標，目標2%。核心PCE月增0.2%以下＝降溫；0.3%以上＝偏熱，支持續升息"
-  },
-  {
    "id": "thanksgiving",
    "date": "2026-11-26",
    "tw_time": "全日",
@@ -273,6 +262,15 @@
    "event": "日經225 月結算（SQ）",
    "why": "以開盤價結算，開盤前後常出現大額買賣單",
    "source_url": "https://www.jpx.co.jp/english/derivatives/rules/last-trading-day/"
+  },
+  {
+   "id": "auto_hol_XNYS_2027-01-18",
+   "date": "2027-01-18",
+   "tw_time": "全日",
+   "region": "美國",
+   "event": "美股休市（金恩紀念日）",
+   "why": "美股休市，台股與台指期夜盤少了美股方向，流動性較低、隔天容易反映兩天消息",
+   "source_url": "https://www.nyse.com/markets/hours-calendars"
   }
  ]
 }
