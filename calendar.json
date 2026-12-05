@@ -1,15 +1,6 @@
 {
  "rows": [
   {
-   "id": "thanksgiving",
-   "date": "2026-11-26",
-   "tw_time": "全日",
-   "region": "美國",
-   "event": "感恩節休市",
-   "why": "11/27提前收盤；交易量少時價格容易大幅波動",
-   "source_url": "https://pro.thestreet.com/market-commentary/the-week-ahead-time-for-a-bounce"
-  },
-  {
    "id": "tokyo_cpi",
    "date": "2026-11-27",
    "tw_time": "07:30",
