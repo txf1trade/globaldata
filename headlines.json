@@ -1,6 +1,22 @@
 {
  "rows": [
   {
+   "id": "n7",
+   "date": "2026-12-06",
+   "topic": "聯準會",
+   "title": "Fed 本周調升利率1碼已成市場共識 美明年升息次數盯兩大指標",
+   "source_name": "經濟日報",
+   "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE93NXlieUF6aXI2ZkEtRk1qeFk4blhOTVhVVERDa0tuZ0IxUkRPVWNEQ1hnamZZeFlBaXdfQzRhcWJKeURxbWNUOGpwUjB3aXM3T3JyX1Y5Wk41Z9IBX0FVX3lxTE9ZcV9DQTQ1X1RHY2hTaHhULVdCZ0ZKMG9TUy1ieko5c3BQNklWY1JjMU84ZlRHZnUzWUUzcUFGU0FnRE80d2FPanc4SVg3M01iNlpPMk5vNFFoZVh6SnA0?oc=5"
+  },
+  {
+   "id": "n8",
+   "date": "2026-12-06",
+   "topic": "聯準會",
+   "title": "美國聯準會利率決策會議登場 料再度升息抗通膨",
+   "source_name": "Rti 中央廣播電臺",
+   "source_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFAtd2V2cl9CLUdEYml3NGJEcHpEN1N6cWJnemFQMDNXN0xJdGFneDNMMW5QdW5DOGxqMkduMU51YWY4UldrbFF3aXdZZElzQ1lsRlo3VnZVQlo?oc=5"
+  },
+  {
    "id": "n1",
    "date": "2026-12-05",
    "topic": "全球股市",
@@ -9,12 +25,12 @@
    "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5BaGRsc2Y1WmRMQV9Bd0xNQ1F5SFpwa3gtSlNtNjBOZUNRYW5pS1V2YmRwZXd3TFVCLTc3RHdDOGtJNlVYazZ0UXhZUFNJNU0?oc=5"
   },
   {
-   "id": "n3",
+   "id": "n6",
    "date": "2026-12-05",
-   "topic": "全球股市",
-   "title": "全球股票基金單周吸金171億美元 投信「這7檔」抗震創新高",
-   "source_name": "三立新聞",
-   "source_url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9PY0pzUXU2NHotX3BZdlBTY25Dd241VmIyLXhCNFppNTB0ZWpTd1FIbzh0RVlET2IwbXlYMGIzZnVoWHhHRTJCMG9hRQ?oc=5"
+   "topic": "聯準會",
+   "title": "輝達財報延期疊加升息陰影 美股反彈走勢面臨聯準會考驗",
+   "source_name": "Yahoo股市",
+   "source_url": "https://news.google.com/rss/articles/CBMiiANBVV95cUxNSS0zZjlWSEFUMUVfVTZOa2pCOV9EWWF2OUpyeTJyU0EtV0E4NUpveEdOclpQVzZMN3lIRzUySUk1SHNEbmc2LTdMNm9XVHVDSnBpMmFxLUFRclJXczJoT1BrbFlIX014aERwVERGcVl2SlZiSV9NU2paNW5wOGlqX0RXMUpWOFRnQ1FuR3NUejZIUmR0emFTZDEtLUdOUmRUUTJSSUVsYnhtajZxb2dWWHhGVW5PTGF1ZlZnWjZxSU9iQ1lNZ1hFVmpaZFZCVU96YldZb3psVERCTHV0dVJlYUZCX0N6YXhjdHFoLUowdXlCMS1XdUZqNV9PRURwTEE4OUZLdmlvNmFBOHNEVWpObnlVQTNIdG5GZlRSMW44RWhDSWw0UUkydl9yalZCVUdwdDRXb1hqRzhZVkVJcEdYVTNnVnBUR0NjYml1WHRVQW9KeWtIVnQyUDRuVnItWmdERUpLMl9pNlNzZ0J2ZnU4eGdIc2Y2MEZkMURWcmFGcUpBVHFyM1luZQ?oc=5"
   },
   {
    "id": "n13",
@@ -41,20 +57,12 @@
    "source_url": "https://news.google.com/rss/articles/CBMi5wJBVV95cUxPeVZ0V3Q0bjlzMEFucUlpdWJ1Z21sZ3RBTk53bHlhc3dIcldRaTUwbHFZUXpNdG1HUzNmZTVPXzdNRWphMFJLRm1uTnI1YjhLVHhpM0NDWGU5bk5kQ1d4bU1NOVg2d1llZFFrOGVTZ2ZYWlI3bVYzcFExc1d2OGlmejBXZGZydHNpSTJUdVR1MGN0UGxqb2piR3lzcU9zMlN1RS1oU1QxNFg3MENvblFGalNCUnJOQmJSYXFkNVF6TmNVcHFZMU1JQ0ZtZ2VUNEVtM1praW9DZko3R2lkb1FQbk5fZjVHVTNPc2hadjN0QXJ2MjVCb2hCa2JYX3hyaGp5UFlxMW5NSzQ1U1o5MXpNSy04eUhoQUNoaHdKQkhxNHlOUUdpRHZZUzI3dFhvSGIwMjNLaV9tZW5MY2pneTJYazk1QmR2eWh6TnFJa0VRTFVNOXZ4M2FJTFkySWU4OFhKNjJPY3k0bw?oc=5"
   },
   {
-   "id": "n7",
+   "id": "n3",
    "date": "2026-12-04",
-   "topic": "聯準會",
-   "title": "美國通膨創近年新高！高通膨下的股市怎看？",
-   "source_name": "鉅亨買基金",
-   "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOYlMwTlBGT1E0ZWQ1Qk5kc0JrRFlOTUVDaUtLN0l0WFNPRGRHXzhXRG9xaDdPcXNsVG9qVWlzUlVjRGlVdzNQSURqT1Awb2d4WFFWUkRha3M2NXprYTRMT3JUZ25ISUpNT2ZqY25PRkx5RFhyMGlUbzd3dEVJWTNxaldyc29wTG1fU241Q2hxLV9sYW5mUXJCQVVR?oc=5"
-  },
-  {
-   "id": "n16",
-   "date": "2026-12-04",
-   "topic": "AI",
-   "title": "標題 : 納指開盤遭重挫！輝達傳延檔10?Q引爆AI股拋售，晶片股大跌衝擊市場情緒",
-   "source_name": "CMoney投資網誌",
-   "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNndyak1IVVQ4cmhGZnNldmNweElxVTdQODREYy1OUHN1RWQ4SVB2SEV6NUQzak04MEZORXZHUWlWWllqR3NRdVdYNnBXbzZUcWZKSDF5cTRwZjRNY1BXenBMWGd3akFuZTN2MTFoMkx2MFdxNFhoalJyY2gwaml1X0JEcXJWZ05xR2JJWTF3?oc=5"
+   "topic": "全球股市",
+   "title": "富時指數是什麼？富時指數成分股有哪些？富時指數調整時間？(2026年12月18日收盤後生效！)",
+   "source_name": "永豐金證券",
+   "source_url": "https://news.google.com/rss/articles/CBMimgRBVV95cUxQX25SNlBfU0RzV0w4X0RoU0d1UGdoN2wtcU5lU0ZYbjQ4Y21SbnBGSE1xbk1lUHNMRkhnaUhTOWFsQUFVZ1hTNGFIcVpNWUFQQXV6Q0xBSmRPbXFEbFVmTFNMa3lqVWV4Sm1HeS1tMTFUcEVsbEhHSzBIaklEQ3dYeUxpTHhRbzBTREg4XzcxT1p4MkhQX3UwYUtlQ2NSYWRnX2puV2hTSkhvd1Y4RG1LeFVQRmFsQ0hlcDY3VXVnTy1fendhQ0h0d1h3M1c4dWN0ektWc0NiMmpITE11amV4QUZuc29jUG5YcUE4eHhHWldhVXhKbUswTGJ6RVh3YmpmZFVQa3JvOENBLXlOUEIxNnhyY1dBZV9seWgxQzZwbWpzcFZwQTI0el9ZNDlWbnBZb3ZtcEZFOUdDSjVJQ2VjcUtsaE41ZnhBSnpMamxXM19HRDc4Y3BzNThBTi01Q1ZPNW1kSVYwRVNZd0hrR3hQaXdtZFNVZkRjQVpTYlpsRERZbDFsaUxOMmppOV9kVzE0OTJiQ0gxNlZSZ05TU1RMc0pwTFBERGtmc3VPbjQtSjg2YUFmS24xeHBwelhYOGhoTUxHcG9jS0YzOU8zXzUyVjhjVnVPT25wazh6Z2tsU0JUVzBiQU5vRkN1azdJN2Jhb1ZhUEd2Q3ZrYTRrS1pRUVVhSUtVdmgtaXJ4NjMwbnd4ZXd4S2dwZGJn?oc=5"
   },
   {
    "id": "n17",
@@ -71,14 +79,6 @@
    "title": "【Follow法人】台股跌逾千點凶手是你？外資賣超412億元 分析師揭原因：與川普有關",
    "source_name": "Yahoo股市",
    "source_url": "https://news.google.com/rss/articles/CBMi9ANBVV95cUxQNTNvczNpODRKTFRBemd4SW90cmlNQVMxdWU0eGNYTHZxSHR3M0ktXzV0RXhSNjVkODBwLVdtSjIwVE9CMG0xaTRmR0QzUWdGOU1jdWtjWGxjUHBlalZIWEgwMEF4R0NJaXFVQV9OY2ktWGd3Q3lPX0htaXB0aV8xTjFiekdQTUJYSUNWeHNEQUtiSmJoYXFZRHdTVlQ4QnRyRG42Y2oxektDV3ZkSXNWa2VNZnl5LW1yV005eHdJYWNfS3d5b1ZfcmFxajBKS25DaVB4bFhmRGZYTkctNGg5ejNfU3Q4eFZ5X2xsWm5kZzg3TF9KSDNSNXpPSlltQkl3SnZJZkZncmxSMnVOaFhnaGFwRE1rY2pTSXlxSkE1UjVZRWxhRERuWWF5cWN1S3NtVFNnRDlULTBhUXpoZzg3UGhfYWgxVlV6T3MzMHpyQjNERzhqYXhFekptZEFBTk5taWFzUzRHbDJuQzRfdXNkcFUxYmxSSGJpOEtNSXZCSmsxa1dPX19ZTTkzYnBpWk4tLTdHR1lKV2E3WjZaRkplZUlHczBVV25tc3IySHB3di1NWnUzT1dkZ3BiZHFNSzNzLUVDelJhQm9nWkh0ODVVbUFmYlVyY09wSVJQTzN0bkR5am5SZUZoRkYyTTEtbXZ0S2Izcw?oc=5"
-  },
-  {
-   "id": "n2",
-   "date": "2026-12-03",
-   "topic": "全球股市",
-   "title": "鉅亨投資雷達》全球股市齊跌，買債券就更安全嗎？",
-   "source_name": "Yahoo 財經",
-   "source_url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxQU0hSOVNmNmdkV2JxZVNSZ1JNVVdCdEloalVEaWVpTG1kUGhHaDd6UnVZcUpIWkhSVVNoZ3dqc1p2SlB3V3RYX0hxdjd3anVUZ0VQbXJFQ1FhTFFNdF9qbmRSMjhTYkRiXzZmLXI3ZWQwNXJPWnRROGVGa2xWbWpQNTFqRERVZ0V1Rjc5UGJuaG1POENrQXNyY1ZOWUVpa2JWWU9jaGNabEFzeGFOZmh2TkwtcmxIY01HMXJUa3k1bFlITXVnRjBPWFE2MzFFSnExMEltczU2c2JCSllIV1J3ZU1SNW11b2MtSVRZN2lPVzVxeGFKRDNsSkRpTzczOE5FQ3VoVkpuQ3FabTR6Z3pvanNiWFprdjl3QVhsZGJ1ZTNfdEhlUTBJU1ozajJkYk1rbzZZUWM2MWw0SWpIdGlobEhtNDEzbzBnOTZ0RnJkTng?oc=5"
   },
   {
    "id": "n4",

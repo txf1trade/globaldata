@@ -1,34 +1,6 @@
 {
  "rows": [
   {
-   "id": "tokyo_cpi",
-   "date": "2026-11-27",
-   "tw_time": "07:30",
-   "region": "日本",
-   "event": "11月東京CPI",
-   "why": "日本通膨領先指標，影響日銀12月是否升息",
-   "source_url": "https://pro.thestreet.com/market-commentary/the-week-ahead-time-for-a-bounce",
-   "guide": "日本通膨領先指標；高於預估＝日銀12月升息機率提高，日圓走強"
-  },
-  {
-   "id": "auto_sgx_202611",
-   "date": "2026-11-27",
-   "tw_time": "13:30",
-   "region": "台灣",
-   "event": "富台指（SGX）11月合約結算",
-   "why": "結算價取台股收盤前25分鐘平均，外資期現貨部位調整可能放大尾盤波動",
-   "source_url": "https://www.sgx.com/derivatives/products/ftse-taiwan-index-futures"
-  },
-  {
-   "id": "auto_early_2026-11-27",
-   "date": "2026-11-27",
-   "tw_time": "提前收盤",
-   "region": "美國",
-   "event": "美股提前收盤",
-   "why": "美東13:00收盤（台北11/28 02:00），交易量少、價格容易大幅波動",
-   "source_url": "https://www.nyse.com/markets/hours-calendars"
-  },
-  {
    "id": "jolts",
    "date": "2026-12-01",
    "tw_time": "23:00",
@@ -262,6 +234,15 @@
    "event": "美股休市（金恩紀念日）",
    "why": "美股休市，台股與台指期夜盤少了美股方向，流動性較低、隔天容易反映兩天消息",
    "source_url": "https://www.nyse.com/markets/hours-calendars"
+  },
+  {
+   "id": "auto_txf_202701",
+   "date": "2027-01-20",
+   "tw_time": "13:30",
+   "region": "台灣",
+   "event": "台指期1月合約結算",
+   "why": "結算價取13:00–13:30平均，結算前多空攻防常使尾盤波動放大",
+   "source_url": "https://www.taifex.com.tw/cht/5/fSPCalendar"
   }
  ]
 }
