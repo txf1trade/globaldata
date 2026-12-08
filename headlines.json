@@ -1,7 +1,31 @@
 {
  "rows": [
   {
+   "id": "n7",
+   "date": "2026-12-08",
+   "topic": "聯準會",
+   "title": "〈紐約匯市〉美元走軟 市場已預期Fed本週升息",
+   "source_name": "鉅亨網",
+   "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1sdFM2NjZ5enR3NEFtTGJtRldnbDhXajZ0TDZ2X19VMzNObEJ2OWdQc1phQkxkYko2T3hlVUVkSlZHYk41WUdsaGxxQnVKYm8?oc=5"
+  },
+  {
+   "id": "n8",
+   "date": "2026-12-08",
+   "topic": "聯準會",
+   "title": "美國11月意外減少6000個職缺 聯準會本週恐續升息1碼",
+   "source_name": "Yahoo股市",
+   "source_url": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxObURjRWhaTnB5OEE1TGhWeDExZzJxLUlCSjZQaXgzamxQZTVjeWhIZnI5WGkzNEN6VEk0UnRGV2tsdVVET1ZNMWJzT0N0UmxIOHp1NGpLSkQ0V3dJem95V1hVUEQwUTRVUU9LY3NZaWJXYkxVUTYxYjF5aWk3c21ETml1cE5RT3NzS1dIWEVyT1hoUGFYc1BPVjlRTnhpUnlfMGEzZFhTanBmc0ZSeU9sQTJicURMTTBET2dzdkpNTzZQUTczZjZyRVZtOVo1N2FWZy1oTWFKS2hqeXNmN1M4M1Rqb0xkcHNkZzR0ampfRDlCTnNVQV9SX1AxVkhTWTVXYzg4SHd4ZTQtcmZqZzBSTDdoR1VvcXNxS0c5N2hGWXR0Y3JvRnFfR2NYNVFvRGxaeXktWUJkcGdvNTZNajBZMm1fbzE0WkJyQm1Cbkh4cHZ0TzJCV1E?oc=5"
+  },
+  {
    "id": "n2",
+   "date": "2026-12-07",
+   "topic": "全球股市",
+   "title": "高利率與市場震盪環境 優化價值投資展現韌性",
+   "source_name": "MoneyDJ",
+   "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQemZoMFZlMDR0dDZmeTZkaUxJMHZhRnU3eGpsdTdVOURLVmNpSE9FSkRlMUZJMHlFUWxWMXN4LVBxSy1KSjdyemVmdjM5a3gyOEhvejZsdG01WVVRR1MxTVlDOWxLQTlJUm9qWkFDVjlXLTl1THBlaWZ1alh2U3hneVdfNWF5TTZCaEZaU25NYzZIWVdHdmZB?oc=5"
+  },
+  {
+   "id": "n3",
    "date": "2026-12-07",
    "topic": "全球股市",
    "title": "美股「23小時交易」今上路！3大風險一次看",
@@ -12,20 +36,12 @@
    "id": "n5",
    "date": "2026-12-07",
    "topic": "聯準會",
-   "title": "Fed 本周估升息1碼 明年將再緊縮",
-   "source_name": "經濟日報",
-   "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1mb3IxSkM3RHVLM3ZwNEtlTFF5aWw1SXVseUxqOTZMVTdlbjV4V09ZMmx2UU1LUjEyZWZsMXhrMVdVazRlNUVrNXd0ZGtrTzZNVDd0NDE1bUtYQdIBX0FVX3lxTE9jd29vY2xTaDZrd0ZYdEFpTHdreXR0U29ESk1ub2hGQThDRmNQdWh5UlAxblVxWGNEMXVMNlFzUWtNd0FBRGtNTkFzRFEyeE1TaVJXc0ktZUxrTG8tYVkw?oc=5"
+   "title": "聯準會12月升息1碼機率逾九成！93位經濟學家一致看升，2027還會升幾次？",
+   "source_name": "遠見雜誌",
+   "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1JNExQT3pmR1FlVG1nNXVLTnB6WVVHUm5UX2N1UW9UZmZPSHRUeDBsd2RHWi1ncVdURHpuVnNJOVE1S09DWHZZbG5IYmhIQQ?oc=5"
   },
   {
    "id": "n6",
-   "date": "2026-12-07",
-   "topic": "聯準會",
-   "title": "痛批Fed利率太高！ 川普不忍了：美國需要「巨大降息」",
-   "source_name": "Yahoo股市",
-   "source_url": "https://news.google.com/rss/articles/CBMixwJBVV95cUxPOVQ1Z0c2ZVdLVmJVSzRGNEs4WlFKUnJGMkhpM0NHMExtX3JnYmRwRDhhTnRYUkVQWjVVYkFBUnV1ZGNOWG1zWUNKSDlGS2RqSjN2cklsM004b1U1dEhvOF9TU3dyR1FhWVctSjlLdUltNUp1b0VtYVZEckZEU2x0cG5ZWFBpMjZKLXNXVmltVS1hQ1lVZElmcWpkQzU2cGJMRmJwbGQ2QlFUODhiWVdzby1ObjFsZ1pWOVhFSElhUEk5UU4yQ3g5LXlWTXloYkZZdkluYXV1WFBFTllSdnZBcHJoZlNZeEw0czYxRGloTHJEWG9DMnI1OHNKS29PTnRodG9JemFzRHVidEtJZDFFNDBNXzFjSzdpWHVSeTRaSlFCQjVUdk1KS3ZCOFpMSmF2azltWnIxVjMyaDByY093ckw4MjRKWkU?oc=5"
-  },
-  {
-   "id": "n7",
    "date": "2026-12-07",
    "topic": "聯準會",
    "title": "Fed升息在即 川普施壓：應「大幅降息」",
@@ -49,20 +65,20 @@
    "source_url": "https://news.google.com/rss/articles/CBMiygNBVV95cUxQVGFCMExhcy1pY1QwT19UZHZrdUhfbUlqQ0FwdU5OeVZBSmVxQUlQa2FKaTV0dkplazNHLTdtYVVGa0d5T0NPT3VRS2JEamluSi0yVHAxVVZpZEZTUTYtaWhTWHVfLVVORkcxNllLcEtqQXFrc2pBMlp1TVZNaEY2c3ZhelpBX0VCSUkyVWpLYkd4bVNyRExkbV9WbmZoX21VZnFuVFdob3IyTWJXWXJGcEJGWXp6dDI4RlJwMlV3OHhVaFNsNTVlQmZmVnI0OU9TQUhISThrMFJjMHZzaVRHYmtKUVg5MHU5RUhJQ1k5c1hPZFVCMmc4Z1U2akRNYUNEVTJJMkF5dWt1dnc5Q1pwaUF3V1ljV0NkVkplc3ZtOGVHbEFPeHBCV0J1UktHQ2p3VkZqX3hVXzN2VHZIQWZUUEVRSVMxb04wZ3JKWDhWU1dyRTFMSmtDS2FjVjhYUWFtbFdPM1N4eVoxQ0lrdWtvbEdFY213dFRXQnpUdFpBSWxRQ012WVdDYno5d2w4U2IxZ3ZmZWUtb0tjdTZXY1plWWtDQS0yellpQjk0UmNQeVJfY0RkcXdCeFFhTFBWZG1yWjBtekFJNmVJUQ?oc=5"
   },
   {
-   "id": "n3",
+   "id": "n4",
    "date": "2026-12-06",
    "topic": "全球股市",
-   "title": "本週全球股債匯市觀察重點",
-   "source_name": "Smart自學網",
-   "source_url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAzLXJwM2VzOTAxa2p4OG9KN0RHREpWekZyRkpVZTMtWktkU0NuaUxQNldjNmh0RDU3elVZSHl0QndtaTAtOExTYloxQWZNcEM1cjBGekp2QWVpVzJnakZLbUVjVW9mZ2hxMkpZdWNfeWkzbXM3T0JOWXhmVE0yRmc?oc=5"
+   "title": "整理包／美股即將23小時交易 五 QA 看懂對亞洲的影響",
+   "source_name": "經濟日報",
+   "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBYWEdqTUEzcVVoZS1uaHhTTFAyeFl3RkNuLWFvSmp4dk1zYlRMWm0zRWU1dGtsdVhBOFl6OUlnRWRmSm80VUxNTjZjdTF4dXlPTmZ2ZFNEeS1sai1U0gFiQVVfeXFMTm5yVGVPbEw1Y211eUVuREI5NGpVcnVMczlYdkhOckZGMVJyblJ2VHVkclV1OWt4VjBJUUJiczJISjdMYVpndl9FU3dzZWE3cUxINkxFSktmTnktcmVnOEkyb1E?oc=5"
   },
   {
-   "id": "n8",
-   "date": "2026-12-06",
-   "topic": "聯準會",
-   "title": "美國聯準會利率決策會議登場 料再度升息抗通膨",
-   "source_name": "Rti 中央廣播電臺",
-   "source_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFAtd2V2cl9CLUdEYml3NGJEcHpEN1N6cWJnemFQMDNXN0xJdGFneDNMMW5QdW5DOGxqMkduMU51YWY4UldrbFF3aXdZZElzQ1lsRlo3VnZVQlo?oc=5"
+   "id": "n1",
+   "date": "2026-12-05",
+   "topic": "全球股市",
+   "title": "「AI交易」回暖但避險至上 全球股票基金單週吸金171億美元！歐洲包辦近七成資金流入",
+   "source_name": "鉅亨網",
+   "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5BaGRsc2Y1WmRMQV9Bd0xNQ1F5SFpwa3gtSlNtNjBOZUNRYW5pS1V2YmRwZXd3TFVCLTc3RHdDOGtJNlVYazZ0UXhZUFNJNU0?oc=5"
   },
   {
    "id": "n13",
@@ -79,22 +95,6 @@
    "title": "OpenAI營收踩煞車 輝達內控爆雷 AI概念股掀拋售潮",
    "source_name": "鉅亨網",
    "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9BRjZMUTYtRjBXT255YjJranlyVUxLbDE3cjJyQVhaSUZQM2RudlB0azVlV3JObkhrUzFCR1A2YUQtdHZYVFZ6Ulo4dWJxMDg?oc=5"
-  },
-  {
-   "id": "n16",
-   "date": "2026-12-05",
-   "topic": "AI",
-   "title": "輝達狂瀉近 8% 抹平美股週線漲幅 AI 概念股爆拋售潮",
-   "source_name": "商傳媒",
-   "source_url": "https://news.google.com/rss/articles/CBMi5wJBVV95cUxPeVZ0V3Q0bjlzMEFucUlpdWJ1Z21sZ3RBTk53bHlhc3dIcldRaTUwbHFZUXpNdG1HUzNmZTVPXzdNRWphMFJLRm1uTnI1YjhLVHhpM0NDWGU5bk5kQ1d4bU1NOVg2d1llZFFrOGVTZ2ZYWlI3bVYzcFExc1d2OGlmejBXZGZydHNpSTJUdVR1MGN0UGxqb2piR3lzcU9zMlN1RS1oU1QxNFg3MENvblFGalNCUnJOQmJSYXFkNVF6TmNVcHFZMU1JQ0ZtZ2VUNEVtM1praW9DZko3R2lkb1FQbk5fZjVHVTNPc2hadjN0QXJ2MjVCb2hCa2JYX3hyaGp5UFlxMW5NSzQ1U1o5MXpNSy04eUhoQUNoaHdKQkhxNHlOUUdpRHZZUzI3dFhvSGIwMjNLaV9tZW5MY2pneTJYazk1QmR2eWh6TnFJa0VRTFVNOXZ4M2FJTFkySWU4OFhKNjJPY3k0bw?oc=5"
-  },
-  {
-   "id": "n4",
-   "date": "2026-12-04",
-   "topic": "全球股市",
-   "title": "富時指數是什麼？富時指數成分股有哪些？富時指數調整時間？(2026年12月18日收盤後生效！)",
-   "source_name": "永豐金證券",
-   "source_url": "https://news.google.com/rss/articles/CBMimgRBVV95cUxQX25SNlBfU0RzV0w4X0RoU0d1UGdoN2wtcU5lU0ZYbjQ4Y21SbnBGSE1xbk1lUHNMRkhnaUhTOWFsQUFVZ1hTNGFIcVpNWUFQQXV6Q0xBSmRPbXFEbFVmTFNMa3lqVWV4Sm1HeS1tMTFUcEVsbEhHSzBIaklEQ3dYeUxpTHhRbzBTREg4XzcxT1p4MkhQX3UwYUtlQ2NSYWRnX2puV2hTSkhvd1Y4RG1LeFVQRmFsQ0hlcDY3VXVnTy1fendhQ0h0d1h3M1c4dWN0ektWc0NiMmpITE11amV4QUZuc29jUG5YcUE4eHhHWldhVXhKbUswTGJ6RVh3YmpmZFVQa3JvOENBLXlOUEIxNnhyY1dBZV9seWgxQzZwbWpzcFZwQTI0el9ZNDlWbnBZb3ZtcEZFOUdDSjVJQ2VjcUtsaE41ZnhBSnpMamxXM19HRDc4Y3BzNThBTi01Q1ZPNW1kSVYwRVNZd0hrR3hQaXdtZFNVZkRjQVpTYlpsRERZbDFsaUxOMmppOV9kVzE0OTJiQ0gxNlZSZ05TU1RMc0pwTFBERGtmc3VPbjQtSjg2YUFmS24xeHBwelhYOGhoTUxHcG9jS0YzOU8zXzUyVjhjVnVPT25wazh6Z2tsU0JUVzBiQU5vRkN1azdJN2Jhb1ZhUEd2Q3ZrYTRrS1pRUVVhSUtVdmgtaXJ4NjMwbnd4ZXd4S2dwZGJn?oc=5"
   }
  ]
 }
