@@ -36,23 +36,6 @@
    "guide": "照預期升1碼＝影響有限；升2碼或暗示明年多次升息＝偏鷹，股市承壓；不升息或語氣轉鴿＝利多股市"
   },
   {
-   "id": "auto_earn_AVGO_2026-12-09",
-   "date": "2026-12-10",
-   "tw_time": "05:00（美股盤後）",
-   "region": "美國",
-   "kind": "earnings",
-   "symbol": "AVGO",
-   "us_date": "2026-12-09",
-   "us_hour": 16,
-   "event": "博通（AVGO）財報",
-   "why": "客製化AI晶片（ASIC）與網通龍頭，影響ASIC、網通與高速傳輸族群",
-   "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
-   "importance": "high",
-   "source_url": "https://finance.yahoo.com/quote/AVGO/",
-   "forecast": "EPS 3.83 美元",
-   "prev": "上季EPS 3.32 美元"
-  },
-  {
    "id": "auto_twrev_2330_202611",
    "date": "2026-12-10",
    "tw_time": "10日前（多在下午）",
