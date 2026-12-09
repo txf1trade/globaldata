@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="市場風險">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" id="touch-icon" href="icons/icon-3.png">
+<link rel="icon" type="image/png" id="fav-icon" href="icons/icon-3.png">
+<title>全球市場風險監控</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --fg: #1f1e1c; --muted: #6b6862; --bg: #faf9f6; --panel: #ffffff; --line: #e6e3dc; --track: #ece9e2;
+  --bad: #c2412d; --warn: #b7791f; --ok: #2f7d4f; --hol: #2f63b8; --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #ecebe8; --muted: #a29f98; --bg: #1b1a18; --panel: #24231f; --line: #3a3833; --track: #34322d;
+    --bad: #e8705c; --warn: #e0a84a; --ok: #5fbf85; --hol: #7aa5ec; }
+}
+* { box-sizing: border-box; min-width: 0; }
+/* 點兩下不放大（iPhone 雙擊縮放） */
+html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif; font-feature-settings: "tnum"; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 14px 14px 40px; display: flex; flex-direction: column; gap: 20px; }
+h1 { font-weight: 700; font-size: 20px; margin: 0; letter-spacing: .02em; }
+h2 { font-size: 16px; font-weight: 700; margin: 0 0 6px; }
+a { color: inherit; }
+.sub { color: var(--muted); font-size: 12px; margin: 2px 0 0; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.head-l { min-width: 0; }
+.btns { display: flex; gap: 6px; flex: none; }
+button, .btn { font: inherit; font-size: 12px; padding: 5px 9px; white-space: nowrap; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; text-decoration: none; }
+button:hover, .btn:hover { border-color: var(--muted); }
+button:disabled { opacity: .6; cursor: default; }
+.hero { display: flex; flex-direction: column; gap: 8px; }
+.verdict { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--line); border-radius: var(--radius); padding: 8px 12px; }
+.verdict.red { border-left-color: var(--bad); } .verdict.yellow { border-left-color: var(--warn); } .verdict.green { border-left-color: var(--ok); }
+.label { font-size: 12px; color: var(--muted); }
+.level { font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: .04em; }
+.level.red, .c-red { color: var(--bad); } .level.yellow, .c-yellow { color: var(--warn); } .level.green, .c-green { color: var(--ok); }
+.counts { display: flex; gap: 12px; font-size: 13px; margin-left: auto; }
+.counts b { font-size: 16px; margin-right: 2px; }
+.key { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 7px 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 6px; align-items: baseline; }
+.kpi-name { grid-column: 1 / 3; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi-val { font-size: 17px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.unit { font-size: 11px; color: var(--muted); margin-left: 2px; font-weight: 400; }
+.chg { font-size: 13px; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.chg.down { color: var(--bad); } .chg.up { color: var(--ok); } .chg.flat { color: var(--muted); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; margin-top: 5px; }
+.dot.red { background: var(--bad); } .dot.yellow { background: var(--warn); } .dot.green { background: var(--ok); }
+.old { font-size: 12px; color: var(--warn); font-weight: 400; margin-left: 4px; }
+.stale { opacity: .5; }
+.stale .old { color: var(--muted); }
+.eq-row { display: grid; grid-template-columns: minmax(5.5em, 1fr) 6.5em 5.5em minmax(40px, 1.2fr); gap: 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.eq-name { font-weight: 600; }
+.eq-head { padding: 0 0 6px; font-size: 12px; color: var(--muted); }
+.eq-head span:nth-child(2), .eq-head span:nth-child(3) { text-align: right; }
+.cm-row { display: grid; grid-template-columns: minmax(5.5em, 1fr) 7.5em 5.5em minmax(8em, 1.7fr); gap: 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.cm-head { padding: 0 0 6px; font-size: 12px; color: var(--muted); }
+.cm-head span:nth-child(2), .cm-head span:nth-child(3) { text-align: right; }
+.cm-name { font-weight: 600; }
+.cm-name .dot { margin: 0 6px 1px 0; vertical-align: middle; }
+.cm-price { text-align: right; font-weight: 600; }
+.cm-row .chg { text-align: right; font-size: 14px; }
+.cm-roll { font-size: 12px; color: var(--muted); }
+.cm-roll.soon { color: var(--warn); font-weight: 600; }
+.cm-roll.today { color: var(--bad); font-weight: 600; }
+.eq-date { text-align: right; font-size: 12px; color: var(--muted); }
+.eq-price { text-align: right; font-weight: 600; }
+.eq-row .chg { text-align: right; font-size: 14px; }
+.tog { cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
+.track { height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
+.fill { display: block; height: 100%; border-radius: 4px; }
+.fill.down { background: var(--bad); } .fill.up { background: var(--ok); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.bar h2 { margin: 0; }
+select { font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); column-gap: 28px; }
+.item { display: grid; grid-template-columns: 8px minmax(0, 1fr) 6.2em 2.6em 5em; column-gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.item .dot { margin-top: 0; }
+.item-name { font-weight: 600; }
+.item-val { font-weight: 600; white-space: nowrap; text-align: right; }
+.item-unit { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.item .chg { text-align: right; }
+.note { display: none; grid-column: 2 / 6; font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+.item { cursor: pointer; }
+.item.open .note { display: block; }
+.src { margin-left: 6px; }
+.lvl { display: inline-block; font-size: 11px; font-weight: 600; padding: 0 6px; margin-left: 6px; border-radius: 999px; border: 1px solid currentColor; vertical-align: 2px; line-height: 1.5; white-space: nowrap; }
+.t-bad { color: var(--bad); } .t-warn { color: var(--warn); } .t-ok { color: var(--ok); } .t-mute { color: var(--muted); }
+.gbox { margin: 4px 0 6px; padding: 8px 10px; border-left: 3px solid var(--line); background: var(--panel); border-radius: 4px; color: var(--fg); }
+.scale { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.band { font-size: 12px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.band.on { font-weight: 700; border-color: currentColor; }
+.gtip { font-size: 13px; line-height: 1.6; }
+.cal { width: 100%; border-collapse: collapse; font-size: 14px; }
+.cal td { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cal td.t { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; width: 1%; }
+.cal td.t b { color: var(--fg); font-weight: 600; margin-right: 4px; }
+.cal td.n { white-space: nowrap; width: 1%; text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted); padding-right: 12px; }
+.cal td.n.soon { color: var(--warn); font-weight: 600; }
+.cal td.n.today { color: var(--bad); font-weight: 600; }
+.event { font-weight: 600; }
+.star { color: var(--warn); margin-right: 4px; }
+.event.crit a, .event.crit > span:last-child { color: var(--bad); }
+.event.hol a, .event.hol > span:last-child { color: var(--hol); }
+.cal a { text-decoration: none; }
+.cal a:hover { text-decoration: underline; }
+.why { display: none; font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+.cal tr { cursor: pointer; }
+.result { font-size: 13px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.nums { font-size: 12px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.lab { color: var(--muted); }
+.fc { font-weight: 600; }
+.guide { margin-top: 4px; padding: 6px 8px; border-left: 3px solid var(--line); background: var(--panel); border-radius: 4px; color: var(--fg); }
+.guide b { font-weight: 600; }
+.cal tr.open .why { display: block; }
+.hint { font-size: 12px; color: var(--muted); font-weight: 400; margin-left: 6px; }
+.tag { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; margin-right: 6px; white-space: nowrap; font-weight: 400; }
+ul.news { list-style: none; margin: 0; padding: 0; }
+ul.news li { padding: 6px 0; font-size: 14px; border-bottom: 1px solid var(--line); }
+.date { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; margin-right: 8px; }
+.more { font: inherit; font-size: 13px; color: var(--muted); background: none; border: 0; padding: 8px 0; text-decoration: underline; }
+details { color: var(--muted); font-size: 13px; line-height: 1.7; }
+summary { cursor: pointer; color: var(--fg); }
+.empty { color: var(--muted); font-size: 13px; }
+.icons { display: flex; gap: 14px; margin: 8px 0 4px; }
+.icons button { padding: 4px; border-radius: 16px; border: 2px solid transparent; background: none; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
+.icons button img { width: 60px; height: 60px; border-radius: 13px; display: block; }
+.icons button.on { border-color: var(--fg); color: var(--fg); font-weight: 600; }
+/* 編輯版面（拖拉排序、隱藏） */
+.sheet { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: flex; flex-direction: column; }
+.sheet[hidden] { display: none; }
+.sheet-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: calc(10px + env(safe-area-inset-top)) 14px 10px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.sheet-bar b { font-size: 16px; }
+.sheet-bar .linkbtn:last-child { justify-self: end; }
+.linkbtn { background: none; border: 0; padding: 6px 2px; font-size: 15px; color: var(--hol); }
+.linkbtn.strong { font-weight: 700; }
+.sheet-body { overflow-y: auto; padding: 8px 14px calc(30px + env(safe-area-inset-bottom)); max-width: 680px; width: 100%; margin: 0 auto; }
+.sheet-body h3 { font-size: 13px; color: var(--muted); font-weight: 600; margin: 18px 0 6px; }
+.ed-tip { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.ed-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); overflow: hidden; }
+.ed-list li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--panel); font-size: 15px; }
+.ed-list li:last-child { border-bottom: 0; }
+.ed-list li.off .ed-name { color: var(--muted); text-decoration: line-through; }
+.ed-list li.dragging { position: relative; z-index: 2; box-shadow: 0 6px 18px rgba(0,0,0,.18); opacity: .95; }
+.ed-name { flex: 1; }
+.ed-ico, .ed-vis { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 18px; line-height: 1; border: 0; padding: 0; flex: none; }
+.ed-ico { width: 18px; height: 18px; font-size: 13px; vertical-align: -3px; }
+.rm { background: var(--bad); } .add { background: var(--ok); }
+.ed-handle { flex: none; width: 36px; height: 30px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 22px; touch-action: none; cursor: grab; }
+.ed-mode { display: flex; gap: 6px; margin-bottom: 8px; }
+.ed-mode button { flex: 1; padding: 7px; font-size: 13px; }
+.ed-mode button.on { border-color: var(--fg); font-weight: 700; }
+.ed-list.locked .ed-handle { visibility: hidden; }
+.sec-off { display: none !important; }
+/* 加到主畫面後的下拉更新 */
+.standalone body { overscroll-behavior-y: contain; }
+.standalone .wrap { padding-top: calc(14px + env(safe-area-inset-top)); }
+#ptr { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top); height: 0; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; font-size: 13px; color: var(--muted); background: var(--bg); z-index: 10; pointer-events: none; }
+#ptr span { padding-bottom: 10px; }
+#ptr.go { transition: height .2s; }
+@media (max-width: 640px) {
+  .key { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cal tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .cal td { border: 0; padding: 0; }
+  .cal td.t, .cal td.n { width: auto; }
+  .cal td.n { padding-right: 0; }
+  .cal td:nth-child(3) { grid-column: 1 / 3; margin-top: 2px; }
+  .item { grid-template-columns: 8px minmax(0, 1fr) 5.8em 2.4em 4.6em; column-gap: 6px; }
+  .eq-row { grid-template-columns: minmax(4.5em, 1fr) 6.2em 4.8em; gap: 8px; }
+  .cm-row { grid-template-columns: minmax(4.5em, 1fr) 7em 4.8em; gap: 2px 8px; }
+  .cm-roll { grid-column: 1 / 4; }
+  .cm-head .cm-r { display: none; }
+  .track, .eq-sp { display: none; }
+  .list { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<div id="ptr" aria-hidden="true"><span></span></div>
+<div class="wrap">
+  <header>
+    <div class="head">
+      <h1>全球市場風險監控</h1>
+      <div class="btns">
+        <button id="edit" type="button">編輯</button>
+        <button id="reload" type="button">重新載入</button>
+        <a id="run-update" class="btn" target="_blank" rel="noopener" hidden>抓新數據</a>
+      </div>
+    </div>
+    <p class="sub">資料日期 <b id="asof">—</b>（括號內為日期不同的項目）· 更新 <span id="updated">—</span> · 讀取 <span id="loaded">—</span> <span id="status" aria-live="polite"></span></p>
+  </header>
+
+  <section class="hero" data-sec="hero">
+    <div class="verdict" id="verdict">
+      <span class="label">整體風險</span>
+      <span class="level" id="level">—</span>
+      <span class="counts">
+        <span class="c-red"><b id="n-red">—</b>紅</span>
+        <span class="c-yellow"><b id="n-yellow">—</b>黃</span>
+        <span class="c-green"><b id="n-green">—</b>綠</span>
+      </span>
+    </div>
+    <div class="key" id="key" aria-label="四大重點指標"></div>
+  </section>
+
+  <section data-sec="eq">
+    <h2>主要股市</h2>
+    <div class="eq-row eq-head"><span>指數</span><span>最新價格</span><span id="eq-chg-head" class="tog">漲跌% ⇄</span><span class="eq-sp"></span></div>
+    <div id="eq"></div>
+  </section>
+
+  <section data-sec="cmd">
+    <h2>商品期貨<span class="hint">近月連續合約・換倉日也列在下方行事曆</span></h2>
+    <div class="cm-row cm-head"><span>商品</span><span>最新價格</span><span>漲跌%</span><span class="cm-r">下次換倉</span></div>
+    <div id="cmd"></div>
+  </section>
+
+  <section data-sec="cal">
+    <div class="bar">
+      <h2>接下來要注意<span class="hint">台灣時間・點一下看說明</span></h2>
+      <select id="calfilter" aria-label="篩選行事曆">
+        <option value="key">只看重要</option>
+        <option value="">全部事件</option>
+        <option value="detail">詳細（全部＋說明）</option>
+        <option value="past">過去一週（含結果）</option>
+      </select>
+    </div>
+    <div id="cal"></div>
+  </section>
+
+  <section data-sec="ind">
+    <div class="bar">
+      <h2>指標燈號<span class="hint">點一下看怎麼判斷</span></h2>
+      <select id="filter" aria-label="篩選指標">
+        <option value="alert">只看紅燈與黃燈</option>
+        <option value="">全部指標</option>
+        <option>股市</option><option>恐慌與流動性</option><option>利率與央行</option><option>商品期貨</option><option>避險與商品</option><option>AI槓桿</option>
+      </select>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section data-sec="news">
+    <h2>近期新聞</h2>
+    <ul class="news" id="news"></ul>
+  </section>
+
+  <details id="icon-set">
+    <summary>App 圖示設定</summary>
+    <div class="icons" role="radiogroup" aria-label="App 圖示">
+      <button type="button" data-icon="1" role="radio"><img src="icons/icon-1.png" alt="">燈號</button>
+      <button type="button" data-icon="2" role="radio"><img src="icons/icon-2.png" alt="">走勢</button>
+      <button type="button" data-icon="3" role="radio"><img src="icons/icon-3.png" alt="">儀表</button>
+    </div>
+    <p id="icon-tip" style="margin:4px 0 0"></p>
+  </details>
+
+  <details>
+    <summary>燈號怎麼判斷、資料從哪來</summary>
+    <p>整體風險依紅燈占主要指標（不含白銀、銅、布蘭特、天然氣、白金）的比例判斷：一半以上為「高風險」，四分之一以上為「偏高」，否則為「正常」。行情類指標由 Yahoo Finance 取得，高收益債利差與2年期美債來自 FRED，新聞來自 Google 新聞 RSS，由 GitHub Actions 定時自動更新，燈號門檻在 update_data.py。標示「手動」的指標需要自己編輯 indicators.json，超過 14 天沒更新會變淡。商品期貨（黃金、白銀、銅、原油、天然氣、白金）的換倉日（最後交易日、首次通知日）依 CME 合約規格推算，標為重要。行事曆中紅色字為最重要事件（FOMC、美國CPI、非農、台指期與富台指結算、美股四巫日、日銀）；藍色字為美股、台股休市與提前收盤。期貨結算日依交易所休市曆推算，FOMC、CPI、非農日期自動從官方網站抓取，其他央行會議等事件可在 calendar.json 手動補充。這是市場數據與新聞整理，不構成投資建議。</p>
+  </details>
+</div>
+
+<div id="editor" class="sheet" hidden role="dialog" aria-modal="true" aria-label="編輯版面">
+  <div class="sheet-bar">
+    <button type="button" id="ed-reset" class="linkbtn">恢復預設</button>
+    <b>編輯版面</b>
+    <button type="button" id="ed-done" class="linkbtn strong">完成</button>
+  </div>
+  <div class="sheet-body">
+    <p class="ed-tip">按住右邊 ≡ 上下拖拉調整順序；按 <span class="ed-ico rm">−</span> 隱藏、<span class="ed-ico add">＋</span> 顯示。</p>
+    <h3>區塊順序</h3>
+    <ul class="ed-list" id="ed-secs"></ul>
+    <h3>主要股市</h3>
+    <div class="ed-mode" role="radiogroup" aria-label="股市排序方式">
+      <button type="button" data-mode="custom">自訂順序</button>
+      <button type="button" data-mode="change">依漲跌排序</button>
+    </div>
+    <ul class="ed-list" id="ed-stocks"></ul>
+  </div>
+</div>
+
+<script>
+{
+const SIG = { red: '紅燈', yellow: '黃燈', green: '綠燈' };
+const LEVEL = { '高風險': 'red', '偏高': 'yellow', '正常': 'green' };
+const KEY = ['vix', 'us10y', 'twii', 'fed_hike'];
+const CMD = ['gold', 'silver', 'copper', 'wti', 'brent', 'natgas', 'platinum'];
+// 新增的商品期貨只顯示燈號，不計入「整體風險」的紅黃綠統計，避免稀釋原本的判斷
+const NO_COUNT = new Set(['silver', 'copper', 'brent', 'natgas', 'platinum']);
+const $ = (id) => document.getElementById(id);
+const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const safeUrl = (u) => (typeof u === 'string' && /^https?:\/\//.test(u) ? u : null);
+const link = (url, text) => { const u = safeUrl(url); if (!u) return mk('span', '', text); const a = mk('a', '', text); a.href = u; a.target = '_blank'; a.rel = 'noopener'; return a; };
+const fmt = (v) => (v === null || v === undefined || v === '' || !isFinite(Number(v)) ? '—' : Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 }));
+const chg = (r) => {
+  const c = r.change === null || r.change === undefined || r.change === '' ? null : Number(r.change);
+  const t = c === null ? '' : (c > 0 ? '+' : '') + (r.change_unit === '%' ? c.toFixed(2) : String(c)) + (r.change_unit || '');
+  return mk('span', 'chg ' + (c === null || c === 0 ? 'flat' : c < 0 ? 'down' : 'up'), t);
+};
+// 漲跌點數：由最新價與漲跌幅反推（前收 = 最新價 ÷ (1 + 漲跌幅)）
+const chgPoints = (r) => {
+  if (r.change_pt !== undefined && r.change_pt !== null && isFinite(Number(r.change_pt))) return Number(r.change_pt); // 程式直接算好的點數最準
+  const v = Number(r.value), c = Number(r.change);
+  if (r.change_unit !== '%' || r.change === null || r.change === undefined || r.change === '' || !isFinite(v) || !isFinite(c)) return null;
+  return v - v / (1 + c / 100);
+};
+const eqChg = (r) => {
+  if (!chgPt) return chg(r);
+  const p = chgPoints(r); if (p === null) return chg(r);
+  const t = (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p).toLocaleString('en-US', { minimumFractionDigits: Math.abs(p) < 100 ? 2 : 0, maximumFractionDigits: Math.abs(p) < 100 ? 2 : 0 });
+  return mk('span', 'chg ' + (Math.abs(p) < 1e-9 ? 'flat' : p < 0 ? 'down' : 'up'), t);
+};
+const fetchJSON = (p) => fetch(p + '?t=' + Date.now()).then((r) => { if (!r.ok) throw new Error(p); return r.json(); });
+const getJSON = (p) => fetchJSON(p);
+const daysUntil = (s) => {
+  const p = String(s).split('-').map(Number); if (p.length !== 3) return null;
+  const tw = new Date(Date.now() + 8 * 3600e3);
+  return Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(tw.getUTCFullYear(), tw.getUTCMonth(), tw.getUTCDate())) / 864e5);
+};
+const twNow = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(5, 16).replace('T', ' ').replace('-', '/');
+const fail = (id, msg) => $(id).replaceChildren(mk('p', 'empty', msg));
+
+// 版面設定（存在這台手機）：區塊順序、隱藏的區塊、股市指數順序與隱藏
+const SECS = { hero: '整體風險與重點指標', eq: '主要股市', cmd: '商品期貨', cal: '接下來要注意', ind: '指標燈號', news: '近期新聞' };
+const DEFAULT_LAYOUT = () => ({ sections: Object.keys(SECS), hiddenSections: [], stockMode: 'change', stocks: [], hiddenStocks: [] });
+let LAYOUT = DEFAULT_LAYOUT();
+try { const L = JSON.parse(localStorage.getItem('layout') || 'null'); if (L && Array.isArray(L.sections)) LAYOUT = Object.assign(DEFAULT_LAYOUT(), L); } catch (e) {}
+Object.keys(SECS).forEach((k) => { if (!LAYOUT.sections.includes(k)) LAYOUT.sections.push(k); });
+const saveLayout = () => { try { localStorage.setItem('layout', JSON.stringify(LAYOUT)); } catch (e) {} };
+function orderedStocks() {
+  const st = IND.filter((r) => r.group === '股市');
+  if (LAYOUT.stockMode !== 'custom') return st.slice().sort((a, b) => Number(a.change ?? 0) - Number(b.change ?? 0));
+  const pos = (id) => { const i = LAYOUT.stocks.indexOf(id); return i < 0 ? 999 : i; };
+  return st.slice().sort((a, b) => pos(a.id) - pos(b.id));
+}
+function applySections() {
+  const wrap = document.querySelector('.wrap'), anchor = $('icon-set');
+  LAYOUT.sections.forEach((k) => { const el = document.querySelector('[data-sec="' + k + '"]'); if (el) { wrap.insertBefore(el, anchor); el.classList.toggle('sec-off', LAYOUT.hiddenSections.includes(k)); } });
+}
+let chgPt = false; try { chgPt = localStorage.getItem('chgMode') === 'pt'; } catch (e) {}
+let IND = [], CAL = [], NEWS = [], filter = 'alert', allCal = false, allNews = false, REF = '', calFilter = 'key';
+// 重要程度：calendar.json 可用 "importance": "critical"（最重要，紅色）/ "high"（重要）/ "normal"（一般）指定，否則依關鍵字判斷
+const CRIT_EVENT = /FOMC|非農|台指期|富台指|美股四巫|日銀/;
+const HOLIDAY_EVENT = /休市|提前收盤/;
+const KEY_EVENT = /PCE|四巫|大結算|SQ/;
+const eventLevel = (r) => {
+  if (r.importance) return r.importance;
+  const e = r.event || '';
+  if (HOLIDAY_EVENT.test(e)) return 'holiday';
+  if (CRIT_EVENT.test(e) || (/CPI/.test(e) && r.region === '美國')) return 'critical';
+  if (KEY_EVENT.test(e)) return 'high';
+  return 'normal';
+};
+const isKeyEvent = (r) => eventLevel(r) !== 'normal';
+const md = (d) => String(d || '').slice(5).replace('-', '/');
+// 資料日期：多數指標的日期（同票取較新）
+function refDate() {
+  const n = {}; IND.forEach((r) => { if (r.as_of) n[r.as_of] = (n[r.as_of] || 0) + 1; });
+  return Object.keys(n).sort((a, b) => n[b] - n[a] || b.localeCompare(a))[0] || '';
+}
+const daysBetween = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 864e5);
+// 超過 14 天沒更新的指標視為過舊
+// 月資料（如CPI）每月才公布一次，60 天內都算最新
+const isStale = (r) => r.as_of && REF && daysBetween(REF, r.as_of) > (r.freq === 'monthly' ? 62 : 14);
+const nameWithDate = (cls, r) => { const e = mk('span', cls, r.name); if (r.as_of && REF && r.as_of !== REF) e.append(mk('span', 'old', '(' + md(r.as_of) + ')')); return e; };
+
+// 指標「怎麼看」：每項指標的級距（由低到高，[上限, 狀態, 色調]）與白話說明。by:'change' 表示依漲跌幅判斷，否則依數值
+const DAY = [[-3, '重挫', 'bad'], [-1.5, '大跌', 'bad'], [-0.5, '小跌', 'warn'], [0.5, '持平', 'mute'], [1.5, '小漲', 'ok'], [Infinity, '大漲', 'ok']];
+const STOCK = (what) => ({ by: 'change', unit: '%', bands: DAY, tip: what + '單日漲跌 ±0.5% 內算持平，跌超過 1.5% 算大跌、超過 3% 是重挫；連續重挫或距一年高點跌超過 10%（修正）、20%（熊市）才是真正的壓力。' });
+const GUIDE = {
+  spx: STOCK('美股大盤。'), ixic: STOCK('科技股為主，AI 股漲跌最先反映在這裡。'), sox: STOCK('半導體股，和台積電、台股電子股連動最高。'),
+  twii: STOCK('台股大盤。'), otc: STOCK('中小型股，散戶多、波動通常比加權指數大。'), ftw: STOCK('外資在新加坡交易的台股期貨，台股收盤後仍在交易，可先看出隔天台股方向。'),
+  n225: STOCK('日本股市，也受日圓與日銀升息影響。'), kospi: STOCK('韓國股市，記憶體股比重高。'),
+  vix: { bands: [[15, '平靜', 'ok'], [20, '正常', 'ok'], [30, '緊張', 'warn'], [40, '恐慌', 'bad'], [Infinity, '極度恐慌', 'bad']],
+    tip: '美股的「恐慌溫度計」。數字越高，代表投資人越急著買保險（避險），股市容易大起大落；回到 20 以下通常代表市場情緒穩下來。' },
+  us10y: { bands: [[4, '低', 'ok'], [4.5, '正常', 'ok'], [4.8, '偏高', 'warn'], [5, '高', 'warn'], [Infinity, '危險區', 'bad']],
+    tip: '全世界借錢利率的基準。殖利率越高，企業借錢越貴、股票（尤其科技成長股）越不吸引人；突破 5% 常引發股市賣壓。' },
+  us2y: { bands: [[3.5, '預期降息', 'ok'], [4.5, '中性', 'mute'], [Infinity, '預期續升息', 'warn']],
+    tip: '最能反映市場猜聯準會接下來怎麼做。比現行利率低很多＝市場猜會降息；比現行利率高＝市場猜還要升息。' },
+  dxy: { bands: [[100, '偏弱', 'ok'], [103, '正常', 'mute'], [106, '偏強', 'warn'], [Infinity, '很強', 'bad']],
+    tip: '美元對歐元、日圓等主要貨幣的平均強弱。美元走強時，外資比較會把錢從台股等新興市場搬回美國，新台幣容易貶值、台股承壓；美元轉弱則對台股較有利。' },
+  usdjpy: { bands: [[145, '日圓偏強', 'warn'], [155, '正常', 'mute'], [160, '日圓很弱', 'warn'], [Infinity, '干預警戒', 'bad']],
+    tip: '1 美元換多少日圓，數字越大代表日圓越弱。160 附近日本政府可能出手干預；若日圓突然急升（數字快速變小），借日圓投資全球的資金會被迫賣股票還錢，容易引發全球股市下跌。' },
+  usdtwd: { bands: [[31, '台幣強', 'ok'], [32.5, '正常', 'mute'], [33.5, '台幣偏弱', 'warn'], [Infinity, '台幣很弱', 'bad']],
+    tip: '1 美元換多少新台幣，數字越大代表台幣越弱。台幣急貶通常代表外資在賣台股、把錢匯出；台幣升值代表資金流入。' },
+  jgb10: { bands: [[1.5, '低', 'ok'], [2.5, '上升中', 'warn'], [Infinity, '高', 'warn']],
+    tip: '日本長期利率。日本利率越高，日本資金越可能從海外（包含美股、台股）搬回日本，全球股市少了一股買盤。' },
+  hy_oas: { bands: [[3.5, '平靜', 'ok'], [4.5, '留意', 'warn'], [6, '緊張', 'bad'], [Infinity, '危機', 'bad']],
+    tip: '體質較差的公司借錢要多付多少利息。利差擴大＝市場擔心企業還不出錢，常早於股市反映景氣變差；超過 6% 多半是金融壓力大的時期。' },
+  wti: { bands: [[70, '偏低', 'ok'], [90, '正常', 'mute'], [100, '偏高', 'warn'], [Infinity, '高', 'bad']],
+    tip: '油價越高，通膨越難降，央行越難降息；油價太低則可能代表景氣轉弱。' },
+  gold: { by: 'change', unit: '%', bands: [[-2, '急跌', 'bad'], [-0.5, '小跌', 'mute'], [0.5, '持平', 'mute'], [2, '上漲', 'ok'], [Infinity, '大漲', 'warn']],
+    tip: '避險資產。股市跌時金價通常會漲；若黃金和股市「一起大跌」，代表投資人缺現金、什麼都賣，是流動性壓力的警訊。' },
+  silver: { by: 'change', unit: '%', bands: [[-4, '急跌', 'bad'], [-1, '下跌', 'warn'], [1, '持平', 'mute'], [4, '上漲', 'ok'], [Infinity, '大漲', 'warn']],
+    tip: '兼具避險與工業用途的金屬，波動通常比黃金大。方向多半跟黃金一致；若白銀跌得比黃金多，常被解讀為市場更擔心景氣而不只是避險。' },
+  copper: { by: 'change', unit: '%', bands: [[-3, '重挫', 'bad'], [-1, '下跌', 'warn'], [1, '持平', 'mute'], [3, '上漲', 'ok'], [Infinity, '大漲', 'ok']],
+    tip: '被稱為「銅博士」，用在建築、電力、電子與電動車，價格常被當成全球景氣的先行指標。連續下跌代表市場擔心需求轉弱。' },
+  brent: { bands: [[70, '偏低', 'ok'], [90, '正常', 'mute'], [100, '偏高', 'warn'], [Infinity, '高', 'bad']],
+    tip: '國際油價的主要基準（WTI 偏美國、布蘭特偏全球）。油價越高，通膨越難降，央行越難放鬆。' },
+  natgas: { by: 'change', unit: '%', bands: [[-6, '重挫', 'warn'], [-3, '大跌', 'mute'], [3, '持平', 'mute'], [6, '大漲', 'warn'], [Infinity, '暴漲', 'bad']],
+    tip: '受天氣、庫存與出口影響，單日漲跌 ±3% 很常見。價格飆升會推高電價與暖氣成本，對通膨有影響。' },
+  platinum: { by: 'change', unit: '%', bands: [[-4, '重挫', 'bad'], [-1.5, '下跌', 'warn'], [1.5, '持平', 'mute'], [4, '上漲', 'ok'], [Infinity, '大漲', 'warn']],
+    tip: '主要用在汽車觸媒與工業，也有投資需求，對景氣的敏感度比黃金高。' },
+  btc: { by: 'change', unit: '%', bands: [[-5, '重挫', 'bad'], [-2, '下跌', 'warn'], [2, '持平', 'mute'], [5, '上漲', 'ok'], [Infinity, '大漲', 'ok']],
+    tip: '高風險、高槓桿資產，常最早反映市場資金是否充裕。比特幣重挫往往代表風險胃口變差。' },
+  fed_hike: { bands: [[30, '不太可能', 'ok'], [70, '五五波', 'warn'], [Infinity, '幾乎確定', 'bad']],
+    tip: '市場押注聯準會下次開會升息的機率。機率很高時，結果多半已反映在股價；真正影響股市的是「意外」：該升沒升或升更多。' },
+  us_cpi: { bands: [[2.5, '接近目標', 'ok'], [3, '略高', 'mute'], [4, '偏高', 'warn'], [Infinity, '高', 'bad']],
+    tip: '美國物價漲幅，聯準會目標是 2%。越高代表越難降息、甚至要升息，對股市不利。' },
+  us_core_pce: { bands: [[2.5, '接近目標', 'ok'], [3, '略高', 'mute'], [Infinity, '偏高', 'warn']],
+    tip: '聯準會最看重的通膨指標（扣除食物與能源），目標 2%。' },
+  jp_tokyo_cpi: { bands: [[2, '溫和', 'ok'], [3, '偏高', 'warn'], [Infinity, '高', 'bad']],
+    tip: '日本通膨的先行指標。越高，日銀越可能升息，日圓可能急升（見「美元兌日圓」）。' },
+  nyse_breadth: { bands: [[1, '上漲較多', 'ok'], [2, '普通', 'mute'], [3, '偏弱', 'warn'], [Infinity, '全面殺盤', 'bad']],
+    tip: '下跌家數是上漲家數的幾倍。大於 3 代表不只少數股票跌，而是幾乎全面下跌。' },
+  tw_breadth: { bands: [[20, '全面下跌', 'bad'], [40, '偏弱', 'warn'], [60, '普通', 'mute'], [Infinity, '普漲', 'ok']],
+    tip: '當天台股有幾成股票上漲。指數漲但這個數字低，代表只有少數權值股在撐盤。' },
+  tw_margin: { by: 'change', unit: '%', bands: [[-10, '斷頭潮', 'bad'], [-3, '減少', 'warn'], [3, '持平', 'mute'], [Infinity, '增加', 'warn']],
+    tip: '散戶借錢買股的金額變化。一週大減超過 10% 通常是股價大跌、融資被追繳斷頭；大增代表散戶積極加碼，過熱時也是風險。' },
+  ai_debt: { tip: 'AI 大型科技公司為了蓋資料中心借的錢。借越多，一旦 AI 獲利不如預期，還款壓力會拖累股價與信用市場。' },
+};
+const levelOf = (r) => {
+  const g = GUIDE[r.id]; if (!g || !g.bands) return null;
+  const x = Number(g.by === 'change' ? r.change : r.value);
+  if ((g.by === 'change' && (r.change === null || r.change === undefined || r.change === '')) || !isFinite(x)) return null;
+  const i = g.bands.findIndex((b) => x < b[0]);
+  return { i, label: g.bands[i][1], tone: g.bands[i][2] };
+};
+// 級距文字，例如「<100 偏弱｜100–103 正常｜…」
+const bandText = (g, i) => g.bands.map((b, k) => {
+  const lo = k === 0 ? null : g.bands[k - 1][0], hi = b[0], u = g.unit || '';
+  const range = lo === null ? '<' + hi + u : hi === Infinity ? '≥' + lo + u : lo + '～' + hi + u;
+  return { text: range + ' ' + b[1], on: k === i, tone: b[2] };
+});
+
+function drawSummary() {
+  const VR = IND.filter((r) => !NO_COUNT.has(r.id));
+  const n = (s) => VR.filter((r) => r.signal === s).length;
+  ['red', 'yellow', 'green'].forEach((s) => { $('n-' + s).textContent = n(s); });
+  const share = VR.length ? n('red') / VR.length : 0;
+  const level = share >= 0.5 ? '高風險' : share >= 0.25 ? '偏高' : '正常';
+  $('level').textContent = IND.length ? level : '—';
+  $('level').className = 'level ' + (IND.length ? LEVEL[level] : '');
+  $('verdict').className = 'verdict ' + (IND.length ? LEVEL[level] : '');
+  const box = $('key'); box.replaceChildren();
+  KEY.map((id) => IND.find((r) => r.id === id)).filter(Boolean).forEach((r) => {
+    const k = mk('div', 'kpi');
+    const name = mk('span', 'kpi-name'); const dot = mk('span', 'dot ' + (r.signal || '')); dot.title = SIG[r.signal] || '';
+    name.append(mk('span', '', r.name), dot);
+    const v = mk('div'); v.append(mk('span', 'kpi-val', fmt(r.value))); if (r.unit) v.append(mk('span', 'unit', r.unit));
+    const L = levelOf(r); if (L) v.append(mk('span', 'lvl t-' + L.tone, L.label));
+    k.append(name, v, chg(r)); box.appendChild(k);
+  });
+}
+
+function drawEq() {
+  const box = $('eq'); box.replaceChildren();
+  $('eq-chg-head').textContent = chgPt ? '漲跌點 ⇄' : '漲跌% ⇄';
+  const rows = orderedStocks().filter((r) => !LAYOUT.hiddenStocks.includes(r.id));
+  if (!rows.length) return box.appendChild(mk('p', 'empty', '沒有股市資料'));
+  const maxAbs = Math.max(1, ...rows.map((r) => Math.abs(Number(r.change) || 0)));
+  rows.forEach((r) => {
+    const c = Number(r.change) || 0;
+    const row = mk('div', 'eq-row' + (isStale(r) ? ' stale' : ''));
+    const track = mk('span', 'track'); track.setAttribute('aria-hidden', 'true');
+    const f = mk('span', 'fill ' + (c < 0 ? 'down' : 'up')); f.style.width = (Math.abs(c) / maxAbs * 100) + '%'; track.append(f);
+    const c2 = eqChg(r); c2.classList.add('tog'); c2.title = '點一下切換漲跌幅／漲跌點';
+    row.append(nameWithDate('eq-name', r), mk('span', 'eq-price', fmt(r.value)), c2, track);
+    box.appendChild(row);
+  });
+}
+
+function drawCmd() {
+  const box = $('cmd'); box.replaceChildren();
+  const rows = CMD.map((id) => IND.find((r) => r.id === id)).filter(Boolean);
+  if (!rows.length) return box.appendChild(mk('p', 'empty', '沒有商品期貨資料'));
+  const WD = '日一二三四五六';
+  rows.forEach((r) => {
+    const row = mk('div', 'cm-row' + (isStale(r) ? ' stale' : ''));
+    const nm = nameWithDate('cm-name', r); const dot = mk('span', 'dot ' + (r.signal || '')); dot.title = SIG[r.signal] || ''; nm.prepend(dot);
+    const price = mk('span', 'cm-price', fmt(r.value)); if (r.unit) price.append(mk('span', 'unit', r.unit));
+    const n = r.roll_date ? daysUntil(r.roll_date) : null;
+    const roll = mk('span', 'cm-roll' + (n === 0 ? ' today' : n !== null && n > 0 && n <= 3 ? ' soon' : ''));
+    if (n !== null && n >= 0) {
+      const p = r.roll_date.split('-').map(Number);
+      roll.textContent = md(r.roll_date) + '(' + WD[new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay()] + ') ' + (r.roll_label || '換倉') + '・' + (n === 0 ? '今天' : n + '天後');
+    } else roll.textContent = '—';
+    row.append(nm, price, chg(r), roll); box.appendChild(row);
+  });
+  const miss = CMD.filter((id) => !IND.some((r) => r.id === id)).length;
+  if (miss) box.appendChild(mk('p', 'empty', '另有 ' + miss + ' 項商品尚未取得資料，下次自動更新後會出現。'));
+}
+
+function drawList() {
+  const box = $('list'); box.replaceChildren();
+  const order = { red: 0, yellow: 1, green: 2 };
+  const rows = IND.filter((r) => (filter === 'alert' ? r.signal === 'red' || r.signal === 'yellow' : !filter || r.group === filter))
+    .sort((a, b) => (order[a.signal] ?? 3) - (order[b.signal] ?? 3));
+  rows.forEach((r) => {
+    const it = mk('div', 'item' + (isStale(r) ? ' stale' : ''));
+    if (isStale(r)) it.title = '資料較舊（' + r.as_of + '），請手動更新 indicators.json';
+    const dot = mk('span', 'dot ' + (r.signal || '')); dot.title = SIG[r.signal] || '';
+    const v = mk('span', 'item-val', fmt(r.value));
+    const note = mk('div', 'note');
+    const G = GUIDE[r.id], L = levelOf(r);
+    if (G) {
+      const gb = mk('div', 'gbox');
+      if (G.bands) { const sc = mk('div', 'scale'); bandText(G, L ? L.i : -1).forEach((b) => sc.append(mk('span', 'band' + (b.on ? ' on t-' + b.tone : ''), b.text))); gb.append(sc); }
+      gb.append(mk('div', 'gtip', G.tip));
+      note.append(gb);
+    }
+    note.append(mk('div', '', r.note || ''));
+    const src = mk('span', 'src');
+    src.append(document.createTextNode(r.manual ? '· 手動 · ' : '· '), link(r.source_url, r.source_name || '來源'));
+    note.append(src);
+    it.addEventListener('click', (e) => { if (e.target.tagName !== 'A') it.classList.toggle('open'); });
+    const nm = nameWithDate('item-name', r);
+    if (L) nm.append(mk('span', 'lvl t-' + L.tone, L.label));
+    it.append(dot, nm, v, mk('span', 'item-unit', r.unit || ''), chg(r), note);
+    box.appendChild(it);
+  });
+  if (!rows.length) box.appendChild(mk('p', 'empty', filter === 'alert' ? '目前沒有紅燈或黃燈指標' : '這個類別目前沒有指標'));
+}
+
+function drawCal() {
+  const box = $('cal'); box.replaceChildren();
+  const upcoming = CAL.slice().sort((a, b) => String(a.date + a.tw_time).localeCompare(String(b.date + b.tw_time)))
+    .filter((r) => { const n = daysUntil(r.date); return n === null || n >= 0; });
+  const past = calFilter === 'past';
+  const detail = calFilter === 'detail' || past;
+  const all = past
+    ? CAL.filter((r) => { const n = daysUntil(r.date); return n !== null && n < 0 && n >= -7; })
+        .sort((a, b) => String(b.date + b.tw_time).localeCompare(String(a.date + a.tw_time)))
+    : calFilter === 'key' ? upcoming.filter(isKeyEvent) : upcoming;
+  if (!all.length) return box.appendChild(mk('p', 'empty', past ? '過去一週沒有事件紀錄' : calFilter === 'key' ? '近期沒有重要事件' : '近期沒有排定的事件'));
+  const WD = '日一二三四五六';
+  const table = mk('table', 'cal'); const tb = mk('tbody'); table.append(tb);
+  (allCal || detail ? all : all.slice(0, 5)).forEach((r) => {
+    const n = daysUntil(r.date);
+    const p = String(r.date).split('-').map(Number);
+    const wd = p.length === 3 ? '(' + WD[new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay()] + ')' : '';
+    const key = isKeyEvent(r);
+    const tr = mk('tr', (key ? 'keyev' : '') + (detail ? ' open' : ''));
+    const t = mk('td', 't'); t.append(mk('b', '', md(r.date) + wd), document.createTextNode(r.tw_time || ''));
+    const cd = mk('td', 'n' + (n === 0 ? ' today' : n !== null && n > 0 && n <= 3 ? ' soon' : ''), n === null ? '—' : n === 0 ? '今天' : n < 0 ? (-n) + '天前' : n + '天');
+    const body = mk('td'); const ev = mk('div', 'event' + (eventLevel(r) === 'critical' ? ' crit' : eventLevel(r) === 'holiday' ? ' hol' : ''));
+    if (key && calFilter !== 'key') { const st = mk('span', 'star', '★'); st.title = '重要'; ev.append(st); }
+    if (r.region) ev.append(mk('span', 'tag', r.region));
+    ev.append(link(r.source_url, r.event || ''));
+    body.append(ev);
+    if (r.result) { const res = mk('div', 'result'); res.append(mk('span', 'lab', '結果 '), mk('b', '', r.result)); body.append(res); }
+    if (r.prev || r.forecast) {
+      const nums = mk('div', 'nums');
+      if (r.prev) nums.append(mk('span', 'lab', '前值 '), mk('span', '', r.prev));
+      if (r.prev && r.forecast) nums.append(mk('span', 'lab', '　｜　'));
+      if (r.forecast) nums.append(mk('span', 'lab', '預估 '), mk('span', 'fc', r.forecast));
+      body.append(nums);
+    }
+    const why = mk('div', 'why', r.why || '');
+    if (r.guide) { const g = mk('div', 'guide'); g.append(mk('b', '', '怎麼看：'), document.createTextNode(r.guide)); why.append(g); }
+    body.append(why);
+    tr.addEventListener('click', (e) => { if (e.target.tagName !== 'A') tr.classList.toggle('open'); });
+    tr.append(t, cd, body); tb.appendChild(tr);
+  });
+  box.appendChild(table);
+  const hidden = upcoming.length - all.length;
+  const row = mk('div'); row.style.display = 'flex'; row.style.gap = '16px';
+  if (all.length > 5 && !detail) {
+    const b = mk('button', 'more', allCal ? '收起' : `顯示全部 ${all.length} 項`); b.type = 'button';
+    b.addEventListener('click', () => { allCal = !allCal; drawCal(); }); row.append(b);
+  }
+  if (calFilter === 'key' && hidden > 0 && !past) {
+    const b = mk('button', 'more', `另有 ${hidden} 項一般事件`); b.type = 'button';
+    b.addEventListener('click', () => { calFilter = ''; $('calfilter').value = ''; drawCal(); }); row.append(b);
+  }
+  if (row.childNodes.length) box.appendChild(row);
+}
+
+function drawNews() {
+  const ul = $('news'); ul.replaceChildren();
+  const all = NEWS.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  (allNews ? all : all.slice(0, 5)).forEach((r) => {
+    const li = mk('li');
+    li.append(mk('span', 'date', String(r.date || '').slice(5).replace('-', '/')));
+    if (r.topic) li.append(mk('span', 'tag', r.topic));
+    li.append(link(r.source_url, r.title || ''));
+    if (r.source_name) li.append(mk('span', 'date', '　' + r.source_name));
+    ul.appendChild(li);
+  });
+  if (all.length > 5) {
+    const li = mk('li'); li.style.borderBottom = '0';
+    const b = mk('button', 'more', allNews ? '收起' : `顯示全部 ${all.length} 則`); b.type = 'button';
+    b.addEventListener('click', () => { allNews = !allNews; drawNews(); }); li.append(b); ul.appendChild(li);
+  }
+}
+
+function loadAll() {
+  const btn = $('reload'), status = $('status'), before = $('updated').textContent;
+  btn.disabled = true; btn.textContent = '載入中…'; status.textContent = '';
+  return Promise.allSettled([
+    getJSON('indicators.json').then((d) => { IND = d.rows || []; REF = refDate(); $('asof').textContent = md(REF) || '—'; drawSummary(); drawEq(); drawCmd(); drawList(); })
+      .catch((e) => { fail('eq', '股市資料載入失敗'); fail('list', '指標資料載入失敗'); throw e; }),
+    getJSON('calendar.json').then((d) => { CAL = d.rows || []; drawCal(); }).catch((e) => { fail('cal', '行事曆載入失敗'); throw e; }),
+    getJSON('headlines.json').then((d) => { NEWS = d.rows || []; drawNews(); }).catch((e) => { $('news').replaceChildren(mk('li', 'empty', '新聞載入失敗')); throw e; }),
+    getJSON('meta.json').then((d) => { $('updated').textContent = d.updated_at ? String(d.updated_at).slice(5).replace('-', '/') : '—'; }),
+  ]).then((res) => {
+    $('loaded').textContent = twNow();
+    const after = $('updated').textContent;
+    if (res.some((r) => r.status === 'rejected')) status.textContent = '· 部分資料載入失敗';
+    else if (before !== '—' && before === after) status.textContent = '· 已是最新';
+    else if (before !== '—') status.textContent = '· 已載入新數據';
+  }).finally(() => { btn.disabled = false; btn.textContent = '重新載入'; });
+}
+
+// 在 GitHub Pages 上時，顯示「立即抓新數據」按鈕，連到 Actions 手動執行頁
+(() => {
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+  if (!m) return;
+  const repo = location.pathname.split('/').filter(Boolean)[0] || (m[1] + '.github.io');
+  const a = $('run-update');
+  a.href = `https://github.com/${m[1]}/${repo}/actions/workflows/update.yml`;
+  a.title = '開啟 GitHub Actions，按「Run workflow」立即抓一次新數據，1–2 分鐘後再按「重新載入」';
+  a.hidden = false;
+})();
+
+$('reload').addEventListener('click', loadAll);
+
+// ---------- 編輯版面：拖拉排序＋隱藏 ----------
+(() => {
+  const sheet = $('editor');
+  function row(id, name, off, list) {
+    const li = mk('li', off ? 'off' : ''); li.dataset.id = id;
+    const vis = mk('button', 'ed-vis ' + (off ? 'add' : 'rm'), off ? '＋' : '−'); vis.type = 'button';
+    vis.setAttribute('aria-label', (off ? '顯示' : '隱藏') + name);
+    vis.addEventListener('click', () => {
+      const arr = list === 'secs' ? LAYOUT.hiddenSections : LAYOUT.hiddenStocks;
+      const i = arr.indexOf(id); if (i < 0) arr.push(id); else arr.splice(i, 1);
+      commit(); render();
+    });
+    const h = mk('span', 'ed-handle', '≡'); h.setAttribute('aria-label', '拖拉調整順序');
+    li.append(vis, mk('span', 'ed-name', name), h);
+    drag(h, li, list);
+    return li;
+  }
+  function render() {
+    const secs = $('ed-secs'); secs.replaceChildren();
+    LAYOUT.sections.forEach((k) => secs.append(row(k, SECS[k], LAYOUT.hiddenSections.includes(k), 'secs')));
+    const st = $('ed-stocks'); st.replaceChildren();
+    orderedStocks().forEach((r) => st.append(row(r.id, r.name, LAYOUT.hiddenStocks.includes(r.id), 'stocks')));
+    st.classList.toggle('locked', LAYOUT.stockMode !== 'custom');
+    document.querySelectorAll('.ed-mode button').forEach((b) => b.classList.toggle('on', b.dataset.mode === LAYOUT.stockMode));
+  }
+  function commit() { saveLayout(); applySections(); drawEq(); }
+  // 用手指按住 ≡ 拖拉：移動時跟上下一列比較位置後交換
+  function drag(handle, li, list) {
+    handle.addEventListener('pointerdown', (e) => {
+      if (list === 'stocks' && LAYOUT.stockMode !== 'custom') return;
+      e.preventDefault(); handle.setPointerCapture(e.pointerId);
+      const ul = li.parentNode; let lastY = e.clientY, dy = 0;
+      li.classList.add('dragging');
+      const move = (ev) => {
+        dy += ev.clientY - lastY; lastY = ev.clientY;
+        li.style.transform = 'translateY(' + dy + 'px)';
+        const prev = li.previousElementSibling, next = li.nextElementSibling;
+        if (next && dy > next.offsetHeight / 2) { dy -= next.offsetHeight; ul.insertBefore(next, li); li.style.transform = 'translateY(' + dy + 'px)'; }
+        else if (prev && dy < -prev.offsetHeight / 2) { dy += prev.offsetHeight; ul.insertBefore(li, prev); li.style.transform = 'translateY(' + dy + 'px)'; }
+      };
+      const up = () => {
+        handle.removeEventListener('pointermove', move); handle.removeEventListener('pointerup', up); handle.removeEventListener('pointercancel', up);
+        li.classList.remove('dragging'); li.style.transform = '';
+        const ids = [...ul.children].map((x) => x.dataset.id);
+        if (list === 'secs') LAYOUT.sections = ids; else LAYOUT.stocks = ids;
+        commit();
+      };
+      handle.addEventListener('pointermove', move); handle.addEventListener('pointerup', up); handle.addEventListener('pointercancel', up);
+    });
+  }
+  document.querySelectorAll('.ed-mode button').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.mode === 'custom' && LAYOUT.stockMode !== 'custom') LAYOUT.stocks = orderedStocks().map((r) => r.id); // 從目前看到的順序開始調整
+    LAYOUT.stockMode = b.dataset.mode; commit(); render();
+  }));
+  $('edit').addEventListener('click', () => { render(); sheet.hidden = false; document.body.style.overflow = 'hidden'; });
+  $('ed-done').addEventListener('click', () => { sheet.hidden = true; document.body.style.overflow = ''; });
+  $('ed-reset').addEventListener('click', () => { LAYOUT = DEFAULT_LAYOUT(); commit(); render(); });
+  applySections();
+})();
+// 點「漲跌」欄（或欄名）切換 漲跌% ／ 漲跌點，記住選擇
+document.querySelector('.eq-head').parentNode.addEventListener('click', (e) => {
+  if (!e.target.closest('.tog')) return;
+  chgPt = !chgPt; try { localStorage.setItem('chgMode', chgPt ? 'pt' : 'pct'); } catch (err) {}
+  drawEq();
+});
+
+// App 圖示：選擇後記在這台手機的瀏覽器裡；iPhone 主畫面圖示是在「加入主畫面」那一刻決定的，所以換圖示要在 Safari 選好再重新加入
+(() => {
+  const standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  let cur = '3';
+  try { cur = localStorage.getItem('appIcon') || '3'; } catch (e) {}
+  const apply = (n) => {
+    const src = 'icons/icon-' + n + '.png';
+    $('touch-icon').href = src; $('fav-icon').href = src;
+    document.querySelectorAll('#icon-set [data-icon]').forEach((b) => { const on = b.dataset.icon === n; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  };
+  const tip = (changed) => {
+    $('icon-tip').textContent = standalone
+      ? '主畫面上的圖示無法在 App 裡直接換：請用 Safari 打開這個網頁，在這裡選好圖示，再「分享 → 加入主畫面」，並刪掉舊的圖示。'
+      : (changed ? '已選好。現在按 Safari 的「分享 → 加入主畫面」，就會用這個圖示（舊的圖示請先刪掉）。' : '選好圖示後，按 Safari 的「分享 → 加入主畫面」。');
+  };
+  apply(cur); tip(false);
+  document.querySelectorAll('#icon-set [data-icon]').forEach((b) => b.addEventListener('click', () => {
+    cur = b.dataset.icon; try { localStorage.setItem('appIcon', cur); } catch (e) {}
+    apply(cur); tip(true);
+  }));
+})();
+
+// 加到 iPhone 主畫面當 App 用時，Safari 沒有下拉重新整理，這裡自己做：在頁面最上方往下拉、放開就更新
+(() => {
+  const standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  if (!standalone) return; // 一般瀏覽器本來就能下拉重新整理
+  document.documentElement.classList.add('standalone');
+  const bar = $('ptr'), txt = bar.firstChild, MAX = 90, GO = 60;
+  let y0 = null, d = 0, busy = false;
+  const show = (h, t) => { bar.style.height = h + 'px'; txt.textContent = t; };
+  addEventListener('touchstart', (e) => { if (!busy && $('editor').hidden && scrollY <= 0 && e.touches.length === 1) { y0 = e.touches[0].clientY; d = 0; bar.classList.remove('go'); } }, { passive: true });
+  addEventListener('touchmove', (e) => {
+    if (y0 === null) return;
+    d = e.touches[0].clientY - y0;
+    if (d <= 0 || scrollY > 0) { y0 = null; show(0, ''); return; }
+    const h = Math.min(MAX, d * 0.5);
+    show(h, h >= GO ? '放開更新' : '下拉更新');
+  }, { passive: true });
+  addEventListener('touchend', () => {
+    if (y0 === null) return;
+    y0 = null; bar.classList.add('go');
+    if (Math.min(MAX, d * 0.5) < GO) return show(0, '');
+    busy = true; show(GO - 10, '更新中…');
+    loadAll().finally(() => { show(GO - 10, $('status').textContent.replace(/^·\s*/, '') || '已更新'); setTimeout(() => { show(0, ''); busy = false; }, 700); });
+  });
+})();
+$('filter').addEventListener('change', (e) => { filter = e.target.value; drawList(); });
+$('calfilter').addEventListener('change', (e) => { calFilter = e.target.value; allCal = false; drawCal(); });
+loadAll();
+}
+</script>
+</body>
+</html>
