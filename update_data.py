@@ -541,27 +541,33 @@ def commodity_rolls(today, horizon_days=150, cal=None):
 
 
 def commodity_events(days_ahead=45):
-    """商品期貨換倉日 → 行事曆事件（標為重要）。"""
+    """商品期貨換倉日 → 行事曆事件。同一天、同一合約月份的商品合併成一條；歸在「全部事件」，不列入「只看重要」。"""
     today = datetime.now(TW).date()
     end = today + timedelta(days=days_ahead)
-    out = []
+    order = list(COMMODITIES)
+    groups = {}
     for e in commodity_rolls(today):
-        if e["date"] > end:
-            continue
-        d, (h, mi) = e["date"], e["close"]
-        twd, twt = _us_to_tw(d, (h, mi))
-        metal = e["id"] in ("gold", "silver", "copper", "platinum")
-        if e["kind"] == "ltd":
-            title = f"{e['name']}期貨{e['month']}月合約最後交易日（結算換倉）"
-            why = (f"{e['name']}近月合約的最後交易日，基金與ETF多在此前把部位換到下一個月份，近月成交量下降、"
+        if e["date"] <= end:
+            groups.setdefault((e["date"], e["kind"], e["month"]), []).append(e)
+    out = []
+    for (d, kind, month), items in sorted(groups.items()):
+        items.sort(key=lambda x: order.index(x["id"]))
+        names = "、".join(x["name"] for x in items)
+        times = sorted({_us_to_tw(d, x["close"]) for x in items}, key=lambda t: t[1])
+        next_day = times[-1][0] > d
+        twt = times[0][1] if len(times) == 1 else f"{times[0][1]}–{times[-1][1]}"
+        metal = any(x["id"] in ("gold", "silver", "copper", "platinum") for x in items)
+        if kind == "ltd":
+            title = f"{names}期貨{month}月合約最後交易日（結算換倉）"
+            why = ("近月合約的最後交易日，基金與ETF多在此前把部位換到下一個月份，近月成交量下降、"
                    "價差與波動容易放大；連續合約走勢圖可能出現換月跳空。美東結算，台北時間在隔日凌晨")
         else:
-            title = f"{e['name']}期貨{e['month']}月合約首次通知日（換倉）"
+            title = f"{names}期貨{month}月合約首次通知日（換倉）"
             why = ("持倉過了首次通知日，就可能被通知實物交割，不想交割的投資人多在此日前換倉，"
                    "是換倉高峰；連續合約價格可能因此出現跳空")
-        out.append({"id": f"auto_cmd_{e['id']}_{e['kind']}_{d.isoformat()}", "date": d.isoformat(),
-                    "tw_time": f"約隔日{twt}" if twd > d else f"約{twt}", "region": "商品",
-                    "event": title, "why": why, "importance": "high",
+        out.append({"id": f"auto_cmd_{'+'.join(x['id'] for x in items)}_{kind}_{d.isoformat()}", "date": d.isoformat(),
+                    "tw_time": f"約隔日{twt}" if next_day else f"約{twt}", "region": "商品",
+                    "event": title, "why": why, "importance": "normal",
                     "source_url": "https://www.cmegroup.com/trading/metals/" if metal else "https://www.cmegroup.com/trading/energy/"})
     return out
 

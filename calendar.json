@@ -158,8 +158,8 @@
    "tw_time": "約隔日03:30",
    "region": "商品",
    "event": "WTI原油期貨1月合約最後交易日（結算換倉）",
-   "why": "WTI原油近月合約的最後交易日，基金與ETF多在此前把部位換到下一個月份，近月成交量下降、價差與波動容易放大；連續合約走勢圖可能出現換月跳空。美東結算，台北時間在隔日凌晨",
-   "importance": "high",
+   "why": "近月合約的最後交易日，基金與ETF多在此前把部位換到下一個月份，近月成交量下降、價差與波動容易放大；連續合約走勢圖可能出現換月跳空。美東結算，台北時間在隔日凌晨",
+   "importance": "normal",
    "source_url": "https://www.cmegroup.com/trading/energy/"
   },
   {
@@ -201,33 +201,13 @@
    "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
   },
   {
-   "id": "auto_cmd_copper_ltd_2026-12-29",
+   "id": "auto_cmd_gold+silver+copper_ltd_2026-12-29",
    "date": "2026-12-29",
-   "tw_time": "約隔日02:00",
+   "tw_time": "約隔日02:00–02:30",
    "region": "商品",
-   "event": "銅期貨12月合約最後交易日（結算換倉）",
-   "why": "銅近月合約的最後交易日，基金與ETF多在此前把部位換到下一個月份，近月成交量下降、價差與波動容易放大；連續合約走勢圖可能出現換月跳空。美東結算，台北時間在隔日凌晨",
-   "importance": "high",
-   "source_url": "https://www.cmegroup.com/trading/metals/"
-  },
-  {
-   "id": "auto_cmd_gold_ltd_2026-12-29",
-   "date": "2026-12-29",
-   "tw_time": "約隔日02:30",
-   "region": "商品",
-   "event": "黃金期貨12月合約最後交易日（結算換倉）",
-   "why": "黃金近月合約的最後交易日，基金與ETF多在此前把部位換到下一個月份，近月成交量下降、價差與波動容易放大；連續合約走勢圖可能出現換月跳空。美東結算，台北時間在隔日凌晨",
-   "importance": "high",
-   "source_url": "https://www.cmegroup.com/trading/metals/"
-  },
-  {
-   "id": "auto_cmd_silver_ltd_2026-12-29",
-   "date": "2026-12-29",
-   "tw_time": "約隔日02:30",
-   "region": "商品",
-   "event": "白銀期貨12月合約最後交易日（結算換倉）",
-   "why": "白銀近月合約的最後交易日，基金與ETF多在此前把部位換到下一個月份，近月成交量下降、價差與波動容易放大；連續合約走勢圖可能出現換月跳空。美東結算，台北時間在隔日凌晨",
-   "importance": "high",
+   "event": "黃金、白銀、銅期貨12月合約最後交易日（結算換倉）",
+   "why": "近月合約的最後交易日，基金與ETF多在此前把部位換到下一個月份，近月成交量下降、價差與波動容易放大；連續合約走勢圖可能出現換月跳空。美東結算，台北時間在隔日凌晨",
+   "importance": "normal",
    "source_url": "https://www.cmegroup.com/trading/metals/"
   },
   {
@@ -236,8 +216,8 @@
    "tw_time": "約隔日03:30",
    "region": "商品",
    "event": "天然氣期貨1月合約最後交易日（結算換倉）",
-   "why": "天然氣近月合約的最後交易日，基金與ETF多在此前把部位換到下一個月份，近月成交量下降、價差與波動容易放大；連續合約走勢圖可能出現換月跳空。美東結算，台北時間在隔日凌晨",
-   "importance": "high",
+   "why": "近月合約的最後交易日，基金與ETF多在此前把部位換到下一個月份，近月成交量下降、價差與波動容易放大；連續合約走勢圖可能出現換月跳空。美東結算，台北時間在隔日凌晨",
+   "importance": "normal",
    "source_url": "https://www.cmegroup.com/trading/energy/"
   },
   {
@@ -255,8 +235,8 @@
    "tw_time": "約隔日03:30",
    "region": "商品",
    "event": "布蘭特原油期貨2月合約最後交易日（結算換倉）",
-   "why": "布蘭特原油近月合約的最後交易日，基金與ETF多在此前把部位換到下一個月份，近月成交量下降、價差與波動容易放大；連續合約走勢圖可能出現換月跳空。美東結算，台北時間在隔日凌晨",
-   "importance": "high",
+   "why": "近月合約的最後交易日，基金與ETF多在此前把部位換到下一個月份，近月成交量下降、價差與波動容易放大；連續合約走勢圖可能出現換月跳空。美東結算，台北時間在隔日凌晨",
+   "importance": "normal",
    "source_url": "https://www.cmegroup.com/trading/energy/"
   },
   {
@@ -310,8 +290,8 @@
    "tw_time": "約隔日03:30",
    "region": "商品",
    "event": "WTI原油期貨2月合約最後交易日（結算換倉）",
-   "why": "WTI原油近月合約的最後交易日，基金與ETF多在此前把部位換到下一個月份，近月成交量下降、價差與波動容易放大；連續合約走勢圖可能出現換月跳空。美東結算，台北時間在隔日凌晨",
-   "importance": "high",
+   "why": "近月合約的最後交易日，基金與ETF多在此前把部位換到下一個月份，近月成交量下降、價差與波動容易放大；連續合約走勢圖可能出現換月跳空。美東結算，台北時間在隔日凌晨",
+   "importance": "normal",
    "source_url": "https://www.cmegroup.com/trading/energy/"
   }
  ]
