@@ -731,14 +731,17 @@ def earnings_events(old_rows=(), days_back=8, days_ahead=45):
                 if past_eps:
                     ev["prev"] = f"上季EPS {past_eps[-1]:.2f} 美元"
                 if act is not None:
-                    txt = f"EPS {act:.2f}"
+                    ev["actual"] = f"EPS {act:.2f} 美元"
+                    parts = []
                     if est:
                         sp = (act / est - 1) * 100
-                        txt += f"（預估{est:.2f}，{'優於' if sp > 0.5 else '低於' if sp < -0.5 else '符合'}預期 {sp:+.1f}%）"
+                        parts.append(f"{'優於' if sp > 0.5 else '低於' if sp < -0.5 else '符合'}預期 {sp:+.1f}%")
                     rx = _reaction(tk, d, sess)
                     if rx is not None:
-                        txt += f"；隔日股價 {rx:+.1f}%" if sess in ("amc", None) else f"；當天股價 {rx:+.1f}%"
-                    ev["result"] = txt
+                        parts.append(f"隔日股價 {rx:+.1f}%" if sess in ("amc", None) else f"當天股價 {rx:+.1f}%")
+                    txt = "；".join(parts)
+                    if txt:
+                        ev["result"] = txt
                 out.append(ev)
         except Exception as e:
             print(f"{sym} 財報日讀取失敗：{e}", file=sys.stderr)
@@ -849,7 +852,7 @@ TW_REV = {"2330": ("台積電", "critical"), "2454": ("聯發科", "high")}
 
 
 def tw_revenue_events(days_back=8, days_ahead=45):
-    """台積電、聯發科每月10日前公布上月營收；公布後由證交所開放資料補上營收、月增、年增。"""
+    """台積電、聯發科每月10日前公布上月營收。公布前：前值＝上月營收；公布後：公布值＝當月營收，結果＝月增、年增。"""
     today = datetime.now(TW).date()
     start, end = today - timedelta(days=days_back), today + timedelta(days=days_ahead)
     try:
@@ -870,14 +873,22 @@ def tw_revenue_events(days_back=8, days_ahead=45):
                       "why": f"{name}每月10日前公布上月營收，年增率與月增率是AI需求與股價的即時指標",
                       "guide": "看年增率是否維持高成長、月增是否轉正，並和公司上次法說會給的季營收指引比較（達成率）",
                       "importance": level, "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs"}
-                r = rev.get((code, f"{py - 1911}{pm:02d}"))
-                if r:
-                    try:
+                ppy, ppm = (py, pm - 1) if pm > 1 else (py - 1, 12)
+                r = rev.get((code, f"{py - 1911}{pm:02d}"))      # 這個月的營收（公布後才有）
+                r0 = rev.get((code, f"{ppy - 1911}{ppm:02d}"))   # 上個月的營收（當作前值）
+                try:
+                    if r:
                         amt = float(r["營業收入-當月營收"]) / 1e5  # 仟元 → 億元
-                        ev["result"] = (f"{amt:,.0f}億元，月增{float(r['營業收入-上月比較增減(%)']):+.1f}%、"
-                                        f"年增{float(r['營業收入-去年同月增減(%)']):+.1f}%")
-                    except Exception:
-                        pass
+                        ev["actual"] = f"{amt:,.0f}億元"
+                        ev["prev"] = f"{ppm}月{float(r['營業收入-上月營收']) / 1e5:,.0f}億元"
+                        ev["result"] = (f"月增{float(r['營業收入-上月比較增減(%)']):+.1f}%、"
+                                        f"年增{float(r['營業收入-去年同月增減(%)']):+.1f}%"
+                                        f"（去年同月{float(r['營業收入-去年當月營收']) / 1e5:,.0f}億元）")
+                    elif r0:
+                        ev["prev"] = (f"{ppm}月{float(r0['營業收入-當月營收']) / 1e5:,.0f}億元"
+                                      f"（年增{float(r0['營業收入-去年同月增減(%)']):+.1f}%）")
+                except Exception:
+                    pass
                 out.append(ev)
         y, m = (y + 1, 1) if m == 12 else (y, m + 1)
     return out
@@ -913,28 +924,30 @@ def _fred_series(series):
     return [(d, float(v)) for d, v in csv.reader(io.StringIO(text)) if d[:1].isdigit() and v not in ("", ".")]
 
 
-def latest_prev_values():
-    """從 FRED 算出最新一期的 CPI 月增、核心 CPI 月增、非農新增與失業率，當作「前值」。"""
+def latest_values():
+    """從 FRED 算出最新一期的 CPI（年增、月增、核心月增）與非農（新增、失業率）。回傳 {key: (月份, 文字)}。"""
     out = {}
     try:
-        cpi, core = _fred_series("CPIAUCSL"), _fred_series("CPILFESL")
+        cpi, core, nsa = _fred_series("CPIAUCSL"), _fred_series("CPILFESL"), _fred_series("CPIAUCNS")
         m = int(cpi[-1][0][5:7])
-        out["CPI"] = f"{m}月月增{(cpi[-1][1] / cpi[-2][1] - 1) * 100:.1f}%、核心{(core[-1][1] / core[-2][1] - 1) * 100:.1f}%"
+        yoy = f"年增{(nsa[-1][1] / nsa[-13][1] - 1) * 100:.1f}%、" if len(nsa) > 13 and nsa[-1][0] == cpi[-1][0] else ""
+        out["CPI"] = (m, f"{m}月{yoy}月增{(cpi[-1][1] / cpi[-2][1] - 1) * 100:.1f}%、核心月增{(core[-1][1] / core[-2][1] - 1) * 100:.1f}%")
     except Exception as e:
-        print(f"CPI 前值計算失敗：{e}", file=sys.stderr)
+        print(f"CPI 數值計算失敗：{e}", file=sys.stderr)
     try:
         pay, ur = _fred_series("PAYEMS"), _fred_series("UNRATE")
         m = int(pay[-1][0][5:7])
         chg = (pay[-1][1] - pay[-2][1]) / 10  # 千人 → 萬人
-        out["非農"] = f"{m}月{chg:+.1f}萬（失業率{ur[-1][1]:.1f}%）"
+        out["非農"] = (m, f"{m}月{chg:+.1f}萬（失業率{ur[-1][1]:.1f}%）")
     except Exception as e:
-        print(f"非農前值計算失敗：{e}", file=sys.stderr)
+        print(f"非農數值計算失敗：{e}", file=sys.stderr)
     return out
 
 
 def enrich_events(rows):
-    """替還沒有「怎麼看」的數據事件補上判斷標準；CPI、非農補上前值。手動填的內容一律保留。"""
-    prev = None
+    """替數據事件補上「怎麼看」；CPI、非農：公布前補前值，公布後（FRED 已有該月數字）補上公布值 actual。手動填的內容一律保留。"""
+    import re
+    vals = None
     for r in rows:
         ev = str(r.get("event", ""))
         if not r.get("guide"):
@@ -942,11 +955,20 @@ def enrich_events(rows):
             if g:
                 r["guide"] = g
         key = "CPI" if ("CPI" in ev and r.get("region") == "美國") else "非農" if "非農" in ev else None
-        if key and not r.get("prev"):
-            if prev is None:
-                prev = latest_prev_values()
-            if prev.get(key):
-                r["prev"] = prev[key]
+        if not key or (r.get("prev") and r.get("actual")):
+            continue
+        if vals is None:
+            vals = latest_values()
+        if key not in vals:
+            continue
+        m_latest, text = vals[key]
+        mm = re.search(r"(\d{1,2})月", ev)
+        m_event = int(mm.group(1)) if mm else None
+        if m_event == m_latest:
+            if not r.get("actual"):
+                r["actual"] = text
+        elif not r.get("prev"):
+            r["prev"] = text
     return rows
 
 
