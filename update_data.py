@@ -5,7 +5,8 @@
 - 高收益債利差、美國2年期公債殖利率：FRED 公開 CSV（不需要 API key）
 - 新聞：Google 新聞 RSS（繁體中文）
 - 抓不到的指標會保留上一次的數值與日期，不會清空。
-- 行事曆：期貨結算日依交易所休市曆自動推算；FOMC、CPI、非農日期從官方網站自動抓。
+- 行事曆：期貨結算日依交易所休市曆自動推算；FOMC、CPI、非農日期從官方網站自動抓；
+  美股重要公司財報日（含公布後 EPS 實際 vs 預估、隔日股價）來自 Yahoo Finance。
 - 標記 "manual": true 的指標（例如台股融資、升息機率、AI 債務）沒有免費資料來源，不會被自動改寫，請手動編輯 indicators.json。
 """
 import csv
@@ -591,6 +592,158 @@ def attach_rolls(rows_by_id):
             r.pop("roll_label", None)
 
 
+# ---------- 美股重要公司財報 ----------
+# 代碼 -> (中文名, 重要程度, 為什麼重要)。重要程度：critical=紅字、high=列入「只看重要」、normal=一般
+EARNINGS = {
+    "NVDA":  ("輝達",   "critical", "AI晶片龍頭，營收與下季財測直接牽動台積電、AI伺服器供應鏈、費半與台股"),
+    "TSM":   ("台積電", "critical", "台股權值最大，法說會的營收指引、資本支出與AI需求看法影響整個台股與半導體"),
+    "AVGO":  ("博通",   "high", "客製化AI晶片（ASIC）與網通龍頭，影響ASIC、網通與高速傳輸族群"),
+    "MU":    ("美光",   "high", "記憶體景氣的領先指標，影響南亞科、華邦電等記憶體族群"),
+    "MSFT":  ("微軟",   "high", "Azure雲端成長與AI資本支出指引，影響AI伺服器族群"),
+    "GOOGL": ("Google", "high", "雲端成長與AI資本支出，影響AI伺服器、網通族群"),
+    "AMZN":  ("亞馬遜", "high", "AWS雲端成長與資本支出，影響AI伺服器族群"),
+    "META":  ("Meta",   "high", "AI資本支出指引是AI供應鏈的重要訂單訊號"),
+    "AAPL":  ("蘋果",   "high", "iPhone銷售與財測，是鴻海、大立光等蘋果供應鏈的風向球"),
+    "TSLA":  ("特斯拉", "high", "電動車交車與毛利率，影響美股科技股氣氛與電動車供應鏈"),
+    "ORCL":  ("甲骨文", "normal", "AI雲端訂單（未完成訂單RPO）與舉債擴建資料中心，和「AI企業債務」指標相關"),
+    "AMD":   ("超微",   "normal", "AI GPU與伺服器CPU，第二大AI晶片供應商，影響AI供應鏈"),
+    "JPM":   ("摩根大通", "normal", "美股財報季的開跑指標，反映美國經濟、消費與信用狀況"),
+}
+EARN_GUIDE = ("看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。"
+              "財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」")
+
+
+def _fnum(x):
+    try:
+        x = float(x)
+        return x if math.isfinite(x) else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _earn_session(hour, sym):
+    """依美東公布時間判斷盤前／盤後。Yahoo 沒給時間時，hour 為 None。"""
+    if sym == "TSM":
+        return "bmo"  # 台積電在台灣下午開法說會，等於美股開盤前
+    if hour is None:
+        return None
+    if hour >= 16:
+        return "amc"
+    if hour < 10:
+        return "bmo"
+    return "dmh"
+
+
+def _earn_dates(tk, sym, today):
+    """回傳 [(美東日期, 美東小時或None, 預估EPS, 實際EPS)]。先用 Yahoo 財報行事曆，失敗改用 calendar + earnings_history。"""
+    out = []
+    try:
+        df = tk.get_earnings_dates(limit=8)
+        if df is not None and len(df):
+            for ts, row in df.iterrows():
+                ts = ts.tz_convert("America/New_York") if getattr(ts, "tzinfo", None) else ts
+                hour = ts.hour if (ts.hour or ts.minute) else None
+                out.append((ts.date(), hour, _fnum(row.get("EPS Estimate")), _fnum(row.get("Reported EPS"))))
+            return out
+    except Exception as e:
+        print(f"{sym} 財報行事曆讀取失敗，改用備援：{e}", file=sys.stderr)
+    try:
+        cal = tk.calendar or {}
+        for d in (cal.get("Earnings Date") or [])[:1]:
+            out.append((d, None, _fnum(cal.get("Earnings Average")), None))
+    except Exception as e:
+        print(f"{sym} calendar 讀取失敗：{e}", file=sys.stderr)
+    try:  # 已公布的季度：earnings_history 以「季底」為索引，公布日約在季底後 2～10 週
+        hist = tk.earnings_history
+        if hist is not None and len(hist):
+            for q, row in hist.iterrows():
+                qd = q.date()
+                if today - timedelta(days=100) <= qd <= today:  # 最近一季
+                    out.append((None, None, _fnum(row.get("epsEstimate")), _fnum(row.get("epsActual"))))
+    except Exception as e:
+        print(f"{sym} earnings_history 讀取失敗：{e}", file=sys.stderr)
+    return out
+
+
+def _reaction(tk, d, sess):
+    """財報後第一個交易日的股價漲跌%；還沒開盤或抓不到回傳 None。"""
+    try:
+        h = tk.history(start=str(d - timedelta(days=10)), end=str(d + timedelta(days=8)), auto_adjust=False)["Close"].dropna()
+        days = [x.date() for x in h.index]
+        if sess == "bmo" or sess == "dmh":
+            if d not in days:
+                return None
+            i = days.index(d)
+        else:  # 盤後（或時間未定，大型股多半盤後公布）：看隔一個交易日
+            after = [k for k, x in enumerate(days) if x > d]
+            if not after:
+                return None
+            i = after[0]
+        if i == 0:
+            return None
+        return (float(h.iloc[i]) / float(h.iloc[i - 1]) - 1) * 100
+    except Exception:
+        return None
+
+
+def earnings_events(old_rows=(), days_back=8, days_ahead=45):
+    """重要公司的財報日 → 行事曆事件。已公布的補上 EPS 實際 vs 預估與隔日股價反應（寫在 result）。"""
+    try:
+        import yfinance as yf
+    except ImportError:
+        return []
+    today = datetime.now(TW).date()
+    start, end = today - timedelta(days=days_back), today + timedelta(days=days_ahead)
+    out = []
+    for sym, (name, level, why) in EARNINGS.items():
+        try:
+            tk = yf.Ticker(sym)
+            rows = _earn_dates(tk, sym, today)
+            dated = [r for r in rows if r[0]]
+            undated = [r for r in rows if not r[0]]
+            if undated:  # 備援模式：行事曆上已列出、但還沒結果的過去財報，用 earnings_history 最近一季補上實際值
+                for r in old_rows:
+                    if (r.get("kind") == "earnings" and r.get("symbol") == sym and not r.get("result") and r.get("us_date")
+                            and start.isoformat() <= r["us_date"] < today.isoformat()
+                            and not any(x[0].isoformat() == r["us_date"] for x in dated)):
+                        dated.append((date.fromisoformat(r["us_date"]), r.get("us_hour"), undated[-1][2], undated[-1][3]))
+            dated.sort(key=lambda r: r[0])
+            for i, (d, hour, est, act) in enumerate(dated):
+                if not (start <= d <= end):
+                    continue
+                sess = _earn_session(hour, sym)
+                if sym == "TSM":
+                    twd, twt = d, "14:00（法說會）"
+                elif hour is not None:
+                    twd, t = _us_to_tw(d, (hour, 0))
+                    twt = t + ("（美股盤後）" if sess == "amc" else "（美股盤前）" if sess == "bmo" else "（美股盤中）")
+                else:
+                    twd, twt = d, "美東當天（盤前或盤後未定）"
+                past_eps = [r[3] for r in dated[:i] if r[3] is not None]
+                ev = {"id": f"auto_earn_{sym}_{d.isoformat()}", "date": twd.isoformat(), "tw_time": twt,
+                      "region": "台灣" if sym == "TSM" else "美國", "kind": "earnings",
+                      "symbol": sym, "us_date": d.isoformat(), "us_hour": hour,
+                      "event": f"{name}（{sym}）財報", "why": why, "guide": EARN_GUIDE, "importance": level,
+                      "source_url": f"https://finance.yahoo.com/quote/{sym}/"}
+                if est is not None:
+                    ev["forecast"] = f"EPS {est:.2f} 美元"
+                if past_eps:
+                    ev["prev"] = f"上季EPS {past_eps[-1]:.2f} 美元"
+                if act is not None:
+                    txt = f"EPS {act:.2f}"
+                    if est:
+                        sp = (act / est - 1) * 100
+                        txt += f"（預估{est:.2f}，{'優於' if sp > 0.5 else '低於' if sp < -0.5 else '符合'}預期 {sp:+.1f}%）"
+                    rx = _reaction(tk, d, sess)
+                    if rx is not None:
+                        txt += f"；隔日股價 {rx:+.1f}%" if sess in ("amc", None) else f"；當天股價 {rx:+.1f}%"
+                    ev["result"] = txt
+                out.append(ev)
+        except Exception as e:
+            print(f"{sym} 財報日讀取失敗：{e}", file=sys.stderr)
+    return out
+
+
 # ---------- 數據事件的「怎麼看」與前值 ----------
 GUIDES = [
     ("東京CPI", "日本通膨領先指標；高於預估＝日銀12月升息機率提高，日圓走強"),
@@ -678,7 +831,15 @@ def update_calendar():
                    and key and key in str(r.get("event", "")) for r in keep)
 
     auto = settlement_events() + econ_events() + holiday_events() + commodity_events()
-    rows = keep + [e for e in auto if not dup(e)]
+    try:
+        earn = earnings_events(rows)
+    except Exception as e:
+        print(f"財報日更新失敗：{e}", file=sys.stderr)
+        earn = []
+    # 財報事件每次重新產生（可能補上結果或改日期）；抓不到時保留舊的
+    new_ids = {e["id"] for e in earn}
+    keep = [r for r in keep if r.get("id") not in new_ids]
+    rows = keep + [e for e in auto if not dup(e)] + earn
     rows = enrich_events(rows)
     rows.sort(key=lambda r: (r.get("date", ""), r.get("tw_time", "")))
     path.write_text(json.dumps({"rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
