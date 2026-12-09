@@ -1,26 +1,6 @@
 {
  "rows": [
   {
-   "id": "jolts",
-   "date": "2026-12-01",
-   "tw_time": "23:00",
-   "region": "美國",
-   "event": "10月JOLTS職缺",
-   "why": "判斷勞動市場是否降溫",
-   "source_url": "https://fedratecalc.com/us-economic-calendar/",
-   "guide": "職缺比前值減少＝勞動市場降溫（有助通膨回落）；明顯增加＝勞動市場仍緊，升息壓力"
-  },
-  {
-   "id": "ism_mfg",
-   "date": "2026-12-01",
-   "tw_time": "23:00",
-   "region": "美國",
-   "event": "11月ISM製造業指數",
-   "why": "景氣榮枯線50上下，反映製造業是否轉弱",
-   "source_url": "https://www.financecalendar.com/events/month/2026-12/",
-   "guide": "50以上＝擴張、50以下＝收縮；物價分項高於60代表通膨壓力仍大"
-  },
-  {
    "id": "ism_svc",
    "date": "2026-12-03",
    "tw_time": "23:00",
@@ -55,6 +35,23 @@
    "guide": "照預期升1碼＝影響有限；升2碼或暗示明年多次升息＝偏鷹，股市承壓；不升息或語氣轉鴿＝利多股市"
   },
   {
+   "id": "auto_earn_AVGO_2026-12-09",
+   "date": "2026-12-10",
+   "tw_time": "05:00（美股盤後）",
+   "region": "美國",
+   "kind": "earnings",
+   "symbol": "AVGO",
+   "us_date": "2026-12-09",
+   "us_hour": 16,
+   "event": "博通（AVGO）財報",
+   "why": "客製化AI晶片（ASIC）與網通龍頭，影響ASIC、網通與高速傳輸族群",
+   "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
+   "importance": "high",
+   "source_url": "https://finance.yahoo.com/quote/AVGO/",
+   "forecast": "EPS 3.83 美元",
+   "prev": "上季EPS 3.32 美元"
+  },
+  {
    "id": "auto_krquad_202612",
    "date": "2026-12-10",
    "tw_time": "14:20",
@@ -83,6 +80,23 @@
    "event": "日經225 季度大結算（SQ）",
    "why": "以開盤價結算，開盤前後常出現大額買賣單",
    "source_url": "https://www.jpx.co.jp/english/derivatives/rules/last-trading-day/"
+  },
+  {
+   "id": "auto_earn_ORCL_2026-12-14",
+   "date": "2026-12-15",
+   "tw_time": "05:00（美股盤後）",
+   "region": "美國",
+   "kind": "earnings",
+   "symbol": "ORCL",
+   "us_date": "2026-12-14",
+   "us_hour": 16,
+   "event": "甲骨文（ORCL）財報",
+   "why": "AI雲端訂單（未完成訂單RPO）與舉債擴建資料中心，和「AI企業債務」指標相關",
+   "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
+   "importance": "normal",
+   "source_url": "https://finance.yahoo.com/quote/ORCL/",
+   "forecast": "EPS 1.89 美元",
+   "prev": "上季EPS 1.92 美元"
   },
   {
    "id": "ppi",
@@ -132,6 +146,23 @@
    "why": "歐洲利率方向影響美元與全球債市資金流向",
    "source_url": "https://www.financecalendar.com/event/ecb-rate-decision-december-2026/",
    "guide": "升息或偏鷹＝全球利率維持高檔；降息或轉鴿＝美元相對走強"
+  },
+  {
+   "id": "auto_earn_MU_2026-12-17",
+   "date": "2026-12-18",
+   "tw_time": "05:00（美股盤後）",
+   "region": "美國",
+   "kind": "earnings",
+   "symbol": "MU",
+   "us_date": "2026-12-17",
+   "us_hour": 16,
+   "event": "美光（MU）財報",
+   "why": "記憶體景氣的領先指標，影響南亞科、華邦電等記憶體族群",
+   "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
+   "importance": "high",
+   "source_url": "https://finance.yahoo.com/quote/MU/",
+   "forecast": "EPS 38.26 美元",
+   "prev": "上季EPS 33.42 美元"
   },
   {
    "id": "auto_quad_202612",
@@ -265,6 +296,40 @@
    "event": "日經225 月結算（SQ）",
    "why": "以開盤價結算，開盤前後常出現大額買賣單",
    "source_url": "https://www.jpx.co.jp/english/derivatives/rules/last-trading-day/"
+  },
+  {
+   "id": "auto_earn_TSM_2027-01-14",
+   "date": "2027-01-14",
+   "tw_time": "14:00（法說會）",
+   "region": "台灣",
+   "kind": "earnings",
+   "symbol": "TSM",
+   "us_date": "2027-01-14",
+   "us_hour": 8,
+   "event": "台積電（TSM）財報",
+   "why": "台股權值最大，法說會的營收指引、資本支出與AI需求看法影響整個台股與半導體",
+   "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
+   "importance": "critical",
+   "source_url": "https://finance.yahoo.com/quote/TSM/",
+   "forecast": "EPS 5.16 美元",
+   "prev": "上季EPS 4.60 美元"
+  },
+  {
+   "id": "auto_earn_JPM_2027-01-14",
+   "date": "2027-01-14",
+   "tw_time": "21:00（美股盤前）",
+   "region": "美國",
+   "kind": "earnings",
+   "symbol": "JPM",
+   "us_date": "2027-01-14",
+   "us_hour": 8,
+   "event": "摩根大通（JPM）財報",
+   "why": "美股財報季的開跑指標，反映美國經濟、消費與信用狀況",
+   "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
+   "importance": "normal",
+   "source_url": "https://finance.yahoo.com/quote/JPM/",
+   "forecast": "EPS 5.84 美元",
+   "prev": "上季EPS 5.75 美元"
   },
   {
    "id": "auto_hol_XNYS_2027-01-18",
