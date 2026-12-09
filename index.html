@@ -122,6 +122,7 @@ select { font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 8px; 
 .nums { font-size: 12px; margin-top: 2px; font-variant-numeric: tabular-nums; }
 .lab { color: var(--muted); }
 .fc { font-weight: 600; }
+.act { font-weight: 700; color: var(--fg); background: var(--track); padding: 0 4px; border-radius: 4px; }
 .guide { margin-top: 4px; padding: 6px 8px; border-left: 3px solid var(--line); background: var(--panel); border-radius: 4px; color: var(--fg); }
 .guide b { font-weight: 600; }
 .cal tr.open .why { display: block; }
@@ -261,7 +262,7 @@ summary { cursor: pointer; color: var(--fg); }
 
   <details id="about">
     <summary>燈號怎麼判斷、資料從哪來</summary>
-    <p>整體風險依紅燈占主要指標（不含白銀、銅、布蘭特、天然氣、白金）的比例判斷：一半以上為「高風險」，四分之一以上為「偏高」，否則為「正常」。行情類指標由 Yahoo Finance 取得，高收益債利差與2年期美債來自 FRED，新聞來自 Google 新聞 RSS，由 GitHub Actions 定時自動更新，燈號門檻在 update_data.py。標示「手動」的指標需要自己編輯 indicators.json，超過 14 天沒更新會變淡。商品期貨（黃金、白銀、銅、原油、天然氣、白金）的換倉日（最後交易日、首次通知日）依 CME 合約規格推算，同一天同月份的合併成一條，歸在「全部事件」（不在「只看重要」）。行事曆中紅色字為最重要事件（FOMC、美國CPI、非農、台指期與富台指結算、美股四巫日、日銀）；藍色字為美股、台股休市與提前收盤。美股重要公司（輝達、台積電ADR、博通、美光、微軟、Google、亞馬遜、Meta、蘋果、特斯拉、甲骨文、超微、摩根大通）的財報日來自 Yahoo Finance，輝達與台積電列為紅字，其餘財報也都列入「只看重要」；公布後會補上 EPS 實際 vs 預估與隔日股價漲跌，台股台積電、聯發科的法說會來自公開資訊觀測站法人說明會一覽表（美股台積電ADR另列一筆，看美股開盤反應）；台積電、聯發科每月10日的月營收也會列出，公布後由證交所開放資料補上營收與月增、年增；可用「財報與法說會」篩選查看。期貨結算日依交易所休市曆推算，FOMC、CPI、非農日期自動從官方網站抓取，其他央行會議等事件可在 calendar.json 手動補充。這是市場數據與新聞整理，不構成投資建議。</p>
+    <p>整體風險依紅燈占主要指標（不含白銀、銅、布蘭特、天然氣、白金）的比例判斷：一半以上為「高風險」，四分之一以上為「偏高」，否則為「正常」。行情類指標由 Yahoo Finance 取得，高收益債利差與2年期美債來自 FRED，新聞來自 Google 新聞 RSS，由 GitHub Actions 定時自動更新，燈號門檻在 update_data.py。標示「手動」的指標需要自己編輯 indicators.json，超過 14 天沒更新會變淡。商品期貨（黃金、白銀、銅、原油、天然氣、白金）的換倉日（最後交易日、首次通知日）依 CME 合約規格推算，同一天同月份的合併成一條，歸在「全部事件」（不在「只看重要」）。行事曆中紅色字為最重要事件（FOMC、美國CPI、非農、台指期與富台指結算、美股四巫日、日銀）；藍色字為美股、台股休市與提前收盤。美股重要公司（輝達、台積電ADR、博通、美光、微軟、Google、亞馬遜、Meta、蘋果、特斯拉、甲骨文、超微、摩根大通）的財報日來自 Yahoo Finance，輝達與台積電列為紅字，其餘財報也都列入「只看重要」；公布前顯示「前值」與「預估」，公布後加上「公布」（現值，粗體）與解讀（EPS 實際 vs 預估、隔日股價漲跌），台股台積電、聯發科的法說會來自公開資訊觀測站法人說明會一覽表（美股台積電ADR另列一筆，看美股開盤反應）；台積電、聯發科每月10日的月營收也會列出，公布後由證交所開放資料補上營收與月增、年增；可用「財報與法說會」篩選查看。期貨結算日依交易所休市曆推算，FOMC、CPI、非農日期自動從官方網站抓取，其他央行會議等事件可在 calendar.json 手動補充。這是市場數據與新聞整理，不構成投資建議。</p>
   </details>
 </div>
 
@@ -585,14 +586,14 @@ function drawCal() {
     if (r.region) ev.append(mk('span', 'tag', r.region));
     ev.append(link(r.source_url, r.event || ''));
     body.append(ev);
-    if (r.result) { const res = mk('div', 'result'); res.append(mk('span', 'lab', '結果 '), mk('b', '', r.result)); body.append(res); }
-    if (r.prev || r.forecast) {
-      const nums = mk('div', 'nums');
-      if (r.prev) nums.append(mk('span', 'lab', '前值 '), mk('span', '', r.prev));
-      if (r.prev && r.forecast) nums.append(mk('span', 'lab', '　｜　'));
-      if (r.forecast) nums.append(mk('span', 'lab', '預估 '), mk('span', 'fc', r.forecast));
+    // 數字列：前值｜預估｜公布（現值）。公布後現值放最前面、粗體
+    if (r.prev || r.forecast || r.actual) {
+      const nums = mk('div', 'nums'); let first = true;
+      const add = (lab, val, cls) => { if (!val) return; if (!first) nums.append(mk('span', 'lab', '　｜　')); first = false; nums.append(mk('span', 'lab', lab + ' '), mk('span', cls, val)); };
+      add('公布', r.actual, 'act'); add('預估', r.forecast, 'fc'); add('前值', r.prev, '');
       body.append(nums);
     }
+    if (r.result) { const res = mk('div', 'result'); res.append(mk('span', 'lab', r.actual ? '解讀 ' : '結果 '), mk('b', '', r.result)); body.append(res); }
     const why = mk('div', 'why', r.why || '');
     if (r.guide) { const g = mk('div', 'guide'); g.append(mk('b', '', '怎麼看：'), document.createTextNode(r.guide)); why.append(g); }
     body.append(why);
