@@ -593,10 +593,10 @@ def attach_rolls(rows_by_id):
 
 
 # ---------- 美股重要公司財報 ----------
-# 代碼 -> (中文名, 重要程度, 為什麼重要)。重要程度：critical=紅字、high=列入「只看重要」、normal=一般
+# 代碼 -> (中文名, 重要程度, 為什麼重要)。重要程度：critical=紅字、high=列入「只看重要」（財報至少為 high）
 EARNINGS = {
     "NVDA":  ("輝達",   "critical", "AI晶片龍頭，營收與下季財測直接牽動台積電、AI伺服器供應鏈、費半與台股"),
-    "TSM":   ("台積電", "critical", "台股權值最大，法說會的營收指引、資本支出與AI需求看法影響整個台股與半導體"),
+    "TSM":   ("台積電ADR", "critical", "台積電在美國掛牌的ADR（1單位＝5股台股），台灣法說會後於美股開盤反應，隔天影響台股台積電與台指期"),
     "AVGO":  ("博通",   "high", "客製化AI晶片（ASIC）與網通龍頭，影響ASIC、網通與高速傳輸族群"),
     "MU":    ("美光",   "high", "記憶體景氣的領先指標，影響南亞科、華邦電等記憶體族群"),
     "MSFT":  ("微軟",   "high", "Azure雲端成長與AI資本支出指引，影響AI伺服器族群"),
@@ -605,9 +605,9 @@ EARNINGS = {
     "META":  ("Meta",   "high", "AI資本支出指引是AI供應鏈的重要訂單訊號"),
     "AAPL":  ("蘋果",   "high", "iPhone銷售與財測，是鴻海、大立光等蘋果供應鏈的風向球"),
     "TSLA":  ("特斯拉", "high", "電動車交車與毛利率，影響美股科技股氣氛與電動車供應鏈"),
-    "ORCL":  ("甲骨文", "normal", "AI雲端訂單（未完成訂單RPO）與舉債擴建資料中心，和「AI企業債務」指標相關"),
-    "AMD":   ("超微",   "normal", "AI GPU與伺服器CPU，第二大AI晶片供應商，影響AI供應鏈"),
-    "JPM":   ("摩根大通", "normal", "美股財報季的開跑指標，反映美國經濟、消費與信用狀況"),
+    "ORCL":  ("甲骨文", "high", "AI雲端訂單（未完成訂單RPO）與舉債擴建資料中心，和「AI企業債務」指標相關"),
+    "AMD":   ("超微",   "high", "AI GPU與伺服器CPU，第二大AI晶片供應商，影響AI供應鏈"),
+    "JPM":   ("摩根大通", "high", "美股財報季的開跑指標，反映美國經濟、消費與信用狀況"),
 }
 EARN_GUIDE = ("看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。"
               "財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」")
@@ -712,8 +712,9 @@ def earnings_events(old_rows=(), days_back=8, days_ahead=45):
                 if not (start <= d <= end):
                     continue
                 sess = _earn_session(hour, sym)
-                if sym == "TSM":
-                    twd, twt = d, "14:00（法說會）"
+                if sym == "TSM":  # ADR 在台灣法說會後的美股開盤反應
+                    twd, t = _us_to_tw(d, (9, 30))
+                    twt = t + "（美股開盤反應）"
                 elif hour is not None:
                     twd, t = _us_to_tw(d, (hour, 0))
                     twt = t + ("（美股盤後）" if sess == "amc" else "（美股盤前）" if sess == "bmo" else "（美股盤中）")
@@ -721,7 +722,7 @@ def earnings_events(old_rows=(), days_back=8, days_ahead=45):
                     twd, twt = d, "美東當天（盤前或盤後未定）"
                 past_eps = [r[3] for r in dated[:i] if r[3] is not None]
                 ev = {"id": f"auto_earn_{sym}_{d.isoformat()}", "date": twd.isoformat(), "tw_time": twt,
-                      "region": "台灣" if sym == "TSM" else "美國", "kind": "earnings",
+                      "region": "美國", "kind": "earnings",
                       "symbol": sym, "us_date": d.isoformat(), "us_hour": hour,
                       "event": f"{name}（{sym}）財報", "why": why, "guide": EARN_GUIDE, "importance": level,
                       "source_url": f"https://finance.yahoo.com/quote/{sym}/"}
@@ -745,9 +746,10 @@ def earnings_events(old_rows=(), days_back=8, days_ahead=45):
 
 
 # ---------- 台股權值股法說會（公開資訊觀測站 法人說明會一覽表） ----------
-# 代碼 -> (名稱, 重要程度, 為什麼重要)。台積電已由上面的 TSM 財報涵蓋，不重複列。
+# 代碼 -> (名稱, 重要程度, 為什麼重要)。台股台積電（2330）與美股台積電ADR（TSM）分開列。
 # 月營收、季報期限的函式 tw_report_deadlines 保留但目前不使用。
 TW_CONF = {
+    "2330": ("台積電", "critical", "台股權值最大，法說會的營收指引、毛利率、資本支出與AI需求看法影響整個台股、台指期與半導體"),
     "2454": ("聯發科", "high", "IC設計龍頭、台股前三大權值股，手機與AI ASIC展望影響IC設計族群"),
 }
 TW_CONF_GUIDE = ("看三件事：營收與毛利率是否優於預期、下一季營收／毛利率指引是否上調、資本支出與AI訂單看法。"
@@ -839,6 +841,45 @@ def tw_report_deadlines(days_ahead=45):
                             "kind": "earnings", "event": f"台股{label}公布期限",
                             "why": "上市櫃公司財報的法定公布期限，多數公司在期限前一兩週公布；EPS優於預期的個股常有表現",
                             "importance": "normal", "source_url": "https://mopsov.twse.com.tw/mops/web/t163sb04"})
+    return out
+
+
+# ---------- 台積電、聯發科月營收（每月10日前公布） ----------
+TW_REV = {"2330": ("台積電", "critical"), "2454": ("聯發科", "high")}
+
+
+def tw_revenue_events(days_back=8, days_ahead=45):
+    """台積電、聯發科每月10日前公布上月營收；公布後由證交所開放資料補上營收、月增、年增。"""
+    today = datetime.now(TW).date()
+    start, end = today - timedelta(days=days_back), today + timedelta(days=days_ahead)
+    try:
+        data = json.loads(_get("https://openapi.twse.com.tw/v1/opendata/t187ap05_L", timeout=40))
+        rev = {(r.get("公司代號", "").strip(), str(r.get("資料年月", "")).strip()): r for r in data}
+    except Exception as e:
+        print(f"月營收開放資料讀取失敗：{e}", file=sys.stderr)
+        rev = {}
+    out = []
+    y, m = start.year, start.month
+    while date(y, m, 10) <= end:
+        d = date(y, m, 10)
+        if d >= start:
+            py, pm = (y, m - 1) if m > 1 else (y - 1, 12)
+            for code, (name, level) in TW_REV.items():
+                ev = {"id": f"auto_twrev_{code}_{py}{pm:02d}", "date": d.isoformat(), "tw_time": "10日前（多在下午）",
+                      "region": "台灣", "kind": "earnings", "symbol": code, "event": f"{name}{pm}月營收",
+                      "why": f"{name}每月10日前公布上月營收，年增率與月增率是AI需求與股價的即時指標",
+                      "guide": "看年增率是否維持高成長、月增是否轉正，並和公司上次法說會給的季營收指引比較（達成率）",
+                      "importance": level, "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs"}
+                r = rev.get((code, f"{py - 1911}{pm:02d}"))
+                if r:
+                    try:
+                        amt = float(r["營業收入-當月營收"]) / 1e5  # 仟元 → 億元
+                        ev["result"] = (f"{amt:,.0f}億元，月增{float(r['營業收入-上月比較增減(%)']):+.1f}%、"
+                                        f"年增{float(r['營業收入-去年同月增減(%)']):+.1f}%")
+                    except Exception:
+                        pass
+                out.append(ev)
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
     return out
 
 
@@ -934,7 +975,7 @@ def update_calendar():
     except Exception as e:
         print(f"財報日更新失敗：{e}", file=sys.stderr)
         earn = []
-    for fn in (tw_conference_events,):
+    for fn in (tw_conference_events, tw_revenue_events):
         try:
             earn += fn()
         except Exception as e:
