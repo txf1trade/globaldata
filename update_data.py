@@ -744,6 +744,115 @@ def earnings_events(old_rows=(), days_back=8, days_ahead=45):
     return out
 
 
+# ---------- 台股權值股法說會（公開資訊觀測站 法人說明會一覽表） ----------
+# 代碼 -> (名稱, 重要程度, 為什麼重要)。台積電已由上面的 TSM 財報涵蓋，不重複列。
+TW_CONF = {
+    "2317": ("鴻海",     "high",   "台股第二大權值股，AI伺服器與蘋果組裝龍頭，營運展望牽動電子權值股"),
+    "2454": ("聯發科",   "high",   "IC設計龍頭、台股前三大權值股，手機與AI ASIC展望影響IC設計族群"),
+    "2308": ("台達電",   "high",   "電源與散熱龍頭，AI資料中心電源需求的風向球"),
+    "2382": ("廣達",     "high",   "AI伺服器代工龍頭，出貨展望影響AI伺服器族群"),
+    "3711": ("日月光投控", "normal", "封測龍頭，先進封裝需求反映AI晶片景氣"),
+    "2303": ("聯電",     "normal", "晶圓代工二哥，成熟製程景氣指標"),
+    "6669": ("緯穎",     "normal", "雲端伺服器廠，反映美系雲端業者資本支出"),
+    "3231": ("緯創",     "normal", "AI伺服器代工，輝達供應鏈"),
+    "2345": ("智邦",     "normal", "高速交換器龍頭，AI資料中心網通需求指標"),
+    "2412": ("中華電",   "normal", "電信龍頭、防禦型權值股"),
+    "2881": ("富邦金",   "normal", "金控龍頭，獲利與股利影響金融權值股"),
+    "2882": ("國泰金",   "normal", "大型金控，壽險避險成本與股利政策受關注"),
+    "2891": ("中信金",   "normal", "大型金控，銀行獲利與股利政策受關注"),
+}
+TW_CONF_GUIDE = ("看三件事：營收與毛利率是否優於預期、下一季營收／毛利率指引是否上調、資本支出與AI訂單看法。"
+                 "指引上修＝利多該股與相關族群，下修通常會帶動同族群下跌")
+MOPS_CONF_URL = "https://mopsov.twse.com.tw/mops/web/t100sb02_1"
+
+
+def _mops_conferences(roc_year, month):
+    """官方法人說明會一覽表（上市）：回傳 [(代碼, 名稱, '115/01/08', '14:00', 地點, 擇要訊息)]。"""
+    import urllib.parse
+    from bs4 import BeautifulSoup
+    body = urllib.parse.urlencode({"encodeURIComponent": "1", "step": "1", "firstin": "1", "off": "1",
+                                   "TYPEK": "sii", "year": str(roc_year), "month": f"{month:02d}", "co_id": ""}).encode()
+    req = urllib.request.Request("https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1", data=body,
+                                 headers={**UA, "Content-Type": "application/x-www-form-urlencoded"})
+    with urllib.request.urlopen(req, timeout=40) as resp:
+        html = resp.read().decode("utf-8", errors="replace")
+    if "查無資料" in html:
+        return []
+    table = BeautifulSoup(html, "html.parser").find("table", id="myTable")
+    if table is None:
+        raise ValueError("公開資訊觀測站回應非預期頁面（可能暫時限制存取）")
+    out = []
+    for tr in table.find_all("tr"):
+        cells = [c.get_text(" ", strip=True) for c in tr.find_all("td")]
+        if len(cells) >= 6 and cells[0].strip().isdigit():
+            out.append(tuple(cells[:6]))
+    return out
+
+
+def tw_conference_events(days_back=8, days_ahead=45):
+    """台股權值股自辦法說會 → 行事曆事件（略過受邀參加券商論壇的場次）。"""
+    import re
+    today = datetime.now(TW).date()
+    start, end = today - timedelta(days=days_back), today + timedelta(days=days_ahead)
+    months, d = [], date(start.year, start.month, 1)
+    while d <= end:
+        months.append((d.year, d.month))
+        d = date(d.year + (d.month == 12), d.month % 12 + 1, 1)
+    out, seen = [], set()
+    for y, m in months:
+        try:
+            rows = _mops_conferences(y - 1911, m)
+        except Exception as e:
+            print(f"法說會一覽表 {y}/{m} 讀取失敗：{e}", file=sys.stderr)
+            continue
+        for code, _name, dstr, tstr, place, summary in rows:
+            code = code.strip()
+            if code not in TW_CONF or "受邀" in summary + place:
+                continue
+            mm = re.search(r"(\d{2,3})/(\d{1,2})/(\d{1,2})", dstr)
+            if not mm:
+                continue
+            day = date(int(mm.group(1)) + 1911, int(mm.group(2)), int(mm.group(3)))
+            if not (start <= day <= end) or (code, day) in seen:
+                continue
+            seen.add((code, day))
+            name, level, why = TW_CONF[code]
+            tm = re.search(r"\d{1,2}:\d{2}", tstr)
+            short = re.sub(r"\s+", " ", summary).strip()
+            out.append({"id": f"auto_twconf_{code}_{day.isoformat()}", "date": day.isoformat(),
+                        "tw_time": (tm.group(0) if tm else "") + "（法說會）", "region": "台灣", "kind": "earnings",
+                        "symbol": code, "event": f"{name}（{code}）法說會",
+                        "why": why + (f"。主題：{short[:60]}" if short else ""), "guide": TW_CONF_GUIDE,
+                        "importance": level, "source_url": MOPS_CONF_URL})
+    return out
+
+
+def tw_report_deadlines(days_ahead=45):
+    """台股月營收（每月10日前）與季報、年報公布期限（法定日期）。"""
+    today = datetime.now(TW).date()
+    end = today + timedelta(days=days_ahead)
+    out = []
+    y, m = today.year, today.month
+    for _ in range(3):
+        d = date(y, m, 10)
+        if today <= d <= end:
+            pm = m - 1 or 12
+            out.append({"id": f"auto_twrev_{d.isoformat()}", "date": d.isoformat(), "tw_time": "期限", "region": "台灣",
+                        "kind": "earnings", "event": f"台股{pm}月營收公布期限",
+                        "why": "上市櫃公司須在每月10日前公布上月營收，台積電等權值股多在此前公布；營收年增率是盤中個股漲跌的重要依據",
+                        "importance": "normal", "source_url": "https://mopsov.twse.com.tw/mops/web/t21sc04_ifrs"})
+        y, m = (y + (m == 12), m % 12 + 1)
+    for (mo, dd, label) in [(3, 31, "去年年報（Q4）"), (5, 15, "第1季財報"), (8, 14, "第2季財報"), (11, 14, "第3季財報")]:
+        for yy in (today.year, today.year + 1):
+            d = date(yy, mo, dd)
+            if today <= d <= end:
+                out.append({"id": f"auto_twrpt_{d.isoformat()}", "date": d.isoformat(), "tw_time": "期限", "region": "台灣",
+                            "kind": "earnings", "event": f"台股{label}公布期限",
+                            "why": "上市櫃公司財報的法定公布期限，多數公司在期限前一兩週公布；EPS優於預期的個股常有表現",
+                            "importance": "normal", "source_url": "https://mopsov.twse.com.tw/mops/web/t163sb04"})
+    return out
+
+
 # ---------- 數據事件的「怎麼看」與前值 ----------
 GUIDES = [
     ("東京CPI", "日本通膨領先指標；高於預估＝日銀12月升息機率提高，日圓走強"),
@@ -836,6 +945,11 @@ def update_calendar():
     except Exception as e:
         print(f"財報日更新失敗：{e}", file=sys.stderr)
         earn = []
+    for fn in (tw_conference_events, tw_report_deadlines):
+        try:
+            earn += fn()
+        except Exception as e:
+            print(f"{fn.__name__} 失敗：{e}", file=sys.stderr)
     # 財報事件每次重新產生（可能補上結果或改日期）；抓不到時保留舊的
     new_ids = {e["id"] for e in earn}
     keep = [r for r in keep if r.get("id") not in new_ids]

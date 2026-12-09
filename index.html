@@ -236,7 +236,7 @@ summary { cursor: pointer; color: var(--fg); }
         <option value="">全部事件</option>
         <option value="detail">詳細（全部＋說明）</option>
         <option value="past">過去一週（含結果）</option>
-        <option value="earn">財報（含已公布結果）</option>
+        <option value="earn">財報與法說會</option>
       </select>
     </div>
     <div id="cal"></div>
@@ -261,7 +261,7 @@ summary { cursor: pointer; color: var(--fg); }
 
   <details id="about">
     <summary>燈號怎麼判斷、資料從哪來</summary>
-    <p>整體風險依紅燈占主要指標（不含白銀、銅、布蘭特、天然氣、白金）的比例判斷：一半以上為「高風險」，四分之一以上為「偏高」，否則為「正常」。行情類指標由 Yahoo Finance 取得，高收益債利差與2年期美債來自 FRED，新聞來自 Google 新聞 RSS，由 GitHub Actions 定時自動更新，燈號門檻在 update_data.py。標示「手動」的指標需要自己編輯 indicators.json，超過 14 天沒更新會變淡。商品期貨（黃金、白銀、銅、原油、天然氣、白金）的換倉日（最後交易日、首次通知日）依 CME 合約規格推算，同一天同月份的合併成一條，歸在「全部事件」（不在「只看重要」）。行事曆中紅色字為最重要事件（FOMC、美國CPI、非農、台指期與富台指結算、美股四巫日、日銀）；藍色字為美股、台股休市與提前收盤。美股重要公司（輝達、台積電、博通、美光、微軟、Google、亞馬遜、Meta、蘋果、特斯拉、甲骨文、超微、摩根大通）的財報日來自 Yahoo Finance，輝達與台積電列為紅字，甲骨文、超微、摩根大通歸在「全部事件」，其餘列入「只看重要」；公布後會補上 EPS 實際 vs 預估與隔日股價漲跌，可用「財報」篩選查看。期貨結算日依交易所休市曆推算，FOMC、CPI、非農日期自動從官方網站抓取，其他央行會議等事件可在 calendar.json 手動補充。這是市場數據與新聞整理，不構成投資建議。</p>
+    <p>整體風險依紅燈占主要指標（不含白銀、銅、布蘭特、天然氣、白金）的比例判斷：一半以上為「高風險」，四分之一以上為「偏高」，否則為「正常」。行情類指標由 Yahoo Finance 取得，高收益債利差與2年期美債來自 FRED，新聞來自 Google 新聞 RSS，由 GitHub Actions 定時自動更新，燈號門檻在 update_data.py。標示「手動」的指標需要自己編輯 indicators.json，超過 14 天沒更新會變淡。商品期貨（黃金、白銀、銅、原油、天然氣、白金）的換倉日（最後交易日、首次通知日）依 CME 合約規格推算，同一天同月份的合併成一條，歸在「全部事件」（不在「只看重要」）。行事曆中紅色字為最重要事件（FOMC、美國CPI、非農、台指期與富台指結算、美股四巫日、日銀）；藍色字為美股、台股休市與提前收盤。美股重要公司（輝達、台積電、博通、美光、微軟、Google、亞馬遜、Meta、蘋果、特斯拉、甲骨文、超微、摩根大通）的財報日來自 Yahoo Finance，輝達與台積電列為紅字，甲骨文、超微、摩根大通歸在「全部事件」，其餘列入「只看重要」；公布後會補上 EPS 實際 vs 預估與隔日股價漲跌，台股權值股（鴻海、聯發科、台達電、廣達、日月光投控、聯電、緯穎、緯創、智邦、中華電、富邦金、國泰金、中信金）的自辦法說會來自公開資訊觀測站法人說明會一覽表，另列月營收與季報公布期限；可用「財報與法說會」篩選查看。期貨結算日依交易所休市曆推算，FOMC、CPI、非農日期自動從官方網站抓取，其他央行會議等事件可在 calendar.json 手動補充。這是市場數據與新聞整理，不構成投資建議。</p>
   </details>
 </div>
 
@@ -568,7 +568,7 @@ function drawCal() {
     ? CAL.filter((r) => { const n = daysUntil(r.date); return n !== null && n < 0 && n >= -7; })
         .sort((a, b) => String(b.date + b.tw_time).localeCompare(String(a.date + a.tw_time)))
     : calFilter === 'key' ? upcoming.filter(isKeyEvent) : upcoming;
-  if (!all.length) return box.appendChild(mk('p', 'empty', earn ? '近期沒有追蹤中的公司財報' : past ? '過去一週沒有事件紀錄' : calFilter === 'key' ? '近期沒有重要事件' : '近期沒有排定的事件'));
+  if (!all.length) return box.appendChild(mk('p', 'empty', earn ? '近期沒有追蹤中的財報或法說會（資料每天 06:10、14:10 自動更新）' : past ? '過去一週沒有事件紀錄' : calFilter === 'key' ? '近期沒有重要事件' : '近期沒有排定的事件'));
   const WD = '日一二三四五六';
   const table = mk('table', 'cal'); const tb = mk('tbody'); table.append(tb);
   (allCal || detail ? all : all.slice(0, 5)).forEach((r) => {
