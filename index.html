@@ -17,7 +17,10 @@
 :root {
   --fg: #1f1e1c; --muted: #6b6862; --bg: #faf9f6; --panel: #ffffff; --line: #e6e3dc; --track: #ece9e2;
   --bad: #c2412d; --warn: #b7791f; --ok: #2f7d4f; --hol: #2f63b8; --radius: 10px;
+  --up: var(--ok); --down: var(--bad);
 }
+/* 漲跌顏色設定：紅漲綠跌（台股習慣）。只影響漲跌數字、長條與漲跌級距標籤，風險燈號不變 */
+html[data-color="tw"] { --up: var(--bad); --down: var(--ok); }
 @media (prefers-color-scheme: dark) {
   :root { --fg: #ecebe8; --muted: #a29f98; --bg: #1b1a18; --panel: #24231f; --line: #3a3833; --track: #34322d;
     --bad: #e8705c; --warn: #e0a84a; --ok: #5fbf85; --hol: #7aa5ec; }
@@ -51,7 +54,7 @@ button:disabled { opacity: .6; cursor: default; }
 .kpi-val { font-size: 17px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
 .unit { font-size: 11px; color: var(--muted); margin-left: 2px; font-weight: 400; }
 .chg { font-size: 13px; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
-.chg.down { color: var(--bad); } .chg.up { color: var(--ok); } .chg.flat { color: var(--muted); }
+.chg.down { color: var(--down); } .chg.up { color: var(--up); } .chg.flat { color: var(--muted); }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; margin-top: 5px; }
 .dot.red { background: var(--bad); } .dot.yellow { background: var(--warn); } .dot.green { background: var(--ok); }
 .old { font-size: 12px; color: var(--warn); font-weight: 400; margin-left: 4px; }
@@ -77,7 +80,7 @@ button:disabled { opacity: .6; cursor: default; }
 .tog { cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; }
 .track { height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
 .fill { display: block; height: 100%; border-radius: 4px; }
-.fill.down { background: var(--bad); } .fill.up { background: var(--ok); }
+.fill.down { background: var(--down); } .fill.up { background: var(--up); }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
 .bar h2 { margin: 0; }
 select { font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
@@ -93,6 +96,7 @@ select { font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 8px; 
 .item.open .note { display: block; }
 .src { margin-left: 6px; }
 .lvl { display: inline-block; font-size: 11px; font-weight: 600; padding: 0 6px; margin-left: 6px; border-radius: 999px; border: 1px solid currentColor; vertical-align: 2px; line-height: 1.5; white-space: nowrap; }
+.t-up { color: var(--up); } .t-down { color: var(--down); }
 .t-bad { color: var(--bad); } .t-warn { color: var(--warn); } .t-ok { color: var(--ok); } .t-mute { color: var(--muted); }
 .gbox { margin: 4px 0 6px; padding: 8px 10px; border-left: 3px solid var(--line); background: var(--panel); border-radius: 4px; color: var(--fg); }
 .scale { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
@@ -193,6 +197,7 @@ summary { cursor: pointer; color: var(--fg); }
         <button id="edit" type="button">編輯</button>
         <button id="reload" type="button">重新載入</button>
         <a id="run-update" class="btn" target="_blank" rel="noopener" hidden>抓新數據</a>
+        <button id="menu" type="button" aria-label="設定" aria-haspopup="dialog" style="font-size:16px;line-height:1;padding:4px 10px">☰</button>
       </div>
     </div>
     <p class="sub">資料日期 <b id="asof">—</b>（括號內為日期不同的項目）· 更新 <span id="updated">—</span> · 讀取 <span id="loaded">—</span> <span id="status" aria-live="polite"></span></p>
@@ -253,20 +258,35 @@ summary { cursor: pointer; color: var(--fg); }
     <ul class="news" id="news"></ul>
   </section>
 
-  <details id="icon-set">
-    <summary>App 圖示設定</summary>
-    <div class="icons" role="radiogroup" aria-label="App 圖示">
+  <details id="about">
+    <summary>燈號怎麼判斷、資料從哪來</summary>
+    <p>整體風險依紅燈占主要指標（不含白銀、銅、布蘭特、天然氣、白金）的比例判斷：一半以上為「高風險」，四分之一以上為「偏高」，否則為「正常」。行情類指標由 Yahoo Finance 取得，高收益債利差與2年期美債來自 FRED，新聞來自 Google 新聞 RSS，由 GitHub Actions 定時自動更新，燈號門檻在 update_data.py。標示「手動」的指標需要自己編輯 indicators.json，超過 14 天沒更新會變淡。商品期貨（黃金、白銀、銅、原油、天然氣、白金）的換倉日（最後交易日、首次通知日）依 CME 合約規格推算，標為重要。行事曆中紅色字為最重要事件（FOMC、美國CPI、非農、台指期與富台指結算、美股四巫日、日銀）；藍色字為美股、台股休市與提前收盤。期貨結算日依交易所休市曆推算，FOMC、CPI、非農日期自動從官方網站抓取，其他央行會議等事件可在 calendar.json 手動補充。這是市場數據與新聞整理，不構成投資建議。</p>
+  </details>
+</div>
+
+<div id="settings" class="sheet" hidden role="dialog" aria-modal="true" aria-label="設定">
+  <div class="sheet-bar">
+    <span></span>
+    <b>設定</b>
+    <button type="button" id="set-done" class="linkbtn strong">完成</button>
+  </div>
+  <div class="sheet-body">
+    <h3>漲跌顏色</h3>
+    <div class="ed-mode" id="color-mode" role="radiogroup" aria-label="漲跌顏色">
+      <button type="button" data-color="us" role="radio">綠漲紅跌</button>
+      <button type="button" data-color="tw" role="radio">紅漲綠跌</button>
+    </div>
+    <p class="ed-tip">只改漲跌數字、長條與漲跌級距標籤的顏色。風險燈號（紅黃綠）與「整體風險」不受影響，紅燈仍代表壓力大。</p>
+    <h3>App 圖示</h3>
+    <div id="icon-set">
+      <div class="icons" role="radiogroup" aria-label="App 圖示">
       <button type="button" data-icon="1" role="radio"><img src="icons/icon-1.png" alt="">燈號</button>
       <button type="button" data-icon="2" role="radio"><img src="icons/icon-2.png" alt="">走勢</button>
       <button type="button" data-icon="3" role="radio"><img src="icons/icon-3.png" alt="">儀表</button>
     </div>
     <p id="icon-tip" style="margin:4px 0 0"></p>
-  </details>
-
-  <details>
-    <summary>燈號怎麼判斷、資料從哪來</summary>
-    <p>整體風險依紅燈占主要指標（不含白銀、銅、布蘭特、天然氣、白金）的比例判斷：一半以上為「高風險」，四分之一以上為「偏高」，否則為「正常」。行情類指標由 Yahoo Finance 取得，高收益債利差與2年期美債來自 FRED，新聞來自 Google 新聞 RSS，由 GitHub Actions 定時自動更新，燈號門檻在 update_data.py。標示「手動」的指標需要自己編輯 indicators.json，超過 14 天沒更新會變淡。商品期貨（黃金、白銀、銅、原油、天然氣、白金）的換倉日（最後交易日、首次通知日）依 CME 合約規格推算，標為重要。行事曆中紅色字為最重要事件（FOMC、美國CPI、非農、台指期與富台指結算、美股四巫日、日銀）；藍色字為美股、台股休市與提前收盤。期貨結算日依交易所休市曆推算，FOMC、CPI、非農日期自動從官方網站抓取，其他央行會議等事件可在 calendar.json 手動補充。這是市場數據與新聞整理，不構成投資建議。</p>
-  </details>
+    </div>
+  </div>
 </div>
 
 <div id="editor" class="sheet" hidden role="dialog" aria-modal="true" aria-label="編輯版面">
@@ -343,7 +363,7 @@ function orderedStocks() {
   return st.slice().sort((a, b) => pos(a.id) - pos(b.id));
 }
 function applySections() {
-  const wrap = document.querySelector('.wrap'), anchor = $('icon-set');
+  const wrap = document.querySelector('.wrap'), anchor = $('about');
   LAYOUT.sections.forEach((k) => { const el = document.querySelector('[data-sec="' + k + '"]'); if (el) { wrap.insertBefore(el, anchor); el.classList.toggle('sec-off', LAYOUT.hiddenSections.includes(k)); } });
 }
 let chgPt = false; try { chgPt = localStorage.getItem('chgMode') === 'pt'; } catch (e) {}
@@ -428,18 +448,20 @@ const GUIDE = {
     tip: '散戶借錢買股的金額變化。一週大減超過 10% 通常是股價大跌、融資被追繳斷頭；大增代表散戶積極加碼，過熱時也是風險。' },
   ai_debt: { tip: 'AI 大型科技公司為了蓋資料中心借的錢。借越多，一旦 AI 獲利不如預期，還款壓力會拖累股價與信用市場。' },
 };
+// 以漲跌幅判斷的級距：大漲／大跌的標籤顏色跟著「漲跌顏色」設定走
+const tc = (g, tone) => (g && g.by === 'change' ? (tone === 'bad' ? 'down' : tone === 'ok' ? 'up' : tone) : tone);
 const levelOf = (r) => {
   const g = GUIDE[r.id]; if (!g || !g.bands) return null;
   const x = Number(g.by === 'change' ? r.change : r.value);
   if ((g.by === 'change' && (r.change === null || r.change === undefined || r.change === '')) || !isFinite(x)) return null;
   const i = g.bands.findIndex((b) => x < b[0]);
-  return { i, label: g.bands[i][1], tone: g.bands[i][2] };
+  return { i, label: g.bands[i][1], tone: tc(g, g.bands[i][2]) };
 };
 // 級距文字，例如「<100 偏弱｜100–103 正常｜…」
 const bandText = (g, i) => g.bands.map((b, k) => {
   const lo = k === 0 ? null : g.bands[k - 1][0], hi = b[0], u = g.unit || '';
   const range = lo === null ? '<' + hi + u : hi === Infinity ? '≥' + lo + u : lo + '～' + hi + u;
-  return { text: range + ' ' + b[1], on: k === i, tone: b[2] };
+  return { text: range + ' ' + b[1], on: k === i, tone: tc(g, b[2]) };
 });
 
 function drawSummary() {
@@ -700,6 +722,22 @@ document.querySelector('.eq-head').parentNode.addEventListener('click', (e) => {
   drawEq();
 });
 
+// 設定面板（漢堡選單）：漲跌顏色、App 圖示
+(() => {
+  const sheet = $('settings');
+  const apply = (m) => {
+    document.documentElement.dataset.color = m;
+    document.querySelectorAll('#color-mode [data-color]').forEach((b) => { const on = b.dataset.color === m; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  };
+  let cur = 'us'; try { cur = localStorage.getItem('colorMode') === 'tw' ? 'tw' : 'us'; } catch (e) {}
+  apply(cur);
+  document.querySelectorAll('#color-mode [data-color]').forEach((b) => b.addEventListener('click', () => {
+    cur = b.dataset.color; try { localStorage.setItem('colorMode', cur); } catch (e) {} apply(cur);
+  }));
+  $('menu').addEventListener('click', () => { sheet.hidden = false; document.body.style.overflow = 'hidden'; });
+  $('set-done').addEventListener('click', () => { sheet.hidden = true; document.body.style.overflow = ''; });
+})();
+
 // App 圖示：選擇後記在這台手機的瀏覽器裡；iPhone 主畫面圖示是在「加入主畫面」那一刻決定的，所以換圖示要在 Safari 選好再重新加入
 (() => {
   const standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
@@ -730,7 +768,7 @@ document.querySelector('.eq-head').parentNode.addEventListener('click', (e) => {
   const bar = $('ptr'), txt = bar.firstChild, MAX = 90, GO = 60;
   let y0 = null, d = 0, busy = false;
   const show = (h, t) => { bar.style.height = h + 'px'; txt.textContent = t; };
-  addEventListener('touchstart', (e) => { if (!busy && $('editor').hidden && scrollY <= 0 && e.touches.length === 1) { y0 = e.touches[0].clientY; d = 0; bar.classList.remove('go'); } }, { passive: true });
+  addEventListener('touchstart', (e) => { if (!busy && $('editor').hidden && $('settings').hidden && scrollY <= 0 && e.touches.length === 1) { y0 = e.touches[0].clientY; d = 0; bar.classList.remove('go'); } }, { passive: true });
   addEventListener('touchmove', (e) => {
     if (y0 === null) return;
     d = e.touches[0].clientY - y0;
