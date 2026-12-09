@@ -20,7 +20,8 @@
    "source_url": "https://fedratecalc.com/us-economic-calendar/",
    "prev": "+16.5萬（失業率4.1%）",
    "forecast": "+8.2萬",
-   "guide": "新增就業高於預估且超過+10萬＝偏強，升息壓力加大；0～+5萬＝持平（目前就業損益平衡約+0.5萬人）；負值或失業率升破4.3%＝偏弱，衰退疑慮升高"
+   "guide": "新增就業高於預估且超過+10萬＝偏強，升息壓力加大；0～+5萬＝持平（目前就業損益平衡約+0.5萬人）；負值或失業率升破4.3%＝偏弱，衰退疑慮升高",
+   "actual": "11月-0.6萬（失業率4.0%）"
   },
   {
    "id": "fomc",
@@ -62,7 +63,8 @@
    "why": "台積電每月10日前公布上月營收，年增率與月增率是AI需求與股價的即時指標",
    "guide": "看年增率是否維持高成長、月增是否轉正，並和公司上次法說會給的季營收指引比較（達成率）",
    "importance": "critical",
-   "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs"
+   "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs",
+   "prev": "10月5,869億元（年增+59.7%）"
   },
   {
    "id": "auto_twrev_2454_202611",
@@ -75,7 +77,8 @@
    "why": "聯發科每月10日前公布上月營收，年增率與月增率是AI需求與股價的即時指標",
    "guide": "看年增率是否維持高成長、月增是否轉正，並和公司上次法說會給的季營收指引比較（達成率）",
    "importance": "high",
-   "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs"
+   "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs",
+   "prev": "10月550億元（年增+5.8%）"
   },
   {
    "id": "auto_krquad_202612",
