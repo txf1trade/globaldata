@@ -49,7 +49,33 @@
    "importance": "high",
    "source_url": "https://finance.yahoo.com/quote/AVGO/",
    "forecast": "EPS 3.83 美元",
-   "prev": "上季EPS 3.32 美元"
+   "prev": "上季EPS 2.44 美元"
+  },
+  {
+   "id": "auto_twrev_2330_202611",
+   "date": "2026-12-10",
+   "tw_time": "10日前（多在下午）",
+   "region": "台灣",
+   "kind": "earnings",
+   "symbol": "2330",
+   "event": "台積電11月營收",
+   "why": "台積電每月10日前公布上月營收，年增率與月增率是AI需求與股價的即時指標",
+   "guide": "看年增率是否維持高成長、月增是否轉正，並和公司上次法說會給的季營收指引比較（達成率）",
+   "importance": "critical",
+   "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs"
+  },
+  {
+   "id": "auto_twrev_2454_202611",
+   "date": "2026-12-10",
+   "tw_time": "10日前（多在下午）",
+   "region": "台灣",
+   "kind": "earnings",
+   "symbol": "2454",
+   "event": "聯發科11月營收",
+   "why": "聯發科每月10日前公布上月營收，年增率與月增率是AI需求與股價的即時指標",
+   "guide": "看年增率是否維持高成長、月增是否轉正，並和公司上次法說會給的季營收指引比較（達成率）",
+   "importance": "high",
+   "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs"
   },
   {
    "id": "auto_krquad_202612",
@@ -93,7 +119,7 @@
    "event": "甲骨文（ORCL）財報",
    "why": "AI雲端訂單（未完成訂單RPO）與舉債擴建資料中心，和「AI企業債務」指標相關",
    "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
-   "importance": "normal",
+   "importance": "high",
    "source_url": "https://finance.yahoo.com/quote/ORCL/",
    "forecast": "EPS 1.89 美元",
    "prev": "上季EPS 1.92 美元"
@@ -298,21 +324,30 @@
    "source_url": "https://www.jpx.co.jp/english/derivatives/rules/last-trading-day/"
   },
   {
-   "id": "auto_earn_TSM_2027-01-14",
-   "date": "2027-01-14",
-   "tw_time": "14:00（法說會）",
+   "id": "auto_twrev_2330_202612",
+   "date": "2027-01-10",
+   "tw_time": "10日前（多在下午）",
    "region": "台灣",
    "kind": "earnings",
-   "symbol": "TSM",
-   "us_date": "2027-01-14",
-   "us_hour": 8,
-   "event": "台積電（TSM）財報",
-   "why": "台股權值最大，法說會的營收指引、資本支出與AI需求看法影響整個台股與半導體",
-   "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
+   "symbol": "2330",
+   "event": "台積電12月營收",
+   "why": "台積電每月10日前公布上月營收，年增率與月增率是AI需求與股價的即時指標",
+   "guide": "看年增率是否維持高成長、月增是否轉正，並和公司上次法說會給的季營收指引比較（達成率）",
    "importance": "critical",
-   "source_url": "https://finance.yahoo.com/quote/TSM/",
-   "forecast": "EPS 5.16 美元",
-   "prev": "上季EPS 4.60 美元"
+   "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs"
+  },
+  {
+   "id": "auto_twrev_2454_202612",
+   "date": "2027-01-10",
+   "tw_time": "10日前（多在下午）",
+   "region": "台灣",
+   "kind": "earnings",
+   "symbol": "2454",
+   "event": "聯發科12月營收",
+   "why": "聯發科每月10日前公布上月營收，年增率與月增率是AI需求與股價的即時指標",
+   "guide": "看年增率是否維持高成長、月增是否轉正，並和公司上次法說會給的季營收指引比較（達成率）",
+   "importance": "high",
+   "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs"
   },
   {
    "id": "auto_earn_JPM_2027-01-14",
@@ -326,10 +361,27 @@
    "event": "摩根大通（JPM）財報",
    "why": "美股財報季的開跑指標，反映美國經濟、消費與信用狀況",
    "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
-   "importance": "normal",
+   "importance": "high",
    "source_url": "https://finance.yahoo.com/quote/JPM/",
    "forecast": "EPS 5.84 美元",
    "prev": "上季EPS 5.75 美元"
+  },
+  {
+   "id": "auto_earn_TSM_2027-01-14",
+   "date": "2027-01-14",
+   "tw_time": "22:30（美股開盤反應）",
+   "region": "美國",
+   "kind": "earnings",
+   "symbol": "TSM",
+   "us_date": "2027-01-14",
+   "us_hour": 8,
+   "event": "台積電ADR（TSM）財報",
+   "why": "台積電在美國掛牌的ADR（1單位＝5股台股），台灣法說會後於美股開盤反應，隔天影響台股台積電與台指期",
+   "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
+   "importance": "critical",
+   "source_url": "https://finance.yahoo.com/quote/TSM/",
+   "forecast": "EPS 5.16 美元",
+   "prev": "上季EPS 4.60 美元"
   },
   {
    "id": "auto_hol_XNYS_2027-01-18",
