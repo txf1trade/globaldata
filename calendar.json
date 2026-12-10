@@ -50,9 +50,9 @@
    "importance": "high",
    "source_url": "https://finance.yahoo.com/quote/AVGO/",
    "forecast": "EPS 3.83 美元",
-   "prev": "上季EPS 3.32 美元",
+   "prev": "上季EPS 2.44 美元",
    "actual": "EPS 3.91 美元",
-   "result": "優於預期 +2.1%"
+   "result": "優於預期 +2.1%；隔日股價 +2.0%"
   },
   {
    "id": "auto_twrev_2330_202611",
@@ -101,7 +101,8 @@
    "source_url": "https://marketupdate.net/us-economic-calendar/",
    "prev": "10月月增0.4%、核心0.3%",
    "forecast": "年增約3.6%（預測市場中位數）",
-   "guide": "看核心CPI月增：0.2%以下＝降溫（利多股市）；0.3%＝偏熱；0.4%以上＝過熱，升息壓力加大。公布值高於預估通常不利股市"
+   "guide": "看核心CPI月增：0.2%以下＝降溫（利多股市）；0.3%＝偏熱；0.4%以上＝過熱，升息壓力加大。公布值高於預估通常不利股市",
+   "actual": "11月年增3.7%、月增-0.1%、核心月增0.2%"
   },
   {
    "id": "auto_sq_202612",
