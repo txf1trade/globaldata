@@ -1,16 +1,6 @@
 {
  "rows": [
   {
-   "id": "ism_svc",
-   "date": "2026-12-03",
-   "tw_time": "23:00",
-   "region": "美國",
-   "event": "11月ISM服務業指數",
-   "why": "服務業物價分項是Fed關注的通膨線索",
-   "source_url": "https://www.financecalendar.com/events/month/2026-12/",
-   "guide": "50以上＝擴張、50以下＝收縮；物價分項高於60代表通膨壓力仍大"
-  },
-  {
    "id": "nfp",
    "date": "2026-12-04",
    "tw_time": "21:30",
@@ -50,7 +40,7 @@
    "importance": "high",
    "source_url": "https://finance.yahoo.com/quote/AVGO/",
    "forecast": "EPS 3.83 美元",
-   "prev": "上季EPS 3.32 美元",
+   "prev": "上季EPS 2.44 美元",
    "actual": "EPS 3.91 美元",
    "result": "優於預期 +2.1%；隔日股價 +2.0%"
   },
@@ -66,7 +56,9 @@
    "guide": "看年增率是否維持高成長、月增是否轉正，並和公司上次法說會給的季營收指引比較（達成率）",
    "importance": "critical",
    "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs",
-   "prev": "10月5,869億元（年增+59.7%）"
+   "actual": "5,619億元",
+   "prev": "10月5,869億元",
+   "result": "月增-4.3%、年增+63.5%（去年同月3,436億元）"
   },
   {
    "id": "auto_twrev_2454_202611",
@@ -80,7 +72,9 @@
    "guide": "看年增率是否維持高成長、月增是否轉正，並和公司上次法說會給的季營收指引比較（達成率）",
    "importance": "high",
    "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs",
-   "prev": "10月550億元（年增+5.8%）"
+   "actual": "715億元",
+   "prev": "10月550億元",
+   "result": "月增+29.9%、年增+52.5%（去年同月469億元）"
   },
   {
    "id": "auto_krquad_202612",
@@ -193,7 +187,7 @@
    "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
    "importance": "high",
    "source_url": "https://finance.yahoo.com/quote/MU/",
-   "forecast": "EPS 38.28 美元",
+   "forecast": "EPS 38.29 美元",
    "prev": "上季EPS 33.42 美元"
   },
   {
@@ -340,7 +334,8 @@
    "why": "台積電每月10日前公布上月營收，年增率與月增率是AI需求與股價的即時指標",
    "guide": "看年增率是否維持高成長、月增是否轉正，並和公司上次法說會給的季營收指引比較（達成率）",
    "importance": "critical",
-   "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs"
+   "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs",
+   "prev": "11月5,619億元（年增+63.5%）"
   },
   {
    "id": "auto_twrev_2454_202612",
@@ -353,7 +348,8 @@
    "why": "聯發科每月10日前公布上月營收，年增率與月增率是AI需求與股價的即時指標",
    "guide": "看年增率是否維持高成長、月增是否轉正，並和公司上次法說會給的季營收指引比較（達成率）",
    "importance": "high",
-   "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs"
+   "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs",
+   "prev": "11月715億元（年增+52.5%）"
   },
   {
    "id": "auto_earn_JPM_2027-01-14",
