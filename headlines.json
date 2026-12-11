@@ -1,23 +1,63 @@
 {
  "rows": [
   {
+   "id": "n7",
+   "date": "2026-12-11",
+   "topic": "聯準會",
+   "title": "Fed升息1碼 華許留伏筆 官員暗示明年升2碼",
+   "source_name": "經濟日報",
+   "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0tcktDT21QNDFUUkhURTNzd0N0UnkwclM3YXlPRjBWTnNScm1LU3NrVmw1ZUtPaFNWQzBZYmh3OGgzeE15Vk15elVBUUt3OWF3eUFMNE1WSG94Z9IBX0FVX3lxTFBZSEZxZ3NhblZ5bktMSEFVR1h6MTdGNV9KRDBvYlgwb0JFQzNhZ2U5eU9iTGU4ZE9VNF9ucXZOLXdrMTNVakZaSmFMWERXUmVpRDRkV3V2c01PQkJuTF9r?oc=5"
+  },
+  {
+   "id": "n14",
+   "date": "2026-12-11",
+   "topic": "AI",
+   "title": "標題 : AI股暴跌引爆拋售潮，英偉達受查與資金鏈疑慮 資金逃向公債和美元避險",
+   "source_name": "CMoney投資網誌",
+   "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPS2Y1VXRiekxqSHRwRE5PTlBUZVhDbHBzRXdkZ1VEZ1AxSlJKV0dQdXZVZDJ1cmhJUVhOYTRxa3lrQUZSSmtiMGdfR192SFgxVWphaENBN2pkd0VnUnp5UURPT28wNnRBbjhCMVhEd3RfaGxDVzExUjUyeS1hRmtUYk1GOHZnTURPVW1IV0Fn?oc=5"
+  },
+  {
+   "id": "n15",
+   "date": "2026-12-11",
+   "topic": "AI",
+   "title": "美股暴跌拖累澳股，澳洲聯儲警告AI股票拋售的溢出風險美股US Stocks Quote - 外圍新聞內容Golbal News Content",
+   "source_name": "AAstocks",
+   "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOTkprT1B3c2lkNWNMTElOR0ZSck9XLWtoQ2NUMkN3cTNlZVhZbzByMERISnZLMHVaYWJ2TG9xQ1BCY1JGS01WMmtrUHVJelQ2MG9CdGN5VmxCakZyZ2RXZ2hYR0dSdjJkQU9UMy00ZzkyZUZXUWpsVVkzZXZFS2ozeDMwaVpJVEZmVFE?oc=5"
+  },
+  {
+   "id": "n16",
+   "date": "2026-12-11",
+   "topic": "AI",
+   "title": "AI股遭拋售之際，鈾礦股迎來投資機會",
+   "source_name": "华尔街日报中文网",
+   "source_url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQRkhMbmR0UFE0MjhhYlNRbTg4UDczS0w0Tk00U1hvN1BWMnYzQVQzalBiY3VrMERMSGJuVlltenl6bmhYVzNtQ3Z3Q294TkJMVWFsQ2Vab2NVZURVeHVjQ1VMeEYxMFE1RGlINXRvRTYwZHlvLWROOW5xZUVWTEZtOEVFR2tHb29Ic3AwWk9MM1F5ZEZEeEJjYVdSSjlJWktJN2RrOGVXVUs0djVSU3ROckI1Y1dsVEJZY29yTkdVYmVFYkVBNG5Pc1pYQlpnUVZWSDdDbFNqTkZzNVc3Z1RERE80WDgxYVppUDA2eTA1Wl9BVUNLLV8zT1J2VFp5UWlGc3Z0aWdn?oc=5"
+  },
+  {
+   "id": "n18",
+   "date": "2026-12-11",
+   "topic": "台股",
+   "title": "外資大賣501億！三大法人聯手賣超707億 台股重挫2,065點、137檔跌停",
+   "source_name": "UDN",
+   "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE02a1k5Ty1RMnVUNDNhaG80VG9WdlZvR2FFaHFYSGE2YXZMVUptMHRlQjYyelA4dXMxbGZKOVdEQWNjaVhCSGVwT1ctOVRTenlp0gFWQVVfeXFMUFdfNThiTDY0N0FNVXpDNEJ5UUFuZDRaTjZKUG9JSmRVWVBLZXlSYmdUSlY2SWNKclZNdVNwX2VwdGNCQldlWi0wWW9XSnBXdEU5U3VqYmc?oc=5"
+  },
+  {
+   "id": "n19",
+   "date": "2026-12-11",
+   "topic": "台股",
+   "title": "占今年賣超近9成！台積電、0050遭外資提款逾3兆 網曝原因：清楚台灣人信仰",
+   "source_name": "Yahoo股市",
+   "source_url": "https://news.google.com/rss/articles/CBMiuANBVV95cUxPNVNjMWp2Y2h4c3MzNTRwdGR2cXJRNDQtWFYtMDk2T21FSXduWGxERVhQbkJMa1h3SmN1cEFZUlZXemZVdV94TXZDNDV3RElXbW9TeURrNTdrdmRQa3ZSUUdhYUZvQlVEdUdYSlI3dEhra2hsTEd2Q0l0d29BOVJqNzYxQ2tkVl9qd2ZnOG9OZTUtSy1oUW1jNHhOY3NqT0tnRzdvci1mdG1kSFY4dzFHNGFsTEhlOXAyRWpCSkU2YjgtMEZPTnpXbnhCakcxaVNmeXkwbDcteU8zbEVCaHFMYVVTQUQ5T1JLdmd6WWhEb1B4VktfcWc1SmwtMXNyTHFYQkpUdW5mTHJDcjBCSmVjVFdmNnNlOGlEaVJ1TndxV3Y5NU9wX0lWWmZiNGNIM2hreWVRRHM2bC1RMHp0SmtjSDZld3VtcHgxcmhyR3ZjdkNVSHpEeWZYeU5KdzRzcUFmT2d4Rkx1Z2NFdFBKdXhBV1huSWpGOFZEbGtiaVpXeWROVXBoenFCRTlXRTd2bk1nQzdhZ3RiWmFlajUxTktRTXlkZ29ja2NxWEM3YVM0V0kxYWdGVGtxaA?oc=5"
+  },
+  {
    "id": "n5",
    "date": "2026-12-10",
    "topic": "聯準會",
-   "title": "【行情快報】聯準會升息一碼、明年再升兩碼！何時才會停？",
-   "source_name": "MacroMicro",
-   "source_url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQUWtQd0hKYWZ3LVBORnFxUWRMQXdYRi1EcFVKU2pZazE1UXIzUENVczFzU251c19BREExWDdJYTBhdFExWEJHVjZMX2JYVElVelQxbnZlZFlNX0lxRTFZWTJCSjJyYXVoS2cweE9QMXl6cDF6NG50cWw0WktiTFhBbi1iR3RkakpiYUNqWUxFS21TaTgtaWJEd1hoWkpIZjJnbG84RXZUY2h0MUlKVTU2RHJDSjZRdGFqNVNobjF0VjhuY0VnWXVwV2Q2bkQ4aGhrU1VUaEFnd1FYOG9NSXlsdVYtNGtJdWNxTDR1a09BVEtZZ3BDRDg0UGtIU1FaNjdzTmJwTXF2RmdEdkZm?oc=5"
+   "title": "聯準會宣布升息1碼！ 川普氣炸痛批「患通膨恐懼症」",
+   "source_name": "Yahoo股市",
+   "source_url": "https://news.google.com/rss/articles/CBMizwJBVV95cUxPc2ZVY3dwbmVIUnp4emFFZTY2WXFhV1A1ejVlX1RBZXNGSHpuSmFIRElMaFZQUE0tRXNldEVOWDlVYkl6aTNXMGRZbXFVbVppN291OW9GX2tMX2FPNjNfSmlpVTFLQ0pOQmZNQ2hHWTJKd0Q1bTZBTmRaaGpkY1d0bWlod1dNZ2NkanljdEdGV3FmSWh3bVVSeHpNMnZoWWxVUFNNWmd6a3pXNFFGN3Z5Z0QxQzFFU0FzRGlpYUx0M19HY0dITUNUMUJYaFF1ZzRHaEtCZVhxREhVYVk4c05laGpybjFNbmVxX1dfZEpobHBGRnFuWmFiTEFVbS1CMHNrcGg5cm9PdHI1RjA3MXYxTkwySlVQQ2xKX091TkRfRTZGV1FMRk11QWYwUWpPeGxyc0p6M3M3eERzTmF1VkpCTHVwR05UeXg2TnQyMVg2OA?oc=5"
   },
   {
    "id": "n6",
-   "date": "2026-12-10",
-   "topic": "聯準會",
-   "title": "美國聯準會升息1碼 預告2027年再調升兩次引發震盪",
-   "source_name": "Yahoo股市",
-   "source_url": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxPdHF3b2p5UVlpSTF4cVgwbThKSDlGUGVYNmQ0a1MtaUtSRlpfV1ZjRXNZMzEwMjM0c1FPZFZMeVdpQkVzTTQzXy01UHZMMVdicVZnNlRXQXg0NmZqTVFaYWJYWmVIcXNodzdPWURhTXViUWpVR2xnekpFY0x1aVJqY05BaHphN0NmNHJ0eDZXUUNCLUFDeUJLbXFkQURLREVEdDNUdUc0TkVYTEtGWUE1NC14V3N6WlFpNy1SX05kc205NVhtV1phWDk4MFo3a2N6THB0SUtSNU9yVlNQdHpjNnpkcGJXQnVNSVRZZjY5bjdHdmxxVGVvTkFQMkppQjVRdkJxX05ZUlY4ZTc0QTZDeTlKYTFPTmtrd1gxdmNZdUhuVDRrTEFnbkJpOWVlV2dvVkxoRUFJTFp3UVBBZDVyeTJxUW94ZXhVcEU1QnVBbVZVc2c?oc=5"
-  },
-  {
-   "id": "n7",
    "date": "2026-12-10",
    "topic": "聯準會",
    "title": "聯準會升息並預期明年續升美國房市交易急凍| 國際",
@@ -28,9 +68,9 @@
    "id": "n8",
    "date": "2026-12-10",
    "topic": "聯準會",
-   "title": "聯準會升息1碼！2027年恐再升3次 華許記者會曝5大震撼訊號",
-   "source_name": "自由財經",
-   "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFA2UjJFOFp4NERtQWNGYTJseFNJNm5yWENTY1hwLVBYTzhTc1ZyUVpqV29Nb1ZCM2x5WWR2aXE5N3FxQTdTTGpqdGNuSmRyS0plTW82YkcxRk5KazF2a2x30gFkQVVfeXFMT1VwNFNNQ1Bhb216SjItZDE2LXBZc1F0c09jSGk0MW1VWGN2T0ZTOUFiV19wUkR6bkstTUFZai1UMXhVMFYzYU4tVVlSVFJTeURkMG15cEN4NjhVUm5LWUZuRU9IQg?oc=5"
+   "title": "川普施壓也沒用！聯準會升息1碼、明年恐再升3碼，台灣央行會跟進嗎？－商周頭條｜商周",
+   "source_name": "商業周刊",
+   "source_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBNd1hTSDVVN0tPcWFuLUt2RlNlZFJlVW9DaEZYM3hvV0Z3TGlESjFYU0wwNzl3cm9oQWk4YmhGNTJ3U2g5TEhaNVVhMnlsdjRKMmxNY3BzWkR1VjVlNUJXMllR?oc=5"
   },
   {
    "id": "n12",
@@ -41,15 +81,7 @@
    "source_url": "https://news.google.com/rss/articles/CBMi9wJBVV95cUxPV0VkWEVpX043dDY4ZjNvX09ZMmtJVEFOelNTQndtRTBHUjJ0R01DZ2JqTUVHeXJjSnBOTXlFNm15c25IeGNfbUJKY3gyYXJ5bE1JekpfUHlRWG1nbldCaTJSYjVXNWxSc0MxYXBGYUtmWTQtcHJSWE4yMUxnd25sWVpDTzVtZkQwc3pwZUJYN0pFcmh3SFozbG9YejBONTRjckIzTlBqa1JtX2c5UGIzREpZMmhuZGVTV0VYb0VnZGFKbVRKdmQwV0RNWEJEVWk1SjdjZHBRcjhrNG14LUhBRWQ5OGtKREpQYUdDa2ZicDFBZ0luTm1DZ1dwQnBZYnpRZW9Ld2pJaldwM0c2QnBoV1M5VVpyYi1fS2JpNnEtUUwxYk55eDdwV0ZxSWRWZjRTQUNma1Z2bE1TaW5ZdklRRGQ1S3hQZW5NMFU0d0ZRdW54NHNoN3k3Y3ZiNTI1RjI1aHMtcmZMV3owMlM5MU51VWh1LUxwdU0?oc=5"
   },
   {
-   "id": "n18",
-   "date": "2026-12-10",
-   "topic": "台股",
-   "title": "【Follow法人】外資縮手了？今僅賣超82億元 空單卻重返10萬口大關",
-   "source_name": "Yahoo股市",
-   "source_url": "https://news.google.com/rss/articles/CBMilgNBVV95cUxPSHl0V0ZsV21QS0tEVm1rbE5rd1pnUldYZF9lbDd3NGl5QzdXRW5HdFVVTk8zSGRSOWdnNGJxQjQ2VDhFaEZqaUozUWlnc1pZZ0RtVG5qVnVoa1ItZVRBN2lOVzBzdEhWTGQwejR2aXdFYUpQU1NhZFJreDdSeG1BR0NmTXZRZXhTemcxQ25Fcl9xQk1sNXBjNHdNdFIwUVVWOWM3dWdVbVlQVzJPRVBWVFg2cWhfTWhKbzZJS3RiUi13cHFSUEdyZ0VuMnRxU1dNdTE1Q2R0SWVJSnVqY2tUeTVPczhENWdZUzViQVpNRG1VX3l4RGtsb1Y4Sm9FREYwRDVpaWxmVU1lNTlWREFiSFk1aldKUnFvZ2l2Q1BiVXlGX1JOaEpHemtObGk4anhoaktXaDBqS3FQOXhVNDJPOFVJZWQwVTdJT0RPNzdNeEZtVTBIa3JGVlFYU0JDWTBjelVlX0RKUjhReGZGZzQxWXFlaEI2eFJuUXBTNGlTTXdDaWx0U3psQVJCYW4zUmlRTkNESTdB?oc=5"
-  },
-  {
-   "id": "n19",
+   "id": "n20",
    "date": "2026-12-10",
    "topic": "台股",
    "title": "台股失守3萬9關 外資再砍82億、三大法人賣超74.92億元",
@@ -57,44 +89,12 @@
    "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1WMHBISjVEcDdZZFZJa2ozelJhQk5zS3M2VlN0Y1d5THNCemZTWE1TRUZnOU54SGFKdS1GdW9qMWRXeXVWQ2pCNUJKTWFBZUU?oc=5"
   },
   {
-   "id": "n9",
-   "date": "2026-12-09",
-   "topic": "美債殖利率",
-   "title": "美債多頭要來了？ 華爾街大空頭「1理由」示警：明年恐被迫降息",
-   "source_name": "Yahoo股市",
-   "source_url": "https://news.google.com/rss/articles/CBMiggNBVV95cUxQOGhrOGQtU1F5cjZmcDUySHZ3TzZzZTRpS3NEU0p4UVNIVnd0VEFNWVF1OVotOVhsWDRvblBUbXhIUi1CZEtIelpHN01JWVM2M205TkZ3N25yRlZWc1hjeW5BSVFpTDRzeXRLVFJDQXM3dkdDZkpJbHZpTldtWmhDSmQtWGlYODNjSVgwVWNqWEhlcWNFOVF4SEUxRXB3VW0xdVdmc1FvODJVWlcxTElYajdaZ1NSZU5SU1RkVmtKX3RfdGNTeUxlT3o1WFJkVzRmcXFfR0JVaEx5RVVTZkhuVHNGenNWTDZBMmhhWWV0TkNSN0RBVFk3S0k1a3hqUGNRa3k3dmh4aGhpUTJ2ci1mWEtmVWdkeUhtNHFublVibGhReTRkVGJMTWFsNkhsWGgzV2xuRENhMmlsTXdISDh1V1hEY3ZMNjBna2lkWVdKSUhPMjQwTkZyenpSNUwtOUhuRDJ4cVZKd3lJRmFIMm5pcWw0NGFOQTQwZE5rQ2tadHplUQ?oc=5"
-  },
-  {
    "id": "n10",
    "date": "2026-12-09",
    "topic": "美債殖利率",
-   "title": "《美債》Fed升息1碼懸念低 10年債殖利率破5%",
-   "source_name": "MoneyDJ",
-   "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOUmxjT3hnZ29XVzVndzkyaXo2bUdFRlFkOXh2ZE1EcmVaS1BGbWM5aWw4d1FtaC1oQ1NqTmtQODlmU3BqOC1zXzZTRWdoNXdxQzhuanpXU1RnOS0tMHNpeG9peUlNNVM3cm13bXd0elNIV3RpUklsSlR3dzltRnJfMXk5b3FUS0hnZ29MTUtJYlY5Zw?oc=5"
-  },
-  {
-   "id": "n11",
-   "date": "2026-12-09",
-   "topic": "美債殖利率",
-   "title": "10年期美債殖利率突破5% Fed升息1碼幾乎已成定局",
-   "source_name": "BigGo 財經",
-   "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9ORFl4UTJVSW1CTFFVZVpia3VMUm5tVENXbkF4bHRtOVFEWk1TMXhrelltVUlUbmJPdy1uNG1LTjc3YUVLMWFaZ2NUUkdfdEw1azlJN3dSeTZqbVkwc2EyVld2UDhSSGNvSHg1akpKSUlPSDAtR0dLSkFn?oc=5"
-  },
-  {
-   "id": "n15",
-   "date": "2026-12-09",
-   "topic": "AI",
-   "title": "淡馬錫視AI股拋售為加倉良機擬擴大相關投資- 股市爆料同學會",
-   "source_name": "CMoney",
-   "source_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE81QkFpd29WV3p5clQ0VVJQU1FPY0t3c1lvN1pNVldyUHhWNkVZM1R3enBBS2ZWYS1veEp1SGRrZ2ZSVGpKMm5pODhSazFCTlZ4LXJVUjVCZks?oc=5"
-  },
-  {
-   "id": "n2",
-   "date": "2026-12-08",
-   "topic": "全球股市",
-   "title": "因應市場波動 多元佈局具評價優勢高品質股票-報告內容-基金",
-   "source_name": "MoneyDJ",
-   "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNcmpXemxoMWk1VVpFV2lENkJvdXdENTlWOVRkUkVqZjNiQzVRT2w0a2xad1g5cktUT052THVuY282RjFSVFdlb2RBZzRfVDdCMWtISHBSRk1iNVA3cndqb1Rsdm1BQU1VOXhWTUoyZ1BpcDZIaEJUal9nNjlkTW9OYk8yeHd5U2lzdXN1OVZyMG8?oc=5"
+   "title": "美國10月貿易逆差擴至1203億美元 10年期美債殖利率突破5%",
+   "source_name": "Yahoo股市",
+   "source_url": "https://news.google.com/rss/articles/CBMi5AJBVV95cUxQS3QwZXdvNU1wZm1sM21ackFTekE3YTRqTi1oejNhRTA4MFI5bURKVHRBSVJUbEpVRE56RlBiMjd6dFpGVzhPeV9FTFdiWnVKODMxSk1zTW9sNHotdGVpei1xMGY3VWNTOFF0ck1CTEEwOXRsNHlKRmFuaWxXaENKU0J5S29JY3FFM0RuRUhiVkZ2VFVCS29fU0NVNmdkUzJyU3pFa1lrRzd5WXQ4QW9ST3RtUl8wZG9JX18zQ0hnM09qSHI4RktMR0hNVTRKUkEyRGZfdXZXSXg4VzlQOUY0b2tVaktHY1V3anRkMHVmbF92NXpOaFpycjlQampsWllVU1ctSzhKNUNlbHJDVmZaekNCbjM0dll4MjROVWRTbHZrSTJ3MVhFQ2Y4Y254MU5idF9Cbm5uVm9rOHFteFA5UTdvSDVKNVR1UVBpLWZTbHlFX3FRazQtcHh6aDZwSXJsN1dTbQ?oc=5"
   }
  ]
 }
