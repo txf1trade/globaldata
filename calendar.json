@@ -1,19 +1,6 @@
 {
  "rows": [
   {
-   "id": "nfp",
-   "date": "2026-12-04",
-   "tw_time": "21:30",
-   "region": "美國",
-   "event": "11月非農就業報告",
-   "why": "10月大增16.5萬遠超預期，帶動12月升息預期；11月若再度強勁，1月續升息機率上升",
-   "source_url": "https://fedratecalc.com/us-economic-calendar/",
-   "prev": "+16.5萬（失業率4.1%）",
-   "forecast": "+8.2萬",
-   "guide": "新增就業高於預估且超過+10萬＝偏強，升息壓力加大；0～+5萬＝持平（目前就業損益平衡約+0.5萬人）；負值或失業率升破4.3%＝偏弱，衰退疑慮升高",
-   "actual": "11月-0.6萬（失業率4.0%）"
-  },
-  {
    "id": "fomc",
    "date": "2026-12-10",
    "tw_time": "03:00",
@@ -412,6 +399,77 @@
    "why": "近月合約的最後交易日，基金與ETF多在此前把部位換到下一個月份，近月成交量下降、價差與波動容易放大；連續合約走勢圖可能出現換月跳空。美東結算，台北時間在隔日凌晨",
    "importance": "normal",
    "source_url": "https://www.cmegroup.com/trading/energy/"
+  },
+  {
+   "id": "auto_cmd_platinum_ltd_2027-01-27",
+   "date": "2027-01-27",
+   "tw_time": "約隔日02:30",
+   "region": "商品",
+   "event": "白金期貨1月合約最後交易日（結算換倉）",
+   "why": "近月合約的最後交易日，基金與ETF多在此前把部位換到下一個月份，近月成交量下降、價差與波動容易放大；連續合約走勢圖可能出現換月跳空。美東結算，台北時間在隔日凌晨",
+   "importance": "normal",
+   "source_url": "https://www.cmegroup.com/trading/metals/"
+  },
+  {
+   "id": "auto_cmd_natgas_ltd_2027-01-27",
+   "date": "2027-01-27",
+   "tw_time": "約隔日03:30",
+   "region": "商品",
+   "event": "天然氣期貨2月合約最後交易日（結算換倉）",
+   "why": "近月合約的最後交易日，基金與ETF多在此前把部位換到下一個月份，近月成交量下降、價差與波動容易放大；連續合約走勢圖可能出現換月跳空。美東結算，台北時間在隔日凌晨",
+   "importance": "normal",
+   "source_url": "https://www.cmegroup.com/trading/energy/"
+  },
+  {
+   "id": "auto_earn_MSFT_2027-01-27",
+   "date": "2027-01-28",
+   "tw_time": "05:00（美股盤後）",
+   "region": "美國",
+   "kind": "earnings",
+   "symbol": "MSFT",
+   "us_date": "2027-01-27",
+   "us_hour": 16,
+   "event": "微軟（MSFT）財報",
+   "why": "Azure雲端成長與AI資本支出指引，影響AI伺服器族群",
+   "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
+   "importance": "high",
+   "source_url": "https://finance.yahoo.com/quote/MSFT/",
+   "forecast": "EPS 4.85 美元",
+   "prev": "上季EPS 4.89 美元"
+  },
+  {
+   "id": "auto_earn_META_2027-01-27",
+   "date": "2027-01-28",
+   "tw_time": "05:00（美股盤後）",
+   "region": "美國",
+   "kind": "earnings",
+   "symbol": "META",
+   "us_date": "2027-01-27",
+   "us_hour": 16,
+   "event": "Meta（META）財報",
+   "why": "AI資本支出指引是AI供應鏈的重要訂單訊號",
+   "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
+   "importance": "high",
+   "source_url": "https://finance.yahoo.com/quote/META/",
+   "forecast": "EPS 8.31 美元",
+   "prev": "上季EPS 3.83 美元"
+  },
+  {
+   "id": "auto_earn_TSLA_2027-01-27",
+   "date": "2027-01-28",
+   "tw_time": "05:00（美股盤後）",
+   "region": "美國",
+   "kind": "earnings",
+   "symbol": "TSLA",
+   "us_date": "2027-01-27",
+   "us_hour": 16,
+   "event": "特斯拉（TSLA）財報",
+   "why": "電動車交車與毛利率，影響美股科技股氣氛與電動車供應鏈",
+   "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
+   "importance": "high",
+   "source_url": "https://finance.yahoo.com/quote/TSLA/",
+   "forecast": "EPS 0.50 美元",
+   "prev": "上季EPS 0.48 美元"
   }
  ]
 }
