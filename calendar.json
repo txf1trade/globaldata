@@ -421,6 +421,16 @@
    "source_url": "https://www.cmegroup.com/trading/energy/"
   },
   {
+   "id": "auto_fomc_2027-01-27",
+   "date": "2027-01-28",
+   "tw_time": "03:00",
+   "region": "美國",
+   "event": "FOMC利率決議（美東1/27）",
+   "why": "聯準會利率決策，左右全球資金成本與股債走勢",
+   "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "guide": "照預期升1碼＝影響有限；升2碼或暗示明年多次升息＝偏鷹，股市承壓；不升息或語氣轉鴿＝利多股市"
+  },
+  {
    "id": "auto_earn_MSFT_2027-01-27",
    "date": "2027-01-28",
    "tw_time": "05:00（美股盤後）",
@@ -470,6 +480,32 @@
    "source_url": "https://finance.yahoo.com/quote/TSLA/",
    "forecast": "EPS 0.50 美元",
    "prev": "上季EPS 0.48 美元"
+  },
+  {
+   "id": "auto_sgx_202701",
+   "date": "2027-01-28",
+   "tw_time": "13:30",
+   "region": "台灣",
+   "event": "富台指（SGX）1月合約結算",
+   "why": "結算價取台股收盤前25分鐘平均，外資期現貨部位調整可能放大尾盤波動",
+   "source_url": "https://www.sgx.com/derivatives/products/ftse-taiwan-index-futures"
+  },
+  {
+   "id": "auto_earn_AAPL_2027-01-28",
+   "date": "2027-01-29",
+   "tw_time": "05:00（美股盤後）",
+   "region": "美國",
+   "kind": "earnings",
+   "symbol": "AAPL",
+   "us_date": "2027-01-28",
+   "us_hour": 16,
+   "event": "蘋果（AAPL）財報",
+   "why": "iPhone銷售與財測，是鴻海、大立光等蘋果供應鏈的風向球",
+   "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
+   "importance": "high",
+   "source_url": "https://finance.yahoo.com/quote/AAPL/",
+   "forecast": "EPS 2.92 美元",
+   "prev": "上季EPS 2.10 美元"
   }
  ]
 }
