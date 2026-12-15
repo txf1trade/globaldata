@@ -27,7 +27,7 @@
    "importance": "high",
    "source_url": "https://finance.yahoo.com/quote/AVGO/",
    "forecast": "EPS 3.83 美元",
-   "prev": "上季EPS 2.44 美元",
+   "prev": "上季EPS 3.32 美元",
    "actual": "EPS 3.91 美元",
    "result": "優於預期 +2.1%；隔日股價 +2.0%"
   },
@@ -93,6 +93,25 @@
    "event": "日經225 季度大結算（SQ）",
    "why": "以開盤價結算，開盤前後常出現大額買賣單",
    "source_url": "https://www.jpx.co.jp/english/derivatives/rules/last-trading-day/"
+  },
+  {
+   "id": "auto_earn_ORCL_2026-12-14",
+   "date": "2026-12-15",
+   "tw_time": "05:00（美股盤後）",
+   "region": "美國",
+   "kind": "earnings",
+   "symbol": "ORCL",
+   "us_date": "2026-12-14",
+   "us_hour": 16,
+   "event": "甲骨文（ORCL）財報",
+   "why": "AI雲端訂單（未完成訂單RPO）與舉債擴建資料中心，和「AI企業債務」指標相關",
+   "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
+   "importance": "high",
+   "source_url": "https://finance.yahoo.com/quote/ORCL/",
+   "forecast": "EPS 1.89 美元",
+   "prev": "上季EPS 1.92 美元",
+   "actual": "EPS 2.04 美元",
+   "result": "優於預期 +7.9%；隔日股價 +8.7%"
   },
   {
    "id": "ppi",
