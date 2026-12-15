@@ -27,7 +27,7 @@
    "importance": "high",
    "source_url": "https://finance.yahoo.com/quote/AVGO/",
    "forecast": "EPS 3.83 美元",
-   "prev": "上季EPS 3.32 美元",
+   "prev": "上季EPS 2.44 美元",
    "actual": "EPS 3.91 美元",
    "result": "優於預期 +2.1%；隔日股價 +2.0%"
   },
@@ -95,23 +95,6 @@
    "source_url": "https://www.jpx.co.jp/english/derivatives/rules/last-trading-day/"
   },
   {
-   "id": "auto_earn_ORCL_2026-12-14",
-   "date": "2026-12-15",
-   "tw_time": "05:00（美股盤後）",
-   "region": "美國",
-   "kind": "earnings",
-   "symbol": "ORCL",
-   "us_date": "2026-12-14",
-   "us_hour": 16,
-   "event": "甲骨文（ORCL）財報",
-   "why": "AI雲端訂單（未完成訂單RPO）與舉債擴建資料中心，和「AI企業債務」指標相關",
-   "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
-   "importance": "high",
-   "source_url": "https://finance.yahoo.com/quote/ORCL/",
-   "forecast": "EPS 1.89 美元",
-   "prev": "上季EPS 1.92 美元"
-  },
-  {
    "id": "ppi",
    "date": "2026-12-15",
    "tw_time": "21:30",
@@ -174,7 +157,7 @@
    "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
    "importance": "high",
    "source_url": "https://finance.yahoo.com/quote/MU/",
-   "forecast": "EPS 38.32 美元",
+   "forecast": "EPS 38.44 美元",
    "prev": "上季EPS 33.42 美元"
   },
   {
@@ -506,6 +489,26 @@
    "source_url": "https://finance.yahoo.com/quote/AAPL/",
    "forecast": "EPS 2.92 美元",
    "prev": "上季EPS 2.10 美元"
+  },
+  {
+   "id": "auto_cmd_gold_fnd_2027-01-29",
+   "date": "2027-01-29",
+   "tw_time": "約隔日02:30",
+   "region": "商品",
+   "event": "黃金期貨2月合約首次通知日（換倉）",
+   "why": "持倉過了首次通知日，就可能被通知實物交割，不想交割的投資人多在此日前換倉，是換倉高峰；連續合約價格可能因此出現跳空",
+   "importance": "normal",
+   "source_url": "https://www.cmegroup.com/trading/metals/"
+  },
+  {
+   "id": "auto_cmd_brent_ltd_2027-01-29",
+   "date": "2027-01-29",
+   "tw_time": "約隔日03:30",
+   "region": "商品",
+   "event": "布蘭特原油期貨3月合約最後交易日（結算換倉）",
+   "why": "近月合約的最後交易日，基金與ETF多在此前把部位換到下一個月份，近月成交量下降、價差與波動容易放大；連續合約走勢圖可能出現換月跳空。美東結算，台北時間在隔日凌晨",
+   "importance": "normal",
+   "source_url": "https://www.cmegroup.com/trading/energy/"
   }
  ]
 }
