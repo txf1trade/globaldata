@@ -27,7 +27,7 @@
    "importance": "high",
    "source_url": "https://finance.yahoo.com/quote/AVGO/",
    "forecast": "EPS 3.83 美元",
-   "prev": "上季EPS 3.32 美元",
+   "prev": "上季EPS 2.44 美元",
    "actual": "EPS 3.91 美元",
    "result": "優於預期 +2.1%；隔日股價 +2.0%"
   },
@@ -111,7 +111,7 @@
    "forecast": "EPS 1.89 美元",
    "prev": "上季EPS 1.92 美元",
    "actual": "EPS 2.04 美元",
-   "result": "優於預期 +7.9%；隔日股價 +8.7%"
+   "result": "優於預期 +7.9%"
   },
   {
    "id": "ppi",
