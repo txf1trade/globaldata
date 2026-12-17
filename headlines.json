@@ -1,6 +1,38 @@
 {
  "rows": [
   {
+   "id": "n3",
+   "date": "2026-12-17",
+   "topic": "全球股市",
+   "title": "助漲股票流動性新制明日上路！證交所針對市況將「彈性取消處置措施」",
+   "source_name": "UDN",
+   "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE15Mm5GWDNueFZyV2RuTWZzYU05clZteDA2RXJ1QlJEOEdEMDVyTGdnVVpkYTBISXZMVGQ4cmdqdmZueGJSZWVGWlhTS3lIbmww0gFWQVVfeXFMTzdUUWZqNHRGbUxtWDFmWkZzbV9iLV92ODVnN3lrSjJWZHQzUENEN0RMSHVPMjBHOVdYUzBaTnZ4ajlwZkZpWlBjM2xheEtvTzJ2LVlyQkE?oc=5"
+  },
+  {
+   "id": "n11",
+   "date": "2026-12-17",
+   "topic": "美債殖利率",
+   "title": "《美債》經濟數據好壞參差殖利率止跌回升- 新聞",
+   "source_name": "MoneyDJ",
+   "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPd0dYTWpscng0bWVoMTBiNm9vd1FOeUNmLVBUWngzclVhZWNvVFlfam05T2hEVlBQX2VMZV8ydEdGMFlJTUVoOXY0WGVBOXlXNEowYzV6bjRIODgyRlUxb2ItSlJuYTFUdXh3clhDTFo5QkVXYVlNWnIzQ1lib2RJVUNPdVBuZUNjYlFjUG1HOGo2QQ?oc=5"
+  },
+  {
+   "id": "n4",
+   "date": "2026-12-16",
+   "topic": "全球股市",
+   "title": "中國黃金ETF減持 但金價回落激勵實物需求-新聞內容-基金",
+   "source_name": "MoneyDJ",
+   "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQeThfVGIyZ1FPcXRXeWJrQnVtaVFjVUNWUUItWk1aU2UyT3BFejd4REIwdHZBUHZxdVlBWmJRcXJFaTVjZUFaQkdMV1B4c2haMk5EaklYVE9SVmRoLTFQSldFY1RnTVIxMHl6a3BYcTNELVY3dmZ4NDJXZm0tTXN3XzRQQ2hqZ1RNZjRpanhLUlg?oc=5"
+  },
+  {
+   "id": "n7",
+   "date": "2026-12-16",
+   "topic": "聯準會",
+   "title": "美聯準會官員估2027年將再次升息因應高通膨| 國際",
+   "source_name": "中央社 CNA",
+   "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1MZy1EVVZueVViU2dhdmZSSkJoek5hUHZKNVpsVHltaUtqV0NjXzBTemlfeFlrSHcxVGR4VVBsTVNIMjd4cWZWRlgtY1VlTmFRY1EtX29CdVBrMVNTb2dF?oc=5"
+  },
+  {
    "id": "n9",
    "date": "2026-12-16",
    "topic": "美債殖利率",
@@ -9,7 +41,7 @@
    "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9NWXFLMzY2VHcwd1FfQThEYjREOFBmR3lLU2oxT3c3OWJ1b0t2ckpueTJhTU1QRUYwemprWFY3NEE0bDh4LVlYNVZId3g4Z3Jl?oc=5"
   },
   {
-   "id": "n17",
+   "id": "n19",
    "date": "2026-12-16",
    "topic": "台股",
    "title": "三大法人買賣超 – 外資買超(2317)鴻海、(2379)瑞昱，投信買超(6669)緯穎、(3702)大聯大，法人合計買超43.55億元",
@@ -17,7 +49,7 @@
    "source_url": "https://news.google.com/rss/articles/CBMixgRBVV95cUxPTllMODE1N0lmbzJ2S0ljRU5MZ050aFRiZ01FWDBsVUp5RDRVZ0dkbk9JZzJ6YTNDLXpVSmFDYVFvbzZGVjhlejJRZmI1Y3BVb2NQdnJZUm9ZSk5qWkM1Tlo0clVQYWdtUnE2dnB0UmJxTGFOekEyUzQyekVSUlhYalFhOTlRN0xjQl9kR0QwajUwa2pqMk9UMXZjQkI5YnRUNWpCUW8yblZZa2V4ZG52OVktQzJoMFp4eHdkcGlMYWs2aHR1QUJ6RG1ZNmVVWmRtbFpTWXRvQWxWajgtRFpUZU12YW9uQVJxcmNJOVR2MWlTcVZ4amVVY3RzQmU1OHZ0emdQbmlyUW1HR0YtQ3IzYTE4T21nLWRIc0QydnEyVU45elRNVW96aVhXWThVU1J0RERyd1ZGbmFPSGdVRFk3RTVJSXU3TFJFYkIxdzM5VDRrWjJval9DeVJqTHlGTEhfNHZCczFscHRCcTdBWDV3U291RVdEYWF0VDJKLTFkT2RVVXBwWC1wZ1NhMEJka0kyeHJuajBFLXZMaFlMdkFnT0JHVW8zNGpUZThYbC0wSjFZQkNpZi1LTzBOd1h4XzgzZUJXQ1Nyc2Y0anUzYU9nZXEwZWFWX1M2RDhZVDBXOUJab0lHbkF5SW82ZFAtWVJZNERZWWVaMXJvaUtDcFVEMUVyQ29feWJkNGtHVndsamdjbHRheWNqdG91N09IdVpoSGNHWlpvVjB0N19ESmR5SGJwUGNWT2JvM3drNUtzWmxwZ2ZwcFE?oc=5"
   },
   {
-   "id": "n19",
+   "id": "n17",
    "date": "2026-12-15",
    "topic": "台股",
    "title": "投信砍213億比外資還兇！三大法人賣超298億 台股挫926點、緊盯3變數",
@@ -33,6 +65,14 @@
    "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0xUlpDOHlodUxKLVZ5endjeDhrZ01TZ2lLelpxMkdqUGtBdDBxZ05aQm5UWEpnX0xtdWNueHhFcUJVSlBuOHpTVFpKTkN4Sm1CQk1rbnZaQnNuOHBnSHNvLVh6Yk1Jdw?oc=5"
   },
   {
+   "id": "n1",
+   "date": "2026-12-14",
+   "topic": "全球股市",
+   "title": "高盛：全球股票基金流入砍半至100億美元 台股吸金逾11億美元",
+   "source_name": "Yahoo股市",
+   "source_url": "https://news.google.com/rss/articles/CBMihANBVV95cUxNWW81RVlRQ1dPZHU4VFB3VUZsUl9ZWXZGbm5VRW5qSmZxS082ODZrSTRTbnVZUXRtMDNhaUZxUUQ2cFA2WjZGUFE1eS1UOWhpd05MSUhHNFZhWDY3dEU3d3VkU0Nkb1dtMnJRcTI1ZWhCZUY1YWFPLURIdDlqTk9GN3F4bXN3dlFaQ1BObXRaMmJNbThjX0VZVS15M2hVYzc4ZDk3OHVsaldKWjdLMHFKdEZSUTRKU1BoMDZONEE4Q0E0U1A3d0x5eWgtdEFfa1ZBYkVuRVpoZFhiS0RMbVVZU2NkdUxLcWJjMzFLY0F4OUJsbzY5emVEYnB5VGxOenBraW1hNG5MeUNvM3Ywb3JKZS12UXNVTno1ZDJXVE15cGF3TnZPWm5qREFWeWRNMXkzMFRxdnRacTFTdS01bTNJbGxsMzJpa28zYlhXSEp2OFRXb3U2RkZMSzBmek5VeWRudzlaZ0pXSXBPN2VYcHVZR0NEX09wdVlDb3hueTBOWHZBWllE?oc=5"
+  },
+  {
    "id": "n2",
    "date": "2026-12-14",
    "topic": "全球股市",
@@ -41,28 +81,12 @@
    "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBheTJnQlhMcEdVa0ZOYW52amtGZ3pHSUV0XzhpcGdJUlM4RlpzVkw3VGVFamdpSzdBSGxIZXNDbmJyVk1vaUtqY3V3b3lXQjA1WlBpN1FYVUU0QjVUNk9PZGpEdHlQejA?oc=5"
   },
   {
-   "id": "n3",
-   "date": "2026-12-14",
-   "topic": "全球股市",
-   "title": "高盛：全球股票基金流入砍半至100億美元 台股吸金逾11億美元",
-   "source_name": "商傳媒 - SUN MEDIA",
-   "source_url": "https://news.google.com/rss/articles/CBMilgNBVV95cUxNMjdTUUE4TkQ4R1BOSEg0akxPSG9DV0tKV0pyMVBSOU1aU1h2cHNkdEpVcXZzbG5QSlBTeTRjRGJTVlYwRC1TMHlwUFFzMHBMdk45Q2duWTNLVnJKSXcwUzN5UmJFalByeTVTb2VVNjFfRXVpMDlIQ2FUNHBxVjFtVjJZd1JsaHd3MVpVWklYSnM5UzRFMTVTaUYxcFVrOEw3cFhmcTBXNjkzTGpaTFdfV1RTVThqcmI2UzFySDE5blEtNmNQbkMtMHZucmlyaUJYZzBSM0Y1OW5Dbjg4eG92MGxkbDFxUnRWOUpManM1TDY2dTRsQ3g4YnNVdnJKNTJISVBfcDd5QWx1WjNWN2s5ZWYwZG9ubzAtODY4X0t2UWRsQktxc3ByTkQ4YUM3dVh3V2xYQ3NBUlJjdk5TcHFkQUF5SWdwZl94TnJwem54QnlKSV9vR3g4TVBOVUxOR0lSV3g3SXEwMGthbTBiS0t1cmx0eWlQUklCazY0Um1UTW00d2czOWlGQnVEWnlac3ptUzdsUGpB?oc=5"
-  },
-  {
-   "id": "n7",
+   "id": "n6",
    "date": "2026-12-14",
    "topic": "聯準會",
-   "title": "剛升息就購債百億 Fed偷印鈔救市？ 專家揭背後算盤",
+   "title": "Fed一邊升息、一邊砸224億美元買債！百億操盤手揭背後玄機：台股反有利多",
    "source_name": "Yahoo股市",
-   "source_url": "https://news.google.com/rss/articles/CBMi0gJBVV95cUxNQnUxcUphbmFHNnVxXzh0UnZOYWFhSlJLMTcwQ0tMeFY3VDFRbkdNSWh1alU3bHdYYjlxVlRNVVhRNjV0RjNtY0g3T3J1STFub0FyTjBjYlo5cXpKZWE0aUxlTXhRakF0Ykw4VUxjU1R2ZHFZLThZTVpWOE9kZ0Fpc00tSmM1VXFqOFRKZzdrQnFLM0VRLWJBWG5Say02YUVvdnI2MDZndWZDQnZkWi1xZTFsejVrMnRFcUV2ZWlvM1JianRpVkVnZjRTdXBMZlBJbTczeWNqUEZSb2lYVmI2c2NNMVlCS3hqdHZDUk0tZVp1bzE4cktnSVFMNDBHZG55MVpXQkhxZDd5VWFzeWhXY2doZ1lwVmUxbTE2S21mVzY1UURFRnd6QUJJOUpubDJBUW9jY0pjc2JyaG9fR1d5cHdxMElEUjlxOFdwOHNua3pFUQ?oc=5"
-  },
-  {
-   "id": "n10",
-   "date": "2026-12-14",
-   "topic": "美債殖利率",
-   "title": "Fed恐犯錯？升息後美長債殖利率反降、曲線趨平- 新聞",
-   "source_name": "MoneyDJ",
-   "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNWUtQaXM3dXJmWTFmZVFtT3RPdENBdlYwcG5XS1ZFYmh2WWJ2MGdzSkt2Zld6dnlNQkxTXy1QVHJRQW13SWFpSDhjbFdqTXpwXzMzUTMyaTEyTlh1TXdXcVVjNm44SEMyQVRIamZoYjUwRXVBUFdKX2o3Tm1GLUdyVXZLQXp2alA2VmxVWDdfXzVMZw?oc=5"
+   "source_url": "https://news.google.com/rss/articles/CBMioANBVV95cUxPUGZ0WWNneG8xblk0YjB5aHRUR3BLTkZyUnVFZkxQa01PV0JXN09NYzE1RG5DRE1zeTl3TU5PWUpjYXk1WWhfRmJ4UnpYZGdxNngzbzNFY01qWEJUamh4WllSLUtsM2lRQ2JEbzM4OTA0eUh0SFN6Q3dOVHVJTnZrbl9yU3I3Y2NVZUxRZ0dpdXZRQm1qYUZRT2dFQktxeElQWmZJaUttR28ybDR3My1EeGl0cWNvbUdvcHVBc0x4WkVHZVpJNkRENllubWMwWkRfUTY1U0V4dWVhSUVPZlM1NGdwcTVoNUNZVWZqMmx6bU1mMzVoY0wtM3lja3djdjVWZ24wcGNDZHdZbEhIbUxPeTg0WXVWak96MzdqbVc3X2U1SXpPS2VPM2ZiLVRwcFFGV1JRMlVEVU5fUW14bFQ5a0RxYUNPX2duSFFuT0E3RTRVQjdlRERYb3UxYU5vdmluT3h0NXg1V2dSTG83M1ZvS2dfeDlxTDBUTElSVkpOWlhVSy1uTWxtb3lZTUFJclotc2JoRWhVRExQVkc1NlRDTg?oc=5"
   },
   {
    "id": "n12",
@@ -71,30 +95,6 @@
    "title": "Fed升息還沒完，2027年債券怎麼配？外資經理人點名「這2種債」-觀點新聞",
    "source_name": "商周財富網",
    "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5LeGFmbVd1UzZMTXFWZWpTY2RGcVI5a2ZkQnBrRFlYRVNVSTJSWkx6MVlVM3hXUW1SX2phTUgxUDhfOHVIWE9SV0YySFowQV9SWHg1WXNMM0xpaEFsQ3d0OXJXYXJIeHYwVEhYa2NUYjZKLU9nY3c?oc=5"
-  },
-  {
-   "id": "n14",
-   "date": "2026-12-14",
-   "topic": "AI",
-   "title": "美國股指期貨平淡 AI股拋售後企穩",
-   "source_name": "TradingView",
-   "source_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1Cc21LUG04VDhwd1p1TXRTeWlDQ2lIeG03QW93NTBubjMyVHN5d3EyMVRNRVdhSXZzMTNlRDBPRV9LLTcyU0p0Tk96aGNyd2pBLW1uamxMVWFTX21xNmQxS0xWLVhMNU5RMS1zZDhLT0dTU3NxZXp3?oc=5"
-  },
-  {
-   "id": "n1",
-   "date": "2026-12-12",
-   "topic": "全球股市",
-   "title": "貝萊德未申請XRP現貨ETF 機構聚焦規模與流動性",
-   "source_name": "Yahoo股市",
-   "source_url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxPQ2ZmdHRrYm1vYUhDVGFUeWtVZ2s4Tm5OWmNHa0xSeU80M01aVUhpZ0VvTlJWbmp4WmVpaW1iZEZvSTF2X2FjMDBGaHE1UkU4a1U1VE4ydF9tX3ctVi1rT0g3Q0FzZGU2b0ZPeXkwMzdNMU95UzNqTmNGeGswSk82aC1xSmFpb2RNTWRfczY4ckpVTG1xSlMxZEJTajFzRldEVmJDR3BpRlhMOThodUh4amhWWDc1QVZuVEVWbkFPdWFlaG1Xd2pqbEN1MFR5M0RrcTdMSlJZdUk5eWZ4dkxOTjE2d2h1SVdFSDVVMEVyUEZxQTlTbk8tMHFqMnljOGpLSE5VdWNIRlhRWVRDR3NERkk1RVNqWFVfdWg1bVRXNG1zSk1LeDJwZEJBNU5YbnBOSzBzWUNzazZlcnpI?oc=5"
-  },
-  {
-   "id": "n5",
-   "date": "2026-12-11",
-   "topic": "聯準會",
-   "title": "Fed升息1碼 華許留伏筆 官員暗示明年升2碼",
-   "source_name": "經濟日報",
-   "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0tcktDT21QNDFUUkhURTNzd0N0UnkwclM3YXlPRjBWTnNScm1LU3NrVmw1ZUtPaFNWQzBZYmh3OGgzeE15Vk15elVBUUt3OWF3eUFMNE1WSG94Z9IBX0FVX3lxTFBZSEZxZ3NhblZ5bktMSEFVR1h6MTdGNV9KRDBvYlgwb0JFQzNhZ2U5eU9iTGU4ZE9VNF9ucXZOLXdrMTNVakZaSmFMWERXUmVpRDRkV3V2c01PQkJuTF9r?oc=5"
   }
  ]
 }
