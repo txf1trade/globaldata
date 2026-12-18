@@ -2,6 +2,30 @@
  "rows": [
   {
    "id": "n3",
+   "date": "2026-12-18",
+   "topic": "全球股市",
+   "title": "股市震盪買債安全？小心避險不成反受傷 鉅亨買基金：選對債券掌握景氣變化是關鍵",
+   "source_name": "TradingView",
+   "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1XZlgtcGdoaXdSSVc2Qjd2bTNXRG5OakVWRjVaUVhjYVFTU1pJSVNlYkJhV09yRnFuOUY0dVNsMHBRTFFhRFpDT2JCNWpEaWx0a2U0cXRzMlZpMWpOUTNUTkZKMmY?oc=5"
+  },
+  {
+   "id": "n7",
+   "date": "2026-12-18",
+   "topic": "聯準會",
+   "title": "美國通膨難降溫！聯準會官員放鷹：明年還得再升息幾次- 國際",
+   "source_name": "工商時報",
+   "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9fZFZscVJsaWRqV2hsdFZTMTdaR2NPemJKbnFZY0diR3dGSlJLVmhlSzV1cVZZRjV1MldIVGpDNVFMSGtEd08zV2Z4a3hiM2ZiY0FnX0RjX3VoRXJhZDVR?oc=5"
+  },
+  {
+   "id": "n17",
+   "date": "2026-12-18",
+   "topic": "台股",
+   "title": "三大法人買賣超 – 外資買超(2330)台積電、(2891)中信金，投信買超(6669)緯穎、(1301)台塑，法人合計買超205.02億元",
+   "source_name": "永豐金證券",
+   "source_url": "https://news.google.com/rss/articles/CBMi0wRBVV95cUxQcXVKWkVFeFV0YUpQOVVNeW55RmI0bGpORzNlRFZuUk8xTzl3T0p5cWstMzVZN1JXcVQydkpkeVFIRGZuVkZSMVVicXJaWGd0M3pZRWJaNW1haUgySXlxd1o5VjJ4Rm5YaDZrRlE1TVZOeWxQZ0lPQTNtM3FhWl9WX2FoMjY4Mi03bkk0anlFQU5pdzVHaGJ6QTJtQjJrNXZyU0ZQWHZpc0VXSEFCVWN3YThEZlVtQTg1UjlMRTVhcVRnV0lDYzdFQi1PYUI2ZEV0NGMzMzExb1ZaWkYxZ3V2MU5mZXRHS05YVDUzWUp3cGRpTVdDZmVxYkhwRXktOHM1WVN1VEt1TDZXWWkzMjNrN3NfbkVQXzlHV2Zta2lNSFowYjUxcXZYZmJlWUVrSWFyeFFQSGpPM29YU2RDZzUzeTBpU2lieTV3SFRrLTA5VmxhcWE4VGhwclEtY012LXotVG9hMTNyTHBJQTdRU3BHSnB5dEVCclR3dHJDRWRGS2Vzbk9paW03VVh4REZWREVEbzlzMzF4NTdlWlEzaTN1ZnZnUzhSaS1ZSExocGdnQWs4bnVUR2ZhXy1YNEZFeGQzX19GXzJvY0laN3NGVmNBNWlxTjg4cHl3UUh2LVhUbXJ1VXNDN2JIcjNYUXVORnB3S3NhaWdPdWF5MTdZeFlaRFl2OVY2b3RueTkxX0JNVjlOVU5Qc3RwT2huRFctX3ZCWnh4b29JRHlGRGhYVXdybG80RFczVDFyaXVGS0NUMTNTRklFNkVOWHZDcnFvZVRaZTBB?oc=5"
+  },
+  {
+   "id": "n2",
    "date": "2026-12-17",
    "topic": "全球股市",
    "title": "助漲股票流動性新制明日上路！證交所針對市況將「彈性取消處置措施」",
@@ -17,23 +41,7 @@
    "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAtam9WTzFkVVpQb3paUFluUkxRLVJqN20yVjI1cjFsUlZ6ZWpLQ29tQmtTbkppYnZQMVhsNFotTzRnOElJb1JYU1pWY21iOXBSN1ZBeGNaNGJOcFF5MWJxdTR4czVQX1JfeEhJZG51TWx3VGEwNXc?oc=5"
   },
   {
-   "id": "n11",
-   "date": "2026-12-17",
-   "topic": "美債殖利率",
-   "title": "《美債》經濟數據好壞參差殖利率止跌回升- 新聞",
-   "source_name": "MoneyDJ",
-   "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPd0dYTWpscng0bWVoMTBiNm9vd1FOeUNmLVBUWngzclVhZWNvVFlfam05T2hEVlBQX2VMZV8ydEdGMFlJTUVoOXY0WGVBOXlXNEowYzV6bjRIODgyRlUxb2ItSlJuYTFUdXh3clhDTFo5QkVXYVlNWnIzQ1lib2RJVUNPdVBuZUNjYlFjUG1HOGo2QQ?oc=5"
-  },
-  {
    "id": "n6",
-   "date": "2026-12-16",
-   "topic": "聯準會",
-   "title": "Fed有必要再升息！紐約聯準銀行總裁威廉斯點名AI熱潮成通膨推手| 全球財經| 全球",
-   "source_name": "UDN",
-   "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5oZ2Q5Sy1zekRuWGpTWm9OX01tb3dNTVZSY2cyZDJLcW9vN21aMDgxWUdCRkthU3p4cE5SQkI1bnVCcEtWRU1nUThobktOY29m?oc=5"
-  },
-  {
-   "id": "n7",
    "date": "2026-12-16",
    "topic": "聯準會",
    "title": "美聯準會官員估2027年將再次升息因應高通膨| 國際",
@@ -41,7 +49,7 @@
    "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1MZy1EVVZueVViU2dhdmZSSkJoek5hUHZKNVpsVHltaUtqV0NjXzBTemlfeFlrSHcxVGR4VVBsTVNIMjd4cWZWRlgtY1VlTmFRY1EtX29CdVBrMVNTb2dF?oc=5"
   },
   {
-   "id": "n9",
+   "id": "n10",
    "date": "2026-12-16",
    "topic": "美債殖利率",
    "title": "熬過6年虧損美債否極泰來！5%殖利率贏回投資人| 全球財經| 全球",
@@ -49,12 +57,20 @@
    "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9NWXFLMzY2VHcwd1FfQThEYjREOFBmR3lLU2oxT3c3OWJ1b0t2ckpueTJhTU1QRUYwemprWFY3NEE0bDh4LVlYNVZId3g4Z3Jl?oc=5"
   },
   {
-   "id": "n19",
+   "id": "n12",
    "date": "2026-12-16",
-   "topic": "台股",
-   "title": "三大法人買賣超 – 外資買超(2317)鴻海、(2379)瑞昱，投信買超(6669)緯穎、(3702)大聯大，法人合計買超43.55億元",
-   "source_name": "永豐金證券",
-   "source_url": "https://news.google.com/rss/articles/CBMixgRBVV95cUxPTllMODE1N0lmbzJ2S0ljRU5MZ050aFRiZ01FWDBsVUp5RDRVZ0dkbk9JZzJ6YTNDLXpVSmFDYVFvbzZGVjhlejJRZmI1Y3BVb2NQdnJZUm9ZSk5qWkM1Tlo0clVQYWdtUnE2dnB0UmJxTGFOekEyUzQyekVSUlhYalFhOTlRN0xjQl9kR0QwajUwa2pqMk9UMXZjQkI5YnRUNWpCUW8yblZZa2V4ZG52OVktQzJoMFp4eHdkcGlMYWs2aHR1QUJ6RG1ZNmVVWmRtbFpTWXRvQWxWajgtRFpUZU12YW9uQVJxcmNJOVR2MWlTcVZ4amVVY3RzQmU1OHZ0emdQbmlyUW1HR0YtQ3IzYTE4T21nLWRIc0QydnEyVU45elRNVW96aVhXWThVU1J0RERyd1ZGbmFPSGdVRFk3RTVJSXU3TFJFYkIxdzM5VDRrWjJval9DeVJqTHlGTEhfNHZCczFscHRCcTdBWDV3U291RVdEYWF0VDJKLTFkT2RVVXBwWC1wZ1NhMEJka0kyeHJuajBFLXZMaFlMdkFnT0JHVW8zNGpUZThYbC0wSjFZQkNpZi1LTzBOd1h4XzgzZUJXQ1Nyc2Y0anUzYU9nZXEwZWFWX1M2RDhZVDBXOUJab0lHbkF5SW82ZFAtWVJZNERZWWVaMXJvaUtDcFVEMUVyQ29feWJkNGtHVndsamdjbHRheWNqdG91N09IdVpoSGNHWlpvVjB0N19ESmR5SGJwUGNWT2JvM3drNUtzWmxwZ2ZwcFE?oc=5"
+   "topic": "美債殖利率",
+   "title": "美債殖利率曲線接近亮起衰退警燈 華爾街分析師這次解讀卻與以往不同",
+   "source_name": "Yahoo 財經",
+   "source_url": "https://news.google.com/rss/articles/CBMi0wNBVV95cUxQWnhCc3VwMVhBNzI1ZUtJX3NNSU1sazJkMWdFQm5xb0xuR3N3TGxzTHVhS0oxRlBoVjB6cGtrQkttRndybTR4S3ZIMW5nS2liV1FyMmFCVkNlcVlTNVd1T3RzNXg4VV82ZE5YODc2VENRVzJ2RGc4ZmprY1BxczB1VVRzLTYwSzMzc0JKZEJyalFvUXJCNFpOeTR3V016bUg1RGpVVHRNX2ZJcjRzNkljWTlnOGZMS2RidWNDa1lJRHNzMTA4SmJKQ2ZMNDVqeEY0VFdOMWhSUWVaeFAyV3FyRGdWUjNhRkZKWEtkNFJzeUlpZDZ0S29wVHZOMEI3dGplOURoQ2RwS1d4amc0YUM3MUR6VU91bzJhRzhVaXNxd3hsem1tWE5qaTNma280bENZUDd2NkFTYjdoWnpiSVcycXhXanU5WFFqU3MtRUZfMzRwaHZsdGkwU3gxSGw4SHo0RnJKUGw2dkwzakxDZWJOUXRyZ2hRLWlaU19RdlpmdHY2NjR4VFBLeEwyLWRDOEVjbm56eUdib2tyZjZwYzE3andKcEdPcjRBbDlUbVprNEtYZWMwenRQRXhFNllZOW1HQWVwQVR6dmgzVG83SV9vRjFvbw?oc=5"
+  },
+  {
+   "id": "n16",
+   "date": "2026-12-16",
+   "topic": "AI",
+   "title": "加密貨幣拋售潮傳已過 Tom Lee警示AI與量子威脅逼近",
+   "source_name": "Yahoo股市",
+   "source_url": "https://news.google.com/rss/articles/CBMizAJBVV95cUxPME1JZnFwalhrNWxiWnVlc1pIa1Jwb1lwR1lpaFFSM3N1emdKWFEzZ3FSTXlEcjZIMXozUHB5b1lqRXo5a0pOTkRTVDhqSVphNjlBSjdxZXpScWNRTzItYzlELWdtdlJiTm5XbENXUkZPZ2ZRM241MXVDZ3NJcU0zNDVGQzYxaWVRZEtsTlVwZC1NblNzeXhpaC1jd1I4dzhoZ3gwOVRacExpWFNuWFhFeWk1NDFqU0ZDVjFwb284MGROcE0xM1FtRVJjeUlBa2JNM3I4anNKeE42LWwxNHp6MU1BR0VEU09kQUlEeS12ekMyMl9SSFVvSWx4c1ppeDNaSXRZd0cwejdTUllNeWF1bGswVHVPR1hGbVRsVTFyZVhFd0RmVTd6d3hiOFhfWW02SGg5MEx6Ump4YjR0OUswbW9ZNUxwaHg2TTNtNQ?oc=5"
   },
   {
    "id": "n5",
@@ -65,36 +81,20 @@
    "source_url": "https://news.google.com/rss/articles/CBMixwJBVV95cUxNZ3V0dmVmaDZYWkhHd2tKbWhYYlNpeG1xTlVDM0FYTjdaZGZKa0pJSHRDS3RJYzA0UVA2ZnBwUHdvY3NlcEV5dURWMnVYQTNxc3RSaDVmNVFOVkpfWkJ5VEZybFpoRHprWFdXcW5YbWVwQXY4ZzlxWVFRUUVwa1RNbzRadEhVSXBMYTFBeWpLZ1o4R2plODRlOVhRQ29DMWJ3MlBweHRKTWhXY2hTdU9xMU9Bd2lTZjdRQi1MMzdpTEE4R3JkWnBLZnBRYkxhcElUS05ENW9MT05VdlVLYURNS0J5YjNya3l1TjFRYUxSQXhyQUpjSUFkd2dLTG1kZ3lkM25QZkJHclBESDlsa0ZpODJWUWtkSlVnalRONTRUNXgtQjVJdFZzc24zbndkcGtYOE9UWDRYVEtudDdKcmpoSTd6SmFYZGs?oc=5"
   },
   {
-   "id": "n17",
+   "id": "n11",
    "date": "2026-12-15",
-   "topic": "台股",
-   "title": "投信砍213億比外資還兇！三大法人賣超298億 台股挫926點、緊盯3變數",
-   "source_name": "UDN",
-   "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9TYzhNeWhYRlZ4TFJuLTdMWWtUankzMWZvMEZLSGg2bm9QdTQyVE9ZdUg2ZTktLVhiSm9tRWdiWWhXWjNtVHRPTVkyQnV1TEtw0gFWQVVfeXFMTlpBWGhGU3llYVlYczJLdmdWUzRnVnJIRG92NnlsOVBBREduMGFySHpEc3NpMTdjSDR6QnAtc3N2Z3p4SWxIdTBGUjRySGhzQURRRWlPUGc?oc=5"
+   "topic": "美債殖利率",
+   "title": "《美債》美股賣壓未歇避險買盤使殖利率續探低- 新聞",
+   "source_name": "MoneyDJ",
+   "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOUy1zQURhSkJrSVF0cmVvWnhsUHZnb3Vkb1Y5RUtKQnJSMlRTaXFyMDFVcjA1aHl1dV9Tbk1aWUk3MVEyWVlLa0tvREI0VmJVc0pJZ2tVLS1jYUFidHBFM185aDhFMnNteUR6cHNiQml4Z2lNLWktX3p6YlZ1Y2d6ZjdkcDI5ZnJ0ZWtCcjRZMkN2UQ?oc=5"
   },
   {
-   "id": "n20",
+   "id": "n15",
    "date": "2026-12-15",
-   "topic": "台股",
-   "title": "台股跌 926 點，投信賣超 213.99 億元創紀錄、外資賣超 89.77 億元",
-   "source_name": "口袋證券",
-   "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0xUlpDOHlodUxKLVZ5endjeDhrZ01TZ2lLelpxMkdqUGtBdDBxZ05aQm5UWEpnX0xtdWNueHhFcUJVSlBuOHpTVFpKTkN4Sm1CQk1rbnZaQnNuOHBnSHNvLVh6Yk1Jdw?oc=5"
-  },
-  {
-   "id": "n1",
-   "date": "2026-12-14",
-   "topic": "全球股市",
-   "title": "高盛：全球股票基金流入砍半至100億美元 台股吸金逾11億美元",
-   "source_name": "Yahoo股市",
-   "source_url": "https://news.google.com/rss/articles/CBMihANBVV95cUxNWW81RVlRQ1dPZHU4VFB3VUZsUl9ZWXZGbm5VRW5qSmZxS082ODZrSTRTbnVZUXRtMDNhaUZxUUQ2cFA2WjZGUFE1eS1UOWhpd05MSUhHNFZhWDY3dEU3d3VkU0Nkb1dtMnJRcTI1ZWhCZUY1YWFPLURIdDlqTk9GN3F4bXN3dlFaQ1BObXRaMmJNbThjX0VZVS15M2hVYzc4ZDk3OHVsaldKWjdLMHFKdEZSUTRKU1BoMDZONEE4Q0E0U1A3d0x5eWgtdEFfa1ZBYkVuRVpoZFhiS0RMbVVZU2NkdUxLcWJjMzFLY0F4OUJsbzY5emVEYnB5VGxOenBraW1hNG5MeUNvM3Ywb3JKZS12UXNVTno1ZDJXVE15cGF3TnZPWm5qREFWeWRNMXkzMFRxdnRacTFTdS01bTNJbGxsMzJpa28zYlhXSEp2OFRXb3U2RkZMSzBmek5VeWRudzlaZ0pXSXBPN2VYcHVZR0NEX09wdVlDb3hueTBOWHZBWllE?oc=5"
-  },
-  {
-   "id": "n2",
-   "date": "2026-12-14",
-   "topic": "全球股市",
-   "title": "【研究觀點1214】台股維持震盪、弱勢反彈！全球央行週交鋒甲骨文與美光財報，量縮聚焦記憶體跌深、資安避險與富時調整效應｜豐雲學堂2026 年 12 月",
-   "source_name": "永豐金證券",
-   "source_url": "https://news.google.com/rss/articles/CBMi2wVBVV95cUxPNnhEUW9JU1FQNDRxTy1nZ1RHNU9NNThlRUJyM3lxejZuOW9xZTRWSHJlUlBSdTlfODJMbW5YRGFoZjVzNG9LMmFrSS1BdXdjV3FrcHZsczJ3WUYyM0k3VGlrblRJY1hsWGFBRE9Zb19BTHRSb2t5b093ZjJMQ3VSNjd1eDZ6a3RhMlNzMVNrTGdRc2pEc3NJUnBxWWlEZE56NHN3NTdtZHp0Q0Y5ZFk4ZFJCSHctdlBZVjI5QndSRmJFN3NBZHg4YUM3M2IybWY3djBvN2E2czUwVDczSmpKTFhqb1JENmJkdHd5R3luUV9tX0dNMG55ZmpFb1phLXgxZ1Y5WlJmaEU5QTd4dWVwaFEtNjRwVmhlc3BkWmN1WGNWTUU5ZnNkR3JZQUxNVGZ1UmU2SUZ2UGVINDZsdHZ6WDJob3k3QUg1TzlVUWRzMWU3UHZWSWUwLURsUnYyaVVBRnZSTUxQRFVOUVVUbFl1YUUwTmpZNm9hWERDZ1BObkppZzBaS0pjQWhKTWc1c3o4RmJ1bkVEdnRCUk5hdFlpekNHQTNNNE00bTVldGJKQW1BNjNLQVFFNGs1Uk9DR3lsTi1DOV9wZ3JzbTZtb2JBZ3UyN1VydUtqems5bG5mWGZnV3lCZ1drSGJFdFIyNWdyZnIxNWhXLWxROTJHQzFJaVMtUlVZWldmNU1lVXJtcnRvRW9jU09TUVJNSGVCQkdRT0JaRU1MVDhIQnZTcEp0aHNndW1qVHl3VXpLSzJ4a0dUOWo0UHlYMXo4SlRqTDN5anB5RkoxbDBOYVdrM2RUQzdSUlE0Wjl3bE1kMmFHVlN3VjRSM0tHRVhubEZ2eWJvbW5mYkh0UC1yeWN6OHBacFRobTFsaTJUZ3NxOEhNSHhDVF90MkpzRF9ETUtMYVRzYmFsZFRkMi1vZXU0SDRPcnJYbzJvdUpyWDNDLUdTOHhuczA1Zkt2b09Qcw?oc=5"
+   "topic": "AI",
+   "title": "【即時新聞】摩根大通(JPM)受AI拋售潮拖累跌近3%！甲骨文財報亮眼逆勢走揚",
+   "source_name": "CMoney投資網誌",
+   "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOaXZNYWxHQnBfdWpkVkVMVnZsSnY2WE1VLTJlSlNZQml6dzVVWS1yZjFaMVJkeEh6UnZxYzZEandaZzl6LXF0RXVUUUVOckJBMDVtVTdmR3JScW5JQjIzc0ZvejZUVHh1UExwQi1LWXRPb01kYTg2QUN4c2hxWWR6MG45a1NiQkMweTFUT2ZIUHU?oc=5"
   }
  ]
 }
