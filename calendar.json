@@ -177,7 +177,9 @@
    "importance": "high",
    "source_url": "https://finance.yahoo.com/quote/MU/",
    "forecast": "EPS 38.44 美元",
-   "prev": "上季EPS 33.42 美元"
+   "prev": "上季EPS 33.42 美元",
+   "actual": "EPS 39.93 美元",
+   "result": "優於預期 +3.9%"
   },
   {
    "id": "auto_quad_202612",
