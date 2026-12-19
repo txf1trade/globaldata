@@ -1,91 +1,6 @@
 {
  "rows": [
   {
-   "id": "fomc",
-   "date": "2026-12-10",
-   "tw_time": "03:00",
-   "region": "美國",
-   "event": "FOMC利率決議",
-   "why": "美東12/8–9會議；看點陣圖與2027年升息路徑，市場估1月再升息機率約四到六成",
-   "source_url": "https://admiralmarkets.com/analytics/traders-blog/fed-rate-decision-december-2026-preview",
-   "prev": "3.75–4.00%",
-   "forecast": "升1碼至4.00–4.25%（機率約98%）",
-   "guide": "照預期升1碼＝影響有限；升2碼或暗示明年多次升息＝偏鷹，股市承壓；不升息或語氣轉鴿＝利多股市"
-  },
-  {
-   "id": "auto_earn_AVGO_2026-12-09",
-   "date": "2026-12-10",
-   "tw_time": "05:00（美股盤後）",
-   "region": "美國",
-   "kind": "earnings",
-   "symbol": "AVGO",
-   "us_date": "2026-12-09",
-   "us_hour": 16,
-   "event": "博通（AVGO）財報",
-   "why": "客製化AI晶片（ASIC）與網通龍頭，影響ASIC、網通與高速傳輸族群",
-   "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
-   "importance": "high",
-   "source_url": "https://finance.yahoo.com/quote/AVGO/",
-   "forecast": "EPS 3.83 美元",
-   "prev": "上季EPS 2.44 美元",
-   "actual": "EPS 3.91 美元",
-   "result": "優於預期 +2.1%；隔日股價 +2.0%"
-  },
-  {
-   "id": "auto_twrev_2330_202611",
-   "date": "2026-12-10",
-   "tw_time": "10日前（多在下午）",
-   "region": "台灣",
-   "kind": "earnings",
-   "symbol": "2330",
-   "event": "台積電11月營收",
-   "why": "台積電每月10日前公布上月營收，年增率與月增率是AI需求與股價的即時指標",
-   "guide": "看年增率是否維持高成長、月增是否轉正，並和公司上次法說會給的季營收指引比較（達成率）",
-   "importance": "critical",
-   "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs",
-   "actual": "5,619億元",
-   "prev": "10月5,869億元",
-   "result": "月增-4.3%、年增+63.5%（去年同月3,436億元）"
-  },
-  {
-   "id": "auto_twrev_2454_202611",
-   "date": "2026-12-10",
-   "tw_time": "10日前（多在下午）",
-   "region": "台灣",
-   "kind": "earnings",
-   "symbol": "2454",
-   "event": "聯發科11月營收",
-   "why": "聯發科每月10日前公布上月營收，年增率與月增率是AI需求與股價的即時指標",
-   "guide": "看年增率是否維持高成長、月增是否轉正，並和公司上次法說會給的季營收指引比較（達成率）",
-   "importance": "high",
-   "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs",
-   "actual": "715億元",
-   "prev": "10月550億元",
-   "result": "月增+29.9%、年增+52.5%（去年同月469億元）"
-  },
-  {
-   "id": "auto_krquad_202612",
-   "date": "2026-12-10",
-   "tw_time": "14:20",
-   "region": "韓國",
-   "event": "韓股四巫日",
-   "why": "指數期貨、選擇權與個股期貨同步到期，可能加劇外資進出與尾盤波動",
-   "source_url": "https://global.krx.co.kr/"
-  },
-  {
-   "id": "cpi_dec",
-   "date": "2026-12-10",
-   "tw_time": "21:30",
-   "region": "美國",
-   "event": "11月CPI",
-   "why": "FOMC決議後隔天公布，決定2027年初升息次數",
-   "source_url": "https://marketupdate.net/us-economic-calendar/",
-   "prev": "10月月增0.4%、核心0.3%",
-   "forecast": "年增約3.6%（預測市場中位數）",
-   "guide": "看核心CPI月增：0.2%以下＝降溫（利多股市）；0.3%＝偏熱；0.4%以上＝過熱，升息壓力加大。公布值高於預估通常不利股市",
-   "actual": "11月年增3.7%、月增-0.1%、核心月增0.2%"
-  },
-  {
    "id": "auto_sq_202612",
    "date": "2026-12-11",
    "tw_time": "08:00（開盤）",
@@ -530,6 +445,23 @@
    "why": "近月合約的最後交易日，基金與ETF多在此前把部位換到下一個月份，近月成交量下降、價差與波動容易放大；連續合約走勢圖可能出現換月跳空。美東結算，台北時間在隔日凌晨",
    "importance": "normal",
    "source_url": "https://www.cmegroup.com/trading/energy/"
+  },
+  {
+   "id": "auto_earn_AMD_2027-02-02",
+   "date": "2027-02-03",
+   "tw_time": "05:00（美股盤後）",
+   "region": "美國",
+   "kind": "earnings",
+   "symbol": "AMD",
+   "us_date": "2027-02-02",
+   "us_hour": 16,
+   "event": "超微（AMD）財報",
+   "why": "AI GPU與伺服器CPU，第二大AI晶片供應商，影響AI供應鏈",
+   "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
+   "importance": "high",
+   "source_url": "https://finance.yahoo.com/quote/AMD/",
+   "forecast": "EPS 2.93 美元",
+   "prev": "上季EPS 2.09 美元"
   }
  ]
 }
