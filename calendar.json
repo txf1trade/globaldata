@@ -1,15 +1,6 @@
 {
  "rows": [
   {
-   "id": "auto_sq_202612",
-   "date": "2026-12-11",
-   "tw_time": "08:00（開盤）",
-   "region": "日本",
-   "event": "日經225 季度大結算（SQ）",
-   "why": "以開盤價結算，開盤前後常出現大額買賣單",
-   "source_url": "https://www.jpx.co.jp/english/derivatives/rules/last-trading-day/"
-  },
-  {
    "id": "auto_earn_ORCL_2026-12-14",
    "date": "2026-12-15",
    "tw_time": "05:00（美股盤後）",
@@ -462,6 +453,23 @@
    "source_url": "https://finance.yahoo.com/quote/AMD/",
    "forecast": "EPS 2.93 美元",
    "prev": "上季EPS 2.09 美元"
+  },
+  {
+   "id": "auto_earn_GOOGL_2027-02-03",
+   "date": "2027-02-04",
+   "tw_time": "05:00（美股盤後）",
+   "region": "美國",
+   "kind": "earnings",
+   "symbol": "GOOGL",
+   "us_date": "2027-02-03",
+   "us_hour": 16,
+   "event": "Google（GOOGL）財報",
+   "why": "雲端成長與AI資本支出，影響AI伺服器、網通族群",
+   "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
+   "importance": "high",
+   "source_url": "https://finance.yahoo.com/quote/GOOGL/",
+   "forecast": "EPS 3.19 美元",
+   "prev": "上季EPS 2.12 美元"
   }
  ]
 }
