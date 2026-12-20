@@ -894,6 +894,44 @@ def tw_revenue_events(days_back=8, days_ahead=45):
     return out
 
 
+# ---------- 指數季度調整（被動資金在收盤集合競價買賣，尾盤常爆量） ----------
+def index_rebalance_events(days_back=8, days_ahead=100):
+    """富時（臺灣50／中型100／高股息、富時全球）與 MSCI 季度調整的台股實際買賣日。
+    富時：3/6/9/12月第三個週五收盤後生效（台股休市則提前到前一個交易日，例：2026年6月為6/18週四）。
+    MSCI：2/5/8/11月最後一個交易日收盤後生效（偶有例外，以 MSCI 公告為準）。"""
+    today = datetime.now(TW).date()
+    start, end = today - timedelta(days=days_back), today + timedelta(days=days_ahead)
+    tw = _cal("XTAI")
+    out = []
+    y, m = start.year, start.month
+    while date(y, m, 1) <= end:
+        if m in (3, 6, 9, 12):
+            d = _shift(tw, _nth_weekday(y, m, 4, 3), False)
+            if start <= d <= end:
+                out.append({"id": f"auto_ftserebal_{y}{m:02d}", "date": d.isoformat(), "tw_time": "13:25–13:30（收盤集合競價）",
+                            "region": "台灣", "kind": "rebalance", "importance": "high",
+                            "event": "富時指數季度調整生效",
+                            "why": "臺灣50（0050、006208）、中型100、高股息（0056）與富時全球指數同步在今天收盤換股，"
+                                   "被動資金集中在最後一盤成交，常見尾盤爆量與權值股劇烈波動；名單約兩週前由證交所／富時公布"
+                                   + "；通常和美股四巫日同一天",
+                            "guide": "看被納入、刪除的個股：納入股常在生效日前先漲、當天尾盤爆量；刪除股尾盤賣壓重。"
+                                     "大盤尾盤的漲跌多半是資金調整，不一定代表趨勢",
+                            "source_url": "https://www.taiwanindex.com.tw/"})
+        if m in (2, 5, 8, 11):
+            d = _nth_last_session(tw, y, m, 1)
+            if start <= d <= end:
+                out.append({"id": f"auto_mscirebal_{y}{m:02d}", "date": d.isoformat(), "tw_time": "13:25–13:30（收盤集合競價）",
+                            "region": "台灣", "kind": "rebalance", "importance": "high",
+                            "event": "MSCI季度調整生效",
+                            "why": "MSCI 新興市場、全球指數調整台股成分股與權重，追蹤的被動資金在今天台股收盤一次買賣，"
+                                   "外資尾盤常出現大額買超或賣超；名單約兩週半前公布（日期以 MSCI 公告為準）",
+                            "guide": "看台股權重是上調還是下調、台積電等權值股的權重變化，以及被納入、刪除的個股。"
+                                     "尾盤爆量多半是被動資金調整，隔天常有反向修正",
+                            "source_url": "https://www.msci.com/index-review"})
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
 # ---------- 數據事件的「怎麼看」與前值 ----------
 GUIDES = [
     ("東京CPI", "日本通膨領先指標；高於預估＝日銀12月升息機率提高，日圓走強"),
@@ -992,6 +1030,13 @@ def update_calendar():
                    and key and key in str(r.get("event", "")) for r in keep)
 
     auto = settlement_events() + econ_events() + holiday_events() + commodity_events()
+    try:
+        reb = index_rebalance_events()
+        ids = {e["id"] for e in reb}
+        keep[:] = [r for r in keep if r.get("id") not in ids]  # 每次重新產生（保留手動補上的 result／actual）
+        auto += reb
+    except Exception as e:
+        print(f"指數調整日更新失敗：{e}", file=sys.stderr)
     try:
         earn = earnings_events(rows)
     except Exception as e:
