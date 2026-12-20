@@ -122,6 +122,10 @@ select { font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 8px; 
 .nums { font-size: 12px; margin-top: 2px; font-variant-numeric: tabular-nums; }
 .lab { color: var(--muted); }
 .fc { font-weight: 600; }
+tr.pastev td.t, tr.pastev td.n, tr.pastev .event { opacity: .55; }
+.cal tr.sep { display: block; cursor: default; padding: 0; border-bottom: 0; }
+.cal tr.sep td { display: block; }
+tr.sep td { padding: 10px 0 2px; font-size: 12px; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--line); letter-spacing: .05em; }
 .act { font-weight: 700; color: var(--fg); background: var(--track); padding: 0 4px; border-radius: 4px; }
 .guide { margin-top: 4px; padding: 6px 8px; border-left: 3px solid var(--line); background: var(--panel); border-radius: 4px; color: var(--fg); }
 .guide b { font-weight: 600; }
@@ -279,6 +283,12 @@ summary { cursor: pointer; color: var(--fg); }
       <button type="button" data-color="tw" role="radio">紅漲綠跌</button>
     </div>
     <p class="ed-tip">只改漲跌數字、長條與漲跌級距標籤的顏色。風險燈號（紅黃綠）與「整體風險」不受影響，紅燈仍代表壓力大。</p>
+    <h3>「只看重要」顯示過去一週</h3>
+    <div class="ed-mode" id="keypast-mode" role="radiogroup" aria-label="只看重要是否顯示過去一週">
+      <button type="button" data-kp="off" role="radio">不顯示</button>
+      <button type="button" data-kp="on" role="radio">顯示</button>
+    </div>
+    <p class="ed-tip">選「顯示」時，「只看重要」會在最上面列出過去 7 天的重要事件與公布結果（顏色較淡），下面接著是接下來的事件。</p>
     <h3>App 圖示</h3>
     <div id="icon-set">
       <div class="icons" role="radiogroup" aria-label="App 圖示">
@@ -370,6 +380,7 @@ function applySections() {
 }
 let chgPt = false; try { chgPt = localStorage.getItem('chgMode') === 'pt'; } catch (e) {}
 let IND = [], CAL = [], NEWS = [], filter = 'alert', allCal = false, allNews = false, REF = '', calFilter = 'key';
+let keyPast = false; try { keyPast = localStorage.getItem('keyPast') === 'on'; } catch (e) {}
 // 重要程度：calendar.json 可用 "importance": "critical"（最重要，紅色）/ "high"（重要）/ "normal"（一般）指定，否則依關鍵字判斷
 const CRIT_EVENT = /FOMC|非農|台指期|富台指|美股四巫|日銀/;
 const HOLIDAY_EVENT = /休市|提前收盤/;
@@ -570,15 +581,24 @@ function drawCal() {
     ? CAL.filter((r) => { const n = daysUntil(r.date); return n !== null && n < 0 && n >= -7; })
         .sort((a, b) => String(b.date + b.tw_time).localeCompare(String(a.date + a.tw_time)))
     : calFilter === 'key' ? upcoming.filter(isKeyEvent) : upcoming;
-  if (!all.length) return box.appendChild(mk('p', 'empty', earn ? '近期沒有追蹤中的財報或法說會（資料每天 06:10、14:10 自動更新）' : past ? '過去一週沒有事件紀錄' : calFilter === 'key' ? '近期沒有重要事件' : '近期沒有排定的事件'));
+  // 設定「只看重要」顯示過去一週：最上面先列過去 7 天的重要事件（由舊到新），不計入「顯示全部」的 5 項
+  const pastKey = calFilter === 'key' && keyPast
+    ? CAL.filter((r) => { const n = daysUntil(r.date); return n !== null && n < 0 && n >= -7 && isKeyEvent(r); })
+        .sort((a, b) => String(a.date + a.tw_time).localeCompare(String(b.date + b.tw_time)))
+    : [];
+  if (!all.length && !pastKey.length) return box.appendChild(mk('p', 'empty', earn ? '近期沒有追蹤中的財報或法說會（資料每天 06:10、14:10 自動更新）' : past ? '過去一週沒有事件紀錄' : calFilter === 'key' ? '近期沒有重要事件' : '近期沒有排定的事件'));
   const WD = '日一二三四五六';
   const table = mk('table', 'cal'); const tb = mk('tbody'); table.append(tb);
-  (allCal || detail ? all : all.slice(0, 5)).forEach((r) => {
+  const shown = allCal || detail ? all : all.slice(0, 5);
+  const sep = (text) => { const tr = mk('tr', 'sep'); const td = mk('td', '', text); td.colSpan = 3; tr.append(td); tb.appendChild(tr); };
+  if (pastKey.length) sep('過去一週');
+  [...pastKey, ...shown].forEach((r, i) => {
+    if (pastKey.length && i === pastKey.length) sep(shown.length ? '接下來' : '接下來沒有重要事件');
     const n = daysUntil(r.date);
     const p = String(r.date).split('-').map(Number);
     const wd = p.length === 3 ? '(' + WD[new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay()] + ')' : '';
     const key = isKeyEvent(r);
-    const tr = mk('tr', (key ? 'keyev' : '') + (detail ? ' open' : ''));
+    const tr = mk('tr', (key ? 'keyev' : '') + (detail ? ' open' : '') + (n !== null && n < 0 && !past ? ' pastev' : ''));
     const t = mk('td', 't'); t.append(mk('b', '', md(r.date) + wd), document.createTextNode(r.tw_time || ''));
     const cd = mk('td', 'n' + (n === 0 ? ' today' : n !== null && n > 0 && n <= 3 ? ' soon' : ''), n === null ? '—' : n === 0 ? '今天' : n < 0 ? (-n) + '天前' : n + '天');
     const body = mk('td'); const ev = mk('div', 'event' + (eventLevel(r) === 'critical' ? ' crit' : eventLevel(r) === 'holiday' ? ' hol' : ''));
@@ -740,6 +760,11 @@ document.querySelector('.eq-head').parentNode.addEventListener('click', (e) => {
   apply(cur);
   document.querySelectorAll('#color-mode [data-color]').forEach((b) => b.addEventListener('click', () => {
     cur = b.dataset.color; try { localStorage.setItem('colorMode', cur); } catch (e) {} apply(cur);
+  }));
+  const applyKP = () => document.querySelectorAll('#keypast-mode [data-kp]').forEach((b) => { const on = (b.dataset.kp === 'on') === keyPast; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  applyKP();
+  document.querySelectorAll('#keypast-mode [data-kp]').forEach((b) => b.addEventListener('click', () => {
+    keyPast = b.dataset.kp === 'on'; try { localStorage.setItem('keyPast', keyPast ? 'on' : 'off'); } catch (e) {} applyKP(); drawCal();
   }));
   $('menu').addEventListener('click', () => { sheet.hidden = false; document.body.style.overflow = 'hidden'; });
   $('set-done').addEventListener('click', () => { sheet.hidden = true; document.body.style.overflow = ''; });
