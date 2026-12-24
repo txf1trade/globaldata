@@ -1,35 +1,6 @@
 {
  "rows": [
   {
-   "id": "auto_earn_ORCL_2026-12-14",
-   "date": "2026-12-15",
-   "tw_time": "05:00（美股盤後）",
-   "region": "美國",
-   "kind": "earnings",
-   "symbol": "ORCL",
-   "us_date": "2026-12-14",
-   "us_hour": 16,
-   "event": "甲骨文（ORCL）財報",
-   "why": "AI雲端訂單（未完成訂單RPO）與舉債擴建資料中心，和「AI企業債務」指標相關",
-   "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
-   "importance": "high",
-   "source_url": "https://finance.yahoo.com/quote/ORCL/",
-   "forecast": "EPS 1.89 美元",
-   "prev": "上季EPS 1.92 美元",
-   "actual": "EPS 2.04 美元",
-   "result": "優於預期 +7.9%；隔日股價 +9.9%"
-  },
-  {
-   "id": "ppi",
-   "date": "2026-12-15",
-   "tw_time": "21:30",
-   "region": "美國",
-   "event": "11月PPI",
-   "why": "生產端物價，通膨領先指標",
-   "source_url": "https://www.smartcalendars.ai/en/feeds/us-economic-calendar",
-   "guide": "生產端物價，月增0.2%以下＝溫和；0.4%以上＝成本壓力升溫，之後可能轉嫁到CPI"
-  },
-  {
    "id": "auto_txf_202612",
    "date": "2026-12-16",
    "tw_time": "13:30",

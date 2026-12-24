@@ -1,23 +1,7 @@
 {
  "rows": [
   {
-   "id": "n5",
-   "date": "2026-12-23",
-   "topic": "聯準會",
-   "title": "美國年底出手升息一碼，日本與歐元區會跟上嗎？",
-   "source_name": "CME Group",
-   "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQNTU0dlZOdDJOUjc4YlQwNUM0Y1poR3FvblJoeWZMdHpnbWV1QXR6R1FqeFZ0dk9odmFWYk15ekZya3N0dnR1ckx2Y3hPOUR3WFZ6VWdpYVA1ekROZ3dkbFZCS0d3S0ZzcHU3R1ZiX25DYkJJaExTNnFMTldQWGtKaA?oc=5"
-  },
-  {
-   "id": "n6",
-   "date": "2026-12-23",
-   "topic": "聯準會",
-   "title": "Fed升息何時到頭？聯邦投信揭「2關鍵」：明年下半年有望轉折",
-   "source_name": "Yahoo股市",
-   "source_url": "https://news.google.com/rss/articles/CBMimANBVV95cUxPZTl1c2M1UWRPMU1HNzItbXotX090SzJnMG10aFBSY0xwY3pGMDNWMXJIeUVVSjhfZk1FdzFETzdkMDlUWVYzMVFKX28ycF9oQ2FjTFV3c1FpOWhVVEFOWFNjNnJNWXZHdVB3V3RZS2gzYlNpT0cya0ljVk1vSEp0RUlwS2NTbGNadVJlbWxRU25RYVEwdjBLRmF6NkNjUVkwM3pOSlpOTzhfaWlLWktib2JuaFh1UXd4Y3BQSkpRc1JkRzhoS01pRXBNMG1lTENRemxDOHd5dzhTMVI0ZFBfMmxhRHM5WXZoaWNTbGphVVlYc3k5b1RhdW10d01icmNqR0FfOVpwaEFBMk80Q3RqM1pIT0VJa2p5RlQwTXk0SnY2alhsZUtXSS1ETGFiN3pPVkIzeHFYY0hrQmZnTW5ObTUzcnF6SHc3ZVAxQV9UR2tyNnJJUjU2R3FxZ0pFMWpCV3lBZ3d4U1ZZSHBTSkQ2eVpqdWxNc2RSakUwMGU1a0l3UGpqcHJnSVM3V19rX3lLeE9NY3J3Umc?oc=5"
-  },
-  {
-   "id": "n13",
+   "id": "n1",
    "date": "2026-12-23",
    "topic": "AI",
    "title": "台股開盤／台積電跌20元！台股跌近400點 AI股熄火「4族群」逆勢突圍",
@@ -25,15 +9,7 @@
    "source_url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5pX3Rxc3V2dkpMNXdwWnhZM0RYaEllQ1FnS0paWG9mVlNaTng5bno3cTVjVGx2R3lmdDh1cEYyTXU5YzRtSkVZT24tYw?oc=5"
   },
   {
-   "id": "n15",
-   "date": "2026-12-23",
-   "topic": "AI",
-   "title": "內資拋售台股「兩天跌掉2,200點」！市場風向變了？分析師：守住這關仍有望攻4萬點- 證券",
-   "source_name": "工商時報",
-   "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5FMnU0ZXQ1WXZJUlhaNkFNMlJVaGptaEZTUmVORFp4Nk9tYzFRVk1NNFZoMnBrQlN3aWpaZDlOVFQ1VTNxQjQ1UGpxN0owaGg2M2dxN2xmLTBBUEI0Y0U4?oc=5"
-  },
-  {
-   "id": "n16",
+   "id": "n4",
    "date": "2026-12-23",
    "topic": "AI",
    "title": "【即時新聞】Continental Resources(CLR)砸64億美元重返委內瑞拉，開發300億桶重油區塊",
@@ -41,47 +17,23 @@
    "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQVF9zTEhlWUl0NHBMTFpKOERQQ3ItN0V6R0l4YUltX09hUVJrZWhvUnh5OXA4alE1Zkt6RkdtYjJoM0hNUUN5eXA1Q2ZST2RtRS04UW9LRmRheUZpa0syb0N4a3F4blJyT29jc2hlRHF1SmJDWHROeGpDT3lOSTBhOEVFenNMcTJrbHNsc2xFUFQ?oc=5"
   },
   {
-   "id": "n19",
+   "id": "n7",
    "date": "2026-12-23",
    "topic": "台股",
-   "title": "台股暴跌1396點！聯電只排第2外資賣超第1是「它」4天狠砍9.89萬張",
-   "source_name": "自由財經",
-   "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9WM1lGRTJYMkNBWGRiTnVCQ0E3bFZ2cGt2ZlVtQmR1Q1BFeWJFbTBHWnczdmNZWkw5aGg4ZDdWNFd0Ql9oQy1UeUFXVnRjOG1vTXM4YXM4d1pJY0FhNlBB0gFkQVVfeXFMTlhkU19odjVwX0NXNFVnQ3NPcnpLQzFOQ0hDUUR2MVpOdHI2R1BZd1FJdHRuTFB3SGlRdl9LUHVGQnkwVXY2bnJINGRhbGVFQTdlOEtWd1NLd1VaZEpUSXZRNFgtWQ?oc=5"
+   "title": "台股暴跌近1,400點！三大法人僅賣超32億元 外資逆勢買超逾百億元",
+   "source_name": "UDN",
+   "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5GR3ctTlNVTTc5Wld2dXp2OFl6SzRjZm15dHk5cnlnUGRNLXBENmtHeFNSOWlhemJfSk1xSXU2aHZjdDdFa3N3VmN3UndMTFph0gFWQVVfeXFMTnUxWUV4ZjFtQWlPRkpZT0syOFB6R2RlV0FpeW9EcTVkdGJSTVJEeEF1VGhSYlljSGJJNXJOcktzR05IVXoyZUxVeDk3RjZUcTd5bWdoVkE?oc=5"
   },
   {
-   "id": "n7",
-   "date": "2026-12-22",
-   "topic": "聯準會",
-   "title": "聯準會明年若再升兩碼將不利於經濟 林建甫：台股留意三大AI關聯隱憂",
-   "source_name": "經濟日報",
-   "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5aNkEtN3hQM1dQNk1CdElVSmNNd0g1MXU3VkVvSTA1RGwyUEtJeFAyUFVuX1hXa2xLbEt3OHRsWXR0WF9lLTNGbXhqUnV1a09MM3FUdnVxMmstQdIBX0FVX3lxTE1QRDZ5NFdyWUY1X2t3bUl2SDhiVndEcUNLMVBZVlY4MndWVlZiWGlwQTR1VUNIU2dnb1B3TmNGdXA5SVlLWjlEdnlETE55by1NWEYweVNDTjRMR1ZLdko4?oc=5"
+   "id": "n8",
+   "date": "2026-12-23",
+   "topic": "台股",
+   "title": "台股重挫853點！外資、投信買賣超驚現神祕規律。0056換股掀籌碼大戰 要反彈看這一關",
+   "source_name": "理財周刊",
+   "source_url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5Fb08yR0VLNVlmYWpPREhBWXFpel91enhfYzc0cWQ3eFRkXzN6Z293SFpMY0kwcklhaGVudlAzZmF6X0VmZU5ORzN4RFRtZkZaNGdiSEhmSHRtdXJ5LUV4RTF1amsxcU9RR2N2Nkl3NA?oc=5"
   },
   {
-   "id": "n10",
-   "date": "2026-12-22",
-   "topic": "美債殖利率",
-   "title": "美國 10 年期公債殖利率重返 5%，油價與 Fed 升息預期如何影響美股？",
-   "source_name": "口袋證券",
-   "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1uSnRFUHA2X1d3cXQ2Vm40cnp6WU5jRXRiYmJWMmJ2bGxlS3RzYl94aGtFRTVhQi1GZkdlSTNTTFl5dDNxR2dlWHVxRHdwdTkxaUxPZlNTS3ctOElvU2RGUGRlREN1dw?oc=5"
-  },
-  {
-   "id": "n11",
-   "date": "2026-12-22",
-   "topic": "美債殖利率",
-   "title": "美債殖利率破5%吸走資金？百年數據打臉股債蹺蹺板假說",
-   "source_name": "商傳媒 - SUN MEDIA",
-   "source_url": "https://news.google.com/rss/articles/CBMi_AJBVV95cUxPVFlpXzhoVDg2RHZOZUpMY0RSUHNCSjd5b3lCR1d0UDFDeEtmNXB6dGRYUXJrNmw4QTl1LV9BRm9kYy1RZExOczVqdGt2WDJzUVZHY2FkZ0toTk42dzZkT0p1VHFNLXdaYjVQRHVWbVFYeUJMR1pXemU5VzJncG1XNzlmbTI0R0FLZjFISko1dWM0eTQ3bFNUMWhKa0NWZzY0bGlGWl94TF9IQWVveE94ekx3VDhjSzBZSzlMWlZzWnQ4U1lVNXlVaEs4M1gzZXFTM19jNmVHTEdGVWYzUjRhc3J6aHltLXU3bEpXRGZrNHhFcC1wZHlaellmNVRTN2NiQnp4bmhjcU5DMW1zdE4xc1E2VWRMMnM0Mkl5Ull6Wk40c19LMTgzbC1iQm1xOWF1MmdtakUxN0F5UHBfSWFGdFJRLXJ5NUx4UFZTM2x6TGhXbDNhWWNQLUx4dHREZFhDVU9KdnZ2WmJicjBLeWZ5UnBOWDBXN0JXZHlCcg?oc=5"
-  },
-  {
-   "id": "n12",
-   "date": "2026-12-22",
-   "topic": "美債殖利率",
-   "title": "〈貴金屬盤後〉美債殖利率突破5% 金價觸近三周低點",
-   "source_name": "TradingView",
-   "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5iSFNqSXlkNTZVb25ISE92R1MzZjVyN1E5TlU0QVE2LUZ0RkgwajdYdzhwVUI2cEV0SmNzQURKVzJ0cnVJWHdSaW04T0JfcHVudk84YXZvY3dnMXRnSWlLRFc4Slo?oc=5"
-  },
-  {
-   "id": "n14",
+   "id": "n3",
    "date": "2026-12-22",
    "topic": "AI",
    "title": "AI搶飯碗恐懼持續蔓延　美房地產業者股票遭拋售",
@@ -89,12 +41,28 @@
    "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAydk1ZNEtPdFBGV0RLR0tsZWdOT2QwbUhmMGdZNDZpUThYcldsNk56cU0xOEFxNlUzMGcyaVRYaXJHUWM1SVE1S0IwYkFTMF9aMm5SVEJCZjhkakhyYnlpbmZZS0tBZmozZVZzQ3JmSk9BeWY2aWVsRUc4a9IBYkFVX3lxTE40ek5JekY5UGFSVnVuc1EyQmpyOU5JOUtJSmNqUXAySWppaWh4SG1CWHJxbVVRRkprNGFfNFdMZWJ4WnBkYWNHaUxJMjJQM19JeFB0NUtxTUtzZ1h0dFRTVGZn?oc=5"
   },
   {
-   "id": "n18",
+   "id": "n6",
    "date": "2026-12-22",
    "topic": "台股",
    "title": "【Follow法人】台股終止連四漲兇手是你？外資賣超158億元 終止連2買",
    "source_name": "Yahoo股市",
    "source_url": "https://news.google.com/rss/articles/CBMiogNBVV95cUxPRm42bWVDSjlvUkM0X083bDBsZXNxQ19QTkpFclhzMVMtQVRaWDhVTkMxMUtsRVhnSml1WEpHbHBHOHdldERfd1lCREgzSkdZVWh2WW9BSXZqMTdxMlgzenZjOFZ4UWJhMkFTNmJPeE1FXy1ralRlY3hZTXpSLUxKa3R1dXRPanhHTk9IQ29VVFAxd09SQTltbmRZb055UHZRRGI4ejM1VzJfenNoWHRiWlNnOUpyV1lfS0xMdU1HRFE1Zk1UQXluNm5lcGhtLV9yVnctWnYzRTZtcThmNTBuRWFJZlgxZHNsbGczYW14RlJUbkZaTnBfMnNOOUc0WW53QXo0dVdIZS1tamh3ZXhuZ1AydzVSblpmSTJVaFVEVW1JTHY4c2dHWGdtb29GTEdlcG12ZkREdFM4T1hCSzhQRWRHZW1UdUtFY3lwSmg5UDdoS0R1SC1ZenZKSTlfUmhRdE50U2NiVFpMTXFQRy0yN0xVenByS3M4clJ0V1JQMmNoc1JqN2pwMXdTRXBCNWtxRHd2Nzc3WjA5MkFxZnp3RWpR?oc=5"
+  },
+  {
+   "id": "n2",
+   "date": "2026-12-20",
+   "topic": "AI",
+   "title": "台積電在內！策略師點名看好3檔股票 「這幾類股」列減碼注意了",
+   "source_name": "自由財經",
+   "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBvcm5sT1A3eWRlS1I1ODQyWEVGbGFKN0hhQjByYV9DYjVNeG1kUkQ1MkxaVklwN1BZTkpBSWdobkoyNTY0TmRsNUlMc3VvMVZFalBLdGlHMkNMTkdwMVo00gFkQVVfeXFMTkFVR25QZFlseTkyWmJiMkR2V3MtV0tOUG9CMEFCN0hvN05mMGNxY3JTVWJpTHlGLXBLTWlaeFhuSkpHMHAtRUF3dnhZRWI0UGZuMGJsby1uNWRGaGhUclFsSmFpbA?oc=5"
+  },
+  {
+   "id": "n5",
+   "date": "2026-12-18",
+   "topic": "台股",
+   "title": "三大法人買賣超 – 外資買超(2330)台積電、(2891)中信金，投信買超(6669)緯穎、(1301)台塑，法人合計買超205.02億元",
+   "source_name": "永豐金證券",
+   "source_url": "https://news.google.com/rss/articles/CBMi0wRBVV95cUxQcXVKWkVFeFV0YUpQOVVNeW55RmI0bGpORzNlRFZuUk8xTzl3T0p5cWstMzVZN1JXcVQydkpkeVFIRGZuVkZSMVVicXJaWGd0M3pZRWJaNW1haUgySXlxd1o5VjJ4Rm5YaDZrRlE1TVZOeWxQZ0lPQTNtM3FhWl9WX2FoMjY4Mi03bkk0anlFQU5pdzVHaGJ6QTJtQjJrNXZyU0ZQWHZpc0VXSEFCVWN3YThEZlVtQTg1UjlMRTVhcVRnV0lDYzdFQi1PYUI2ZEV0NGMzMzExb1ZaWkYxZ3V2MU5mZXRHS05YVDUzWUp3cGRpTVdDZmVxYkhwRXktOHM1WVN1VEt1TDZXWWkzMjNrN3NfbkVQXzlHV2Zta2lNSFowYjUxcXZYZmJlWUVrSWFyeFFQSGpPM29YU2RDZzUzeTBpU2lieTV3SFRrLTA5VmxhcWE4VGhwclEtY012LXotVG9hMTNyTHBJQTdRU3BHSnB5dEVCclR3dHJDRWRGS2Vzbk9paW03VVh4REZWREVEbzlzMzF4NTdlWlEzaTN1ZnZnUzhSaS1ZSExocGdnQWs4bnVUR2ZhXy1YNEZFeGQzX19GXzJvY0laN3NGVmNBNWlxTjg4cHl3UUh2LVhUbXJ1VXNDN2JIcjNYUXVORnB3S3NhaWdPdWF5MTdZeFlaRFl2OVY2b3RueTkxX0JNVjlOVU5Qc3RwT2huRFctX3ZCWnh4b29JRHlGRGhYVXdybG80RFczVDFyaXVGS0NUMTNTRklFNkVOWHZDcnFvZVRaZTBB?oc=5"
   }
  ]
 }
