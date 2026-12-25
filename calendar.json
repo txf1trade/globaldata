@@ -1,25 +1,6 @@
 {
  "rows": [
   {
-   "id": "auto_txf_202612",
-   "date": "2026-12-16",
-   "tw_time": "13:30",
-   "region": "台灣",
-   "event": "台指期12月合約結算",
-   "why": "結算價取13:00–13:30平均，結算前多空攻防常使尾盤波動放大",
-   "source_url": "https://www.taifex.com.tw/cht/5/fSPCalendar"
-  },
-  {
-   "id": "retail",
-   "date": "2026-12-16",
-   "tw_time": "21:30",
-   "region": "美國",
-   "event": "11月零售銷售",
-   "why": "消費是否在股災後降溫",
-   "source_url": "https://www.financecalendar.com/events/month/2026-12/",
-   "guide": "月增高於0.5%＝消費強勁，升息壓力；0以下＝消費轉弱，景氣放緩"
-  },
-  {
    "id": "boe_dec",
    "date": "2026-12-17",
    "tw_time": "20:00",
@@ -496,6 +477,15 @@
   {
    "id": "auto_hol_XTAI_2027-02-05",
    "date": "2027-02-05",
+   "tw_time": "全日",
+   "region": "台灣",
+   "event": "台股休市",
+   "why": "台股與台指期休市，留意休市期間國際市場變化，復市開盤可能跳空",
+   "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+  },
+  {
+   "id": "auto_hol_XTAI_2027-02-08",
+   "date": "2027-02-08",
    "tw_time": "全日",
    "region": "台灣",
    "event": "台股休市",

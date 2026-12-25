@@ -1,6 +1,14 @@
 {
  "rows": [
   {
+   "id": "n4",
+   "date": "2026-12-24",
+   "topic": "全球股市",
+   "title": "比特幣首見連兩年下跌 「四年週期」面臨考驗",
+   "source_name": "台視全球資訊網",
+   "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOOFJrV3c5Vi1xNVEwbm81eTZfNXRFdjB1UG1ucTFjcHc1QklsZUVCRTFsTTRXNFdhZHhXcTVfdkpmSUdsV3VYUWxKbTR3WkxxZ1Z6MFZFWUhYTVE2RHpZOHJVSGZJdzFwbE56X3VxbjBRUnE5anhCRDVSQ2RKSzZJR0NqYkYzMFc0ekJ2Slp1a3E2QQ?oc=5"
+  },
+  {
    "id": "n7",
    "date": "2026-12-24",
    "topic": "聯準會",
@@ -15,6 +23,14 @@
    "title": "輝達訂單遭取消引發二手拋售潮 數十億美元AI晶片抵押債券面臨風險",
    "source_name": "Yahoo股市",
    "source_url": "https://news.google.com/rss/articles/CBMiuwNBVV95cUxOcVpRZExCNXhDcnpzRzJGNnZQY19kM2pzRnlkdFJiZ0wwUTJWSV9YR2NJU0oxbEtwUnp6WEIySThqc2Jzd3VDQ3RHWVlmZVlvQTdYWFNSRkxIZUtrM2pNWDI1ZU5vMXQzcnRlOWxJdF9WUUs2VTBLbTlzcU5aZGJTOG4tcGdzZVJwX2p0OWJleGpTbjhSWjJvWU5zUlBOdWNYbFJDeGoxa1dxejJMOS1SX1VTLUxCNXEtLXhWa3BmQWlQMmtId0tPVHpkdjZtTUpsNTJxVHZNNnJnWVZrNk94Q0ZNMThEcHhrMk9feUxaS2xiWVBDMmR3RFlIUkNNMTY3Y0kxWlVwX0tjVmNybVBUbkxldzUzSW0wb0pOM0ZWNjdmNXg2ZHI2Q2FJS0F2dWdOb0hNRlVBVW1jU3R6WllUZmZ3bnNqNzBQZDBDaGN1QXpLSXI5SXBjUzZHaXl1eGpNV1czb3k1OHVHX1phR1dMYnBGVjB5ZXVhQWxaR09DeUVVNldMTTJMMFZYNFg0WndNUXZkQnlPcVdlSmc1VWxmV1ZYUU10UDVwWVRsYTFURGhUR2U4MDFfeXY1Zw?oc=5"
+  },
+  {
+   "id": "n16",
+   "date": "2026-12-24",
+   "topic": "AI",
+   "title": "AI搶飯碗恐懼持續蔓延　美房地產業者股票遭拋售",
+   "source_name": "經濟日報",
+   "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAydk1ZNEtPdFBGV0RLR0tsZWdOT2QwbUhmMGdZNDZpUThYcldsNk56cU0xOEFxNlUzMGcyaVRYaXJHUWM1SVE1S0IwYkFTMF9aMm5SVEJCZjhkakhyYnlpbmZZS0tBZmozZVZzQ3JmSk9BeWY2aWVsRUc4a9IBYkFVX3lxTE40ek5JekY5UGFSVnVuc1EyQmpyOU5JOUtJSmNqUXAySWppaWh4SG1CWHJxbVVRRkprNGFfNFdMZWJ4WnBkYWNHaUxJMjJQM19JeFB0NUtxTUtzZ1h0dFRTVGZn?oc=5"
   },
   {
    "id": "n5",
@@ -57,12 +73,20 @@
    "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5FMnU0ZXQ1WXZJUlhaNkFNMlJVaGptaEZTUmVORFp4Nk9tYzFRVk1NNFZoMnBrQlN3aWpaZDlOVFQ1VTNxQjQ1UGpxN0owaGg2M2dxN2xmLTBBUEI0Y0U4?oc=5"
   },
   {
-   "id": "n20",
+   "id": "n19",
    "date": "2026-12-23",
    "topic": "台股",
    "title": "台股暴跌1396點！聯電只排第2外資賣超第1是「它」4天狠砍9.89萬張",
    "source_name": "自由財經",
    "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9WM1lGRTJYMkNBWGRiTnVCQ0E3bFZ2cGt2ZlVtQmR1Q1BFeWJFbTBHWnczdmNZWkw5aGg4ZDdWNFd0Ql9oQy1UeUFXVnRjOG1vTXM4YXM4d1pJY0FhNlBB0gFkQVVfeXFMTlhkU19odjVwX0NXNFVnQ3NPcnpLQzFOQ0hDUUR2MVpOdHI2R1BZd1FJdHRuTFB3SGlRdl9LUHVGQnkwVXY2bnJINGRhbGVFQTdlOEtWd1NLd1VaZEpUSXZRNFgtWQ?oc=5"
+  },
+  {
+   "id": "n20",
+   "date": "2026-12-23",
+   "topic": "台股",
+   "title": "外資、投信同步轉賣！三大法人賣超191億元 台股回落853點失守3.9萬關",
+   "source_name": "經濟日報",
+   "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0wM0NZYVdHbDRITUVFNUZBaVBodEpOTEl6SnV5eXd6RnplUGxlcVRDTUszckZDOVNEaVZhVUpDQW1WcWI4RFhCWk82RTJwcVdfM3NPRE5pTm1Vd9IBX0FVX3lxTE5MNC1ZUmVsSHF5bEVEeFI0T1ZsYUYwd3NFUXowMEtjQ2FaOUZ2WU1ySk96eHVoUm1uYWt2X1BLRHMtb0ZjTkduVGdaUGlNSll5N1psUm1kRVlCUU45TW9j?oc=5"
   },
   {
    "id": "n9",
@@ -71,30 +95,6 @@
    "title": "《美債》科技股強彈 10年債殖利率重返5% - 頭條新聞 - 新聞",
    "source_name": "MoneyDJ理財網",
    "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNWHkwbk1QZ1ZYbzV4Tjk1bjZmWFRBUHBwcENoX2dNWnRBbTFLUDdWbUh6YlNSQm9xVjMwclJvNTFWY3VEU2ROSHdHbV9XZmVEakl2SUs0M2tISFhsSDhVcWFzX3BhcS1vbm9uSGFfQzRQRURxaUVQR3VOT3p0SU9vN2hqWEtaOTlVV3RDYy1jd0NBQQ?oc=5"
-  },
-  {
-   "id": "n10",
-   "date": "2026-12-22",
-   "topic": "美債殖利率",
-   "title": "美國 10 年期公債殖利率重返 5%，油價與 Fed 升息預期如何影響美股？",
-   "source_name": "口袋證券",
-   "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1uSnRFUHA2X1d3cXQ2Vm40cnp6WU5jRXRiYmJWMmJ2bGxlS3RzYl94aGtFRTVhQi1GZkdlSTNTTFl5dDNxR2dlWHVxRHdwdTkxaUxPZlNTS3ctOElvU2RGUGRlREN1dw?oc=5"
-  },
-  {
-   "id": "n11",
-   "date": "2026-12-22",
-   "topic": "美債殖利率",
-   "title": "美債殖利率破5%吸走資金？百年數據打臉股債蹺蹺板假說",
-   "source_name": "商傳媒 - SUN MEDIA",
-   "source_url": "https://news.google.com/rss/articles/CBMi_AJBVV95cUxPVFlpXzhoVDg2RHZOZUpMY0RSUHNCSjd5b3lCR1d0UDFDeEtmNXB6dGRYUXJrNmw4QTl1LV9BRm9kYy1RZExOczVqdGt2WDJzUVZHY2FkZ0toTk42dzZkT0p1VHFNLXdaYjVQRHVWbVFYeUJMR1pXemU5VzJncG1XNzlmbTI0R0FLZjFISko1dWM0eTQ3bFNUMWhKa0NWZzY0bGlGWl94TF9IQWVveE94ekx3VDhjSzBZSzlMWlZzWnQ4U1lVNXlVaEs4M1gzZXFTM19jNmVHTEdGVWYzUjRhc3J6aHltLXU3bEpXRGZrNHhFcC1wZHlaellmNVRTN2NiQnp4bmhjcU5DMW1zdE4xc1E2VWRMMnM0Mkl5Ull6Wk40c19LMTgzbC1iQm1xOWF1MmdtakUxN0F5UHBfSWFGdFJRLXJ5NUx4UFZTM2x6TGhXbDNhWWNQLUx4dHREZFhDVU9KdnZ2WmJicjBLeWZ5UnBOWDBXN0JXZHlCcg?oc=5"
-  },
-  {
-   "id": "n12",
-   "date": "2026-12-22",
-   "topic": "美債殖利率",
-   "title": "〈貴金屬盤後〉美債殖利率突破5% 金價觸近三周低點",
-   "source_name": "TradingView",
-   "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5iSFNqSXlkNTZVb25ISE92R1MzZjVyN1E5TlU0QVE2LUZ0RkgwajdYdzhwVUI2cEV0SmNzQURKVzJ0cnVJWHdSaW04T0JfcHVudk84YXZvY3dnMXRnSWlLRFc4Slo?oc=5"
   }
  ]
 }
