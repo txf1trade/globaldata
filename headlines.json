@@ -1,12 +1,12 @@
 {
  "rows": [
   {
-   "id": "n4",
-   "date": "2026-12-24",
-   "topic": "全球股市",
-   "title": "比特幣首見連兩年下跌 「四年週期」面臨考驗",
-   "source_name": "台視全球資訊網",
-   "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOOFJrV3c5Vi1xNVEwbm81eTZfNXRFdjB1UG1ucTFjcHc1QklsZUVCRTFsTTRXNFdhZHhXcTVfdkpmSUdsV3VYUWxKbTR3WkxxZ1Z6MFZFWUhYTVE2RHpZOHJVSGZJdzFwbE56X3VxbjBRUnE5anhCRDVSQ2RKSzZJR0NqYkYzMFc0ekJ2Slp1a3E2QQ?oc=5"
+   "id": "n6",
+   "date": "2026-12-25",
+   "topic": "聯準會",
+   "title": "聯準會升息、美債還能買嗎？ 國銀：可分批鎖利",
+   "source_name": "經濟日報",
+   "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5uY3FhU3ZuaGlWWXdDSmZIc0t2UWVoMUVsRlNncm5JQkk3QUQ4V2toWlktMzRPQkFDcEh4X1c3SWp0ZnVBRG1QbHhtelBVMEhuM19iZkp1NkN1UdIBX0FVX3lxTE94UFBZcnRvZmdDdk9kU3JqUGwwZ0tOZ3ZySEVRV3BzbUJrb1QwcVVHTHpCUDlFaUZrdzJxTG9ZeFBvYllxb1kyRUJ2LUQyZDdiOHpqWER6REdJQzA5V21F?oc=5"
   },
   {
    "id": "n7",
@@ -17,7 +17,15 @@
    "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE55SThUS250bG9tTzdXY25ud1U1ajZWdF9mdlZpQ2VHREJUUGZPNWF0aEtTUWs5bEVkS2FzN1N5amtXdndBNkVJQWRjUk1FZGs?oc=5"
   },
   {
-   "id": "n14",
+   "id": "n8",
+   "date": "2026-12-24",
+   "topic": "聯準會",
+   "title": "川普砲轟聯準會「荒謬升息」 核心通膨反彈、1月升息機率飆破8成",
+   "source_name": "BigGo 財經",
+   "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9PcUJMdDlyWDJaTl95VkJJcG1EbElqdUVPNHhnVlc4cmN2N2lkdEJqaG1lZFpDN0lxdjZUT0RzWFFHR2d4aDNlQVE2R0h5cVd4ajhiUUxMT3VCSnNhQlM3RnA1MkVtQmVzT0FRallLZzJKazJxYlhzUE53?oc=5"
+  },
+  {
+   "id": "n11",
    "date": "2026-12-24",
    "topic": "AI",
    "title": "輝達訂單遭取消引發二手拋售潮 數十億美元AI晶片抵押債券面臨風險",
@@ -25,12 +33,20 @@
    "source_url": "https://news.google.com/rss/articles/CBMiuwNBVV95cUxOcVpRZExCNXhDcnpzRzJGNnZQY19kM2pzRnlkdFJiZ0wwUTJWSV9YR2NJU0oxbEtwUnp6WEIySThqc2Jzd3VDQ3RHWVlmZVlvQTdYWFNSRkxIZUtrM2pNWDI1ZU5vMXQzcnRlOWxJdF9WUUs2VTBLbTlzcU5aZGJTOG4tcGdzZVJwX2p0OWJleGpTbjhSWjJvWU5zUlBOdWNYbFJDeGoxa1dxejJMOS1SX1VTLUxCNXEtLXhWa3BmQWlQMmtId0tPVHpkdjZtTUpsNTJxVHZNNnJnWVZrNk94Q0ZNMThEcHhrMk9feUxaS2xiWVBDMmR3RFlIUkNNMTY3Y0kxWlVwX0tjVmNybVBUbkxldzUzSW0wb0pOM0ZWNjdmNXg2ZHI2Q2FJS0F2dWdOb0hNRlVBVW1jU3R6WllUZmZ3bnNqNzBQZDBDaGN1QXpLSXI5SXBjUzZHaXl1eGpNV1czb3k1OHVHX1phR1dMYnBGVjB5ZXVhQWxaR09DeUVVNldMTTJMMFZYNFg0WndNUXZkQnlPcVdlSmc1VWxmV1ZYUU10UDVwWVRsYTFURGhUR2U4MDFfeXY1Zw?oc=5"
   },
   {
-   "id": "n16",
+   "id": "n14",
    "date": "2026-12-24",
-   "topic": "AI",
-   "title": "AI搶飯碗恐懼持續蔓延　美房地產業者股票遭拋售",
+   "topic": "台股",
+   "title": "三大法人買賣超 – 外資買超(2891)中信金、(2330)台積電，投信買超(6669)緯穎、(2382)廣達，法人合計買超246.59億元",
+   "source_name": "永豐金證券",
+   "source_url": "https://news.google.com/rss/articles/CBMi0wRBVV95cUxNazFKSGRJVEF5d2FlZ00wVHZNNVlmeFhiaWg5S0lxSmo3aXlURFVTRlJKUGpGREdHZGc3dWJYQU55dTNnTmhtN3FiNWVSZmt5NnZSRFREWjBWX0pySEFtX3lLNUFTUXNrV1RlVHQ5WGpIRkwyQjZaTjJaSXdKdzhjNmN5ZEZjRm1DeTRpT2lxUDViZU56YzB5SVZZRjVOeDlvNXRJb3U3bURleWFlUU55U3l2LXJ5d3Y2UDN2VUh2ZWdmdTJ0dGFoZ1o1czh4VTBBZmUxMnB4RkVxc3lmeVR3bEtHNVRLbmtBc2VWT2I5MW93eHZoZHhjSE1VRDRfUHpUVVhNNWRfYzNsZUtKZV9vV25zZUhTRHhQek44bUV6aEFqNi02cUdtb3Q3MHpRX09ILUMyS3o1RVhhVWRqWmFKd2xleXYxUXMwWWtPSEhNcmF4RXFzTkphWUFoTDRZTlBUeHFZUjVEUXhpQkdmU2lKWi1wbDRha0pObE1zOHF4NWp6R1pURUJvRFVsdUw3MF96dTEzeTlKSTdIazQwWWJnOGZLYjJpSGRlZktCa2RvTGVBdUswcnhtTnozNEwyNGQwYTk4WnIxWDJLcjRzaExZVWRENTdzaGJIVVpMNlBVNHNDNm4zUmphU0F5bnlGMVZzR25kNXZDakJUNGZGVXUtM0lRcGk1WTZ4blh1Vzl4bWxiWlJ4TlVzYUU5d3hITEZSTGlWM2FuSXBhdkR0LXA2dFdubWZST1UwT290OGJ0Q18yMk15NnQ1QV8zN29EZFV3VHhB?oc=5"
+  },
+  {
+   "id": "n15",
+   "date": "2026-12-24",
+   "topic": "台股",
+   "title": "外資、投信同步轉賣！三大法人賣超191億元 台股回落853點失守3.9萬關",
    "source_name": "經濟日報",
-   "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAydk1ZNEtPdFBGV0RLR0tsZWdOT2QwbUhmMGdZNDZpUThYcldsNk56cU0xOEFxNlUzMGcyaVRYaXJHUWM1SVE1S0IwYkFTMF9aMm5SVEJCZjhkakhyYnlpbmZZS0tBZmozZVZzQ3JmSk9BeWY2aWVsRUc4a9IBYkFVX3lxTE40ek5JekY5UGFSVnVuc1EyQmpyOU5JOUtJSmNqUXAySWppaWh4SG1CWHJxbVVRRkprNGFfNFdMZWJ4WnBkYWNHaUxJMjJQM19JeFB0NUtxTUtzZ1h0dFRTVGZn?oc=5"
+   "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0wM0NZYVdHbDRITUVFNUZBaVBodEpOTEl6SnV5eXd6RnplUGxlcVRDTUszckZDOVNEaVZhVUpDQW1WcWI4RFhCWk82RTJwcVdfM3NPRE5pTm1Vd9IBX0FVX3lxTE5MNC1ZUmVsSHF5bEVEeFI0T1ZsYUYwd3NFUXowMEtjQ2FaOUZ2WU1ySk96eHVoUm1uYWt2X1BLRHMtb0ZjTkduVGdaUGlNSll5N1psUm1kRVlCUU45TW9j?oc=5"
   },
   {
    "id": "n5",
@@ -41,23 +57,7 @@
    "source_url": "https://news.google.com/rss/articles/CBMimANBVV95cUxPZTl1c2M1UWRPMU1HNzItbXotX090SzJnMG10aFBSY0xwY3pGMDNWMXJIeUVVSjhfZk1FdzFETzdkMDlUWVYzMVFKX28ycF9oQ2FjTFV3c1FpOWhVVEFOWFNjNnJNWXZHdVB3V3RZS2gzYlNpT0cya0ljVk1vSEp0RUlwS2NTbGNadVJlbWxRU25RYVEwdjBLRmF6NkNjUVkwM3pOSlpOTzhfaWlLWktib2JuaFh1UXd4Y3BQSkpRc1JkRzhoS01pRXBNMG1lTENRemxDOHd5dzhTMVI0ZFBfMmxhRHM5WXZoaWNTbGphVVlYc3k5b1RhdW10d01icmNqR0FfOVpwaEFBMk80Q3RqM1pIT0VJa2p5RlQwTXk0SnY2alhsZUtXSS1ETGFiN3pPVkIzeHFYY0hrQmZnTW5ObTUzcnF6SHc3ZVAxQV9UR2tyNnJJUjU2R3FxZ0pFMWpCV3lBZ3d4U1ZZSHBTSkQ2eVpqdWxNc2RSakUwMGU1a0l3UGpqcHJnSVM3V19rX3lLeE9NY3J3Umc?oc=5"
   },
   {
-   "id": "n6",
-   "date": "2026-12-23",
-   "topic": "聯準會",
-   "title": "美11月核心 PCE 年升3.4%超預期 聯準會明年升息壓力加劇",
-   "source_name": "經濟日報",
-   "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9wREl3MEt1dXYwYTJOMEFZeUdpZnI0cDAyd2I4dXY1d2x3WTRfelFwWW83UlROVllTdERNMExKZVZXbnd0UEswUFNxVUJXNi0wMjU1MUdwOUVvZ9IBX0FVX3lxTE5SNk01T25DNjFTbUIyNnlVMTdrMXdqS2p5c2JIemZPMjFqWUUwZ2lJT2dZTGZYZEJrMGh2QzZtLVhpeWhsZ0FraWRVWUE1MzlCRzJXUmJRYnVORk5fWUJj?oc=5"
-  },
-  {
-   "id": "n8",
-   "date": "2026-12-23",
-   "topic": "聯準會",
-   "title": "美11月核心PCE創3年新高 加劇聯準會明年升息壓力",
-   "source_name": "自由財經",
-   "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5MY1hGY1RzX2pPbmQ0VHZUNTEyWEZ5aGJNRmQ0TUZITUpjMmhfc3lrUDBmX1RkdHVZdlMydnhaZmtod2EwV3Vpa0Mzdy1JWlZJc19wSk5LM3hYQ0ZCeF9N0gFkQVVfeXFMTXJLTVA3SkZwb1IwRnhrNXlVUEhDSmRtZ1d6bjE5UU1rZ3VOUEl3WWI1UUt2b3p2Qkt2MS1tdXFROEx6RWh0Ql85SjZBbDN1MFhVUnJIci04WS1BT3VWTDI5cTNnXw?oc=5"
-  },
-  {
-   "id": "n13",
+   "id": "n9",
    "date": "2026-12-23",
    "topic": "AI",
    "title": "台股開盤／台積電跌20元！台股跌近400點 AI股熄火「4族群」逆勢突圍",
@@ -65,7 +65,7 @@
    "source_url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5pX3Rxc3V2dkpMNXdwWnhZM0RYaEllQ1FnS0paWG9mVlNaTng5bno3cTVjVGx2R3lmdDh1cEYyTXU5YzRtSkVZT24tYw?oc=5"
   },
   {
-   "id": "n15",
+   "id": "n10",
    "date": "2026-12-23",
    "topic": "AI",
    "title": "內資拋售台股「兩天跌掉2,200點」！市場風向變了？分析師：守住這關仍有望攻4萬點- 證券",
@@ -73,7 +73,15 @@
    "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5FMnU0ZXQ1WXZJUlhaNkFNMlJVaGptaEZTUmVORFp4Nk9tYzFRVk1NNFZoMnBrQlN3aWpaZDlOVFQ1VTNxQjQ1UGpxN0owaGg2M2dxN2xmLTBBUEI0Y0U4?oc=5"
   },
   {
-   "id": "n19",
+   "id": "n12",
+   "date": "2026-12-23",
+   "topic": "AI",
+   "title": "【即時新聞】Continental Resources(CLR)砸64億美元重返委內瑞拉，開發300億桶重油區塊",
+   "source_name": "CMoney投資網誌",
+   "source_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQVF9zTEhlWUl0NHBMTFpKOERQQ3ItN0V6R0l4YUltX09hUVJrZWhvUnh5OXA4alE1Zkt6RkdtYjJoM0hNUUN5eXA1Q2ZST2RtRS04UW9LRmRheUZpa0syb0N4a3F4blJyT29jc2hlRHF1SmJDWHROeGpDT3lOSTBhOEVFenNMcTJrbHNsc2xFUFQ?oc=5"
+  },
+  {
+   "id": "n16",
    "date": "2026-12-23",
    "topic": "台股",
    "title": "台股暴跌1396點！聯電只排第2外資賣超第1是「它」4天狠砍9.89萬張",
@@ -81,20 +89,12 @@
    "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9WM1lGRTJYMkNBWGRiTnVCQ0E3bFZ2cGt2ZlVtQmR1Q1BFeWJFbTBHWnczdmNZWkw5aGg4ZDdWNFd0Ql9oQy1UeUFXVnRjOG1vTXM4YXM4d1pJY0FhNlBB0gFkQVVfeXFMTlhkU19odjVwX0NXNFVnQ3NPcnpLQzFOQ0hDUUR2MVpOdHI2R1BZd1FJdHRuTFB3SGlRdl9LUHVGQnkwVXY2bnJINGRhbGVFQTdlOEtWd1NLd1VaZEpUSXZRNFgtWQ?oc=5"
   },
   {
-   "id": "n20",
-   "date": "2026-12-23",
-   "topic": "台股",
-   "title": "外資、投信同步轉賣！三大法人賣超191億元 台股回落853點失守3.9萬關",
-   "source_name": "經濟日報",
-   "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0wM0NZYVdHbDRITUVFNUZBaVBodEpOTEl6SnV5eXd6RnplUGxlcVRDTUszckZDOVNEaVZhVUpDQW1WcWI4RFhCWk82RTJwcVdfM3NPRE5pTm1Vd9IBX0FVX3lxTE5MNC1ZUmVsSHF5bEVEeFI0T1ZsYUYwd3NFUXowMEtjQ2FaOUZ2WU1ySk96eHVoUm1uYWt2X1BLRHMtb0ZjTkduVGdaUGlNSll5N1psUm1kRVlCUU45TW9j?oc=5"
-  },
-  {
-   "id": "n9",
+   "id": "n4",
    "date": "2026-12-22",
-   "topic": "美債殖利率",
-   "title": "《美債》科技股強彈 10年債殖利率重返5% - 頭條新聞 - 新聞",
-   "source_name": "MoneyDJ理財網",
-   "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNWHkwbk1QZ1ZYbzV4Tjk1bjZmWFRBUHBwcENoX2dNWnRBbTFLUDdWbUh6YlNSQm9xVjMwclJvNTFWY3VEU2ROSHdHbV9XZmVEakl2SUs0M2tISFhsSDhVcWFzX3BhcS1vbm9uSGFfQzRQRURxaUVQR3VOT3p0SU9vN2hqWEtaOTlVV3RDYy1jd0NBQQ?oc=5"
+   "topic": "全球股市",
+   "title": "Fed 明年可能升息 可望帶來更佳票息收益 美債券商品布局時點到",
+   "source_name": "經濟日報",
+   "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE53b3N5aU1UZm5nYW5IUVhOZ1RlbVpGUnBjWWxhN245SkVDVFljcUx5aUdGYWJDVWhRYUd5a2h5YVRSRUxZTG9faE5ZUFA1TGdTRUE4RzhLTVRjd9IBX0FVX3lxTFBpSEI5Z3ZvRVVOYlh3bmQwcWl4Z01qUVJPOVAyYTdlcTIxcTBxM3Zyb3ZDWXFDanRFa3o4bmc1M1poRGxKUWdCTXVNVGlWbEt6bkJYdm9WSVAxdWRGSkhZ?oc=5"
   }
  ]
 }
