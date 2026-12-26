@@ -1,14 +1,6 @@
 {
  "rows": [
   {
-   "id": "n6",
-   "date": "2026-12-25",
-   "topic": "聯準會",
-   "title": "聯準會升息、美債還能買嗎？ 國銀：可分批鎖利",
-   "source_name": "經濟日報",
-   "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5uY3FhU3ZuaGlWWXdDSmZIc0t2UWVoMUVsRlNncm5JQkk3QUQ4V2toWlktMzRPQkFDcEh4X1c3SWp0ZnVBRG1QbHhtelBVMEhuM19iZkp1NkN1UdIBX0FVX3lxTE94UFBZcnRvZmdDdk9kU3JqUGwwZ0tOZ3ZySEVRV3BzbUJrb1QwcVVHTHpCUDlFaUZrdzJxTG9ZeFBvYllxb1kyRUJ2LUQyZDdiOHpqWER6REdJQzA5V21F?oc=5"
-  },
-  {
    "id": "n4",
    "date": "2026-12-24",
    "topic": "全球股市",
@@ -25,15 +17,7 @@
    "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE55SThUS250bG9tTzdXY25ud1U1ajZWdF9mdlZpQ2VHREJUUGZPNWF0aEtTUWs5bEVkS2FzN1N5amtXdndBNkVJQWRjUk1FZGs?oc=5"
   },
   {
-   "id": "n8",
-   "date": "2026-12-24",
-   "topic": "聯準會",
-   "title": "川普砲轟聯準會「荒謬升息」 核心通膨反彈、1月升息機率飆破8成",
-   "source_name": "BigGo 財經",
-   "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9PcUJMdDlyWDJaTl95VkJJcG1EbElqdUVPNHhnVlc4cmN2N2lkdEJqaG1lZFpDN0lxdjZUT0RzWFFHR2d4aDNlQVE2R0h5cVd4ajhiUUxMT3VCSnNhQlM3RnA1MkVtQmVzT0FRallLZzJKazJxYlhzUE53?oc=5"
-  },
-  {
-   "id": "n13",
+   "id": "n15",
    "date": "2026-12-24",
    "topic": "AI",
    "title": "輝達訂單遭取消引發二手拋售潮 數十億美元AI晶片抵押債券面臨風險",
@@ -73,7 +57,23 @@
    "source_url": "https://news.google.com/rss/articles/CBMimANBVV95cUxPZTl1c2M1UWRPMU1HNzItbXotX090SzJnMG10aFBSY0xwY3pGMDNWMXJIeUVVSjhfZk1FdzFETzdkMDlUWVYzMVFKX28ycF9oQ2FjTFV3c1FpOWhVVEFOWFNjNnJNWXZHdVB3V3RZS2gzYlNpT0cya0ljVk1vSEp0RUlwS2NTbGNadVJlbWxRU25RYVEwdjBLRmF6NkNjUVkwM3pOSlpOTzhfaWlLWktib2JuaFh1UXd4Y3BQSkpRc1JkRzhoS01pRXBNMG1lTENRemxDOHd5dzhTMVI0ZFBfMmxhRHM5WXZoaWNTbGphVVlYc3k5b1RhdW10d01icmNqR0FfOVpwaEFBMk80Q3RqM1pIT0VJa2p5RlQwTXk0SnY2alhsZUtXSS1ETGFiN3pPVkIzeHFYY0hrQmZnTW5ObTUzcnF6SHc3ZVAxQV9UR2tyNnJJUjU2R3FxZ0pFMWpCV3lBZ3d4U1ZZSHBTSkQ2eVpqdWxNc2RSakUwMGU1a0l3UGpqcHJnSVM3V19rX3lLeE9NY3J3Umc?oc=5"
   },
   {
-   "id": "n14",
+   "id": "n6",
+   "date": "2026-12-23",
+   "topic": "聯準會",
+   "title": "美11月核心 PCE 年升3.4%超預期 聯準會明年升息壓力加劇",
+   "source_name": "經濟日報",
+   "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9wREl3MEt1dXYwYTJOMEFZeUdpZnI0cDAyd2I4dXY1d2x3WTRfelFwWW83UlROVllTdERNMExKZVZXbnd0UEswUFNxVUJXNi0wMjU1MUdwOUVvZ9IBX0FVX3lxTE5SNk01T25DNjFTbUIyNnlVMTdrMXdqS2p5c2JIemZPMjFqWUUwZ2lJT2dZTGZYZEJrMGh2QzZtLVhpeWhsZ0FraWRVWUE1MzlCRzJXUmJRYnVORk5fWUJj?oc=5"
+  },
+  {
+   "id": "n8",
+   "date": "2026-12-23",
+   "topic": "聯準會",
+   "title": "美國11月PCE年增率3.8%高於預期為聯準會添升息壓力| 國際",
+   "source_name": "中央社 CNA",
+   "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE01R3pQcGJRVzJKZ2tTX0JVRUNhX3ZCR3ZIZlhXTXFFamtRaTRyTzRfSnpEeUlyT2hCbkRqdm5FUVJNQmhzaTV2eDRKQUlHenY3NFRndGxYeTZfbHNJNkow?oc=5"
+  },
+  {
+   "id": "n13",
    "date": "2026-12-23",
    "topic": "AI",
    "title": "台股開盤／台積電跌20元！台股跌近400點 AI股熄火「4族群」逆勢突圍",
@@ -81,7 +81,7 @@
    "source_url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5pX3Rxc3V2dkpMNXdwWnhZM0RYaEllQ1FnS0paWG9mVlNaTng5bno3cTVjVGx2R3lmdDh1cEYyTXU5YzRtSkVZT24tYw?oc=5"
   },
   {
-   "id": "n15",
+   "id": "n14",
    "date": "2026-12-23",
    "topic": "AI",
    "title": "內資拋售台股「兩天跌掉2,200點」！市場風向變了？分析師：守住這關仍有望攻4萬點- 證券",
