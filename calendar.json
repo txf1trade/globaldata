@@ -1,26 +1,6 @@
 {
  "rows": [
   {
-   "id": "boe_dec",
-   "date": "2026-12-17",
-   "tw_time": "20:00",
-   "region": "英國",
-   "event": "英國央行利率決議",
-   "why": "主要央行同步緊縮與否，影響全球債市",
-   "source_url": "https://www.financecalendar.com/events/month/2026-12/",
-   "guide": "升息或偏鷹＝全球利率維持高檔；降息或轉鴿＝英鎊走弱"
-  },
-  {
-   "id": "ecb_dec",
-   "date": "2026-12-17",
-   "tw_time": "21:15",
-   "region": "歐元區",
-   "event": "歐洲央行利率決議",
-   "why": "歐洲利率方向影響美元與全球債市資金流向",
-   "source_url": "https://www.financecalendar.com/event/ecb-rate-decision-december-2026/",
-   "guide": "升息或偏鷹＝全球利率維持高檔；降息或轉鴿＝美元相對走強"
-  },
-  {
    "id": "auto_earn_MU_2026-12-17",
    "date": "2026-12-18",
    "tw_time": "05:00（美股盤後）",
@@ -486,6 +466,15 @@
   {
    "id": "auto_hol_XTAI_2027-02-08",
    "date": "2027-02-08",
+   "tw_time": "全日",
+   "region": "台灣",
+   "event": "台股休市",
+   "why": "台股與台指期休市，留意休市期間國際市場變化，復市開盤可能跳空",
+   "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+  },
+  {
+   "id": "auto_hol_XTAI_2027-02-09",
+   "date": "2027-02-09",
    "tw_time": "全日",
    "region": "台灣",
    "event": "台股休市",
