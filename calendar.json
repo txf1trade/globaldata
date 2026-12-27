@@ -1,56 +1,6 @@
 {
  "rows": [
   {
-   "id": "auto_earn_MU_2026-12-17",
-   "date": "2026-12-18",
-   "tw_time": "05:00（美股盤後）",
-   "region": "美國",
-   "kind": "earnings",
-   "symbol": "MU",
-   "us_date": "2026-12-17",
-   "us_hour": 16,
-   "event": "美光（MU）財報",
-   "why": "記憶體景氣的領先指標，影響南亞科、華邦電等記憶體族群",
-   "guide": "看三件事：EPS與營收是否高於預估、下季財測（營收指引）是否上調、AI資本支出計畫。財測低於預期常比當季數字更傷股價；公布後的實際數字與隔日股價反應，見「過去一週」",
-   "importance": "high",
-   "source_url": "https://finance.yahoo.com/quote/MU/",
-   "forecast": "EPS 38.44 美元",
-   "prev": "上季EPS 33.42 美元",
-   "actual": "EPS 39.93 美元",
-   "result": "優於預期 +3.9%；隔日股價 -6.2%"
-  },
-  {
-   "id": "auto_ftserebal_202612",
-   "date": "2026-12-18",
-   "tw_time": "13:25–13:30（收盤集合競價）",
-   "region": "台灣",
-   "kind": "rebalance",
-   "importance": "high",
-   "event": "富時指數季度調整生效",
-   "why": "臺灣50（0050、006208）、中型100、高股息（0056）與富時全球指數同步在今天收盤換股，被動資金集中在最後一盤成交，常見尾盤爆量與權值股劇烈波動；名單約兩週前由證交所／富時公布；通常和美股四巫日同一天",
-   "guide": "看被納入、刪除的個股：納入股常在生效日前先漲、當天尾盤爆量；刪除股尾盤賣壓重。大盤尾盤的漲跌多半是資金調整，不一定代表趨勢",
-   "source_url": "https://www.taiwanindex.com.tw/"
-  },
-  {
-   "id": "auto_quad_202612",
-   "date": "2026-12-18",
-   "tw_time": "22:30起",
-   "region": "美國",
-   "event": "美股四巫日",
-   "why": "股指期貨、選擇權、個股期權同步到期，台道瓊／台那斯達克同日結算；收盤前一小時（台北隔天凌晨）波動最大",
-   "source_url": "https://www.cmegroup.com/trading/equity-index/"
-  },
-  {
-   "id": "boj",
-   "date": "2026-12-18",
-   "tw_time": "中午前後",
-   "region": "日本",
-   "event": "日銀利率決議",
-   "why": "12/17–18會議；日本升息可能引發日圓套利交易平倉，衝擊全球流動性",
-   "source_url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
-   "guide": "升息＝日圓走強，可能引發日圓套利交易平倉、全球股市賣壓；按兵不動＝日圓偏弱、壓力暫緩"
-  },
-  {
    "id": "auto_cmd_wti_ltd_2026-12-21",
    "date": "2026-12-21",
    "tw_time": "約隔日03:30",
@@ -475,6 +425,41 @@
   {
    "id": "auto_hol_XTAI_2027-02-09",
    "date": "2027-02-09",
+   "tw_time": "全日",
+   "region": "台灣",
+   "event": "台股休市",
+   "why": "台股與台指期休市，留意休市期間國際市場變化，復市開盤可能跳空",
+   "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+  },
+  {
+   "id": "auto_twrev_2330_202701",
+   "date": "2027-02-10",
+   "tw_time": "10日前（多在下午）",
+   "region": "台灣",
+   "kind": "earnings",
+   "symbol": "2330",
+   "event": "台積電1月營收",
+   "why": "台積電每月10日前公布上月營收，年增率與月增率是AI需求與股價的即時指標",
+   "guide": "看年增率是否維持高成長、月增是否轉正，並和公司上次法說會給的季營收指引比較（達成率）",
+   "importance": "critical",
+   "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs"
+  },
+  {
+   "id": "auto_twrev_2454_202701",
+   "date": "2027-02-10",
+   "tw_time": "10日前（多在下午）",
+   "region": "台灣",
+   "kind": "earnings",
+   "symbol": "2454",
+   "event": "聯發科1月營收",
+   "why": "聯發科每月10日前公布上月營收，年增率與月增率是AI需求與股價的即時指標",
+   "guide": "看年增率是否維持高成長、月增是否轉正，並和公司上次法說會給的季營收指引比較（達成率）",
+   "importance": "high",
+   "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs"
+  },
+  {
+   "id": "auto_hol_XTAI_2027-02-10",
+   "date": "2027-02-10",
    "tw_time": "全日",
    "region": "台灣",
    "event": "台股休市",
