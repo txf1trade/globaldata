@@ -1,28 +1,12 @@
 {
  "rows": [
   {
-   "id": "n4",
-   "date": "2026-12-27",
-   "topic": "全球股市",
-   "title": "00406A 主動中信台灣收益- 迎接2027年，需庸人自擾？！字有點多，不喜勿進。 - 股市爆料同學會",
-   "source_name": "CMoney",
-   "source_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBUNWJGaUFrYkFLWkpkLTd5MTFMdHlrZ3BDQjhQOXdpNGpKVEs0T0xMUjJ3MDRtRVBDWVh2TWpuTXR0R21FX1psT0FXSFhrR2pKV2tLTEdwd24?oc=5"
-  },
-  {
    "id": "n14",
    "date": "2026-12-27",
    "topic": "AI",
    "title": "AI搶飯碗恐懼持續蔓延　美房地產業者股票遭拋售",
    "source_name": "經濟日報",
    "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAydk1ZNEtPdFBGV0RLR0tsZWdOT2QwbUhmMGdZNDZpUThYcldsNk56cU0xOEFxNlUzMGcyaVRYaXJHUWM1SVE1S0IwYkFTMF9aMm5SVEJCZjhkakhyYnlpbmZZS0tBZmozZVZzQ3JmSk9BeWY2aWVsRUc4a9IBYkFVX3lxTE40ek5JekY5UGFSVnVuc1EyQmpyOU5JOUtJSmNqUXAySWppaWh4SG1CWHJxbVVRRkprNGFfNFdMZWJ4WnBkYWNHaUxJMjJQM19JeFB0NUtxTUtzZ1h0dFRTVGZn?oc=5"
-  },
-  {
-   "id": "n17",
-   "date": "2026-12-27",
-   "topic": "台股",
-   "title": "三大法人買賣超 – 外資買超(2891)中信金、(2330)台積電，投信買超(6669)緯穎、(2382)廣達，法人合計買超246.59億元",
-   "source_name": "永豐金證券",
-   "source_url": "https://news.google.com/rss/articles/CBMi0wRBVV95cUxNazFKSGRJVEF5d2FlZ00wVHZNNVlmeFhiaWg5S0lxSmo3aXlURFVTRlJKUGpGREdHZGc3dWJYQU55dTNnTmhtN3FiNWVSZmt5NnZSRFREWjBWX0pySEFtX3lLNUFTUXNrV1RlVHQ5WGpIRkwyQjZaTjJaSXdKdzhjNmN5ZEZjRm1DeTRpT2lxUDViZU56YzB5SVZZRjVOeDlvNXRJb3U3bURleWFlUU55U3l2LXJ5d3Y2UDN2VUh2ZWdmdTJ0dGFoZ1o1czh4VTBBZmUxMnB4RkVxc3lmeVR3bEtHNVRLbmtBc2VWT2I5MW93eHZoZHhjSE1VRDRfUHpUVVhNNWRfYzNsZUtKZV9vV25zZUhTRHhQek44bUV6aEFqNi02cUdtb3Q3MHpRX09ILUMyS3o1RVhhVWRqWmFKd2xleXYxUXMwWWtPSEhNcmF4RXFzTkphWUFoTDRZTlBUeHFZUjVEUXhpQkdmU2lKWi1wbDRha0pObE1zOHF4NWp6R1pURUJvRFVsdUw3MF96dTEzeTlKSTdIazQwWWJnOGZLYjJpSGRlZktCa2RvTGVBdUswcnhtTnozNEwyNGQwYTk4WnIxWDJLcjRzaExZVWRENTdzaGJIVVpMNlBVNHNDNm4zUmphU0F5bnlGMVZzR25kNXZDakJUNGZGVXUtM0lRcGk1WTZ4blh1Vzl4bWxiWlJ4TlVzYUU5d3hITEZSTGlWM2FuSXBhdkR0LXA2dFdubWZST1UwT290OGJ0Q18yMk15NnQ1QV8zN29EZFV3VHhB?oc=5"
   },
   {
    "id": "n7",
@@ -33,7 +17,23 @@
    "source_url": "https://news.google.com/rss/articles/CBMiiANBVV95cUxQOWpOOE1aNkp1UlFBQWNkdHdNUFRjemFrMmRlVkNJd2JnLVRoMDRyNWZJOEpBRTVscUtfUlhadUxtaTZNbjRINk1xT1B3R2l3Y2FIV01vUVVoMzNhVGQ4emdkVm9xaHFBd2REZzZqQlF3RW9Ubjl0XzA4LXRsMmtXdVhWcFBmdjA3NXBQR05lSEM5TkF4bjJXaXY2Vl9yWlZwMUcxOTlXdEJBVTNWT2xPc1JRdHFENWZKdmhEajF6REFSdFlJQ3BZeS1YOHktQjlpYTFBOThQNjdkSkl4Wlh0cUlrc2c5c1dDRHM1UV93TTJteDl1T3lDdGYzQ1d1aTUyNFE2a2RvOXdPNXhSelZ2eXNqbnFMUGdaX2tVenVTVGcyVmpmb01yTjU4Y1U0XzA2WVVwajVhS3dHZkhQVmg4VmhJNGFhTjVFaVBDNk5SLVBEVlhuN2Mzb0JfRnJvOVMwUlhJWmZpemVJRDk1Z0ZTLVRSMnY3ZlpzRUhsaTdlcjQ1Q0dkME9NVQ?oc=5"
   },
   {
-   "id": "n3",
+   "id": "n20",
+   "date": "2026-12-26",
+   "topic": "台股",
+   "title": "台股暴跌近1,400點！三大法人僅賣超32億元 外資逆勢買超逾百億元",
+   "source_name": "經濟日報",
+   "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1DU2RMS2ZKXzFoVkpWbkNqLWF5dFJJZ1VvR044czdhTmNNMG0wRUlOWEhsbkRqaUx0d041X1Q3Tm10TWo2NzQ3SlpWM1NoV05KajhFdTk1YmZXUdIBX0FVX3lxTE1BRnpnTnVKQ3JnYXE1WExfeFZyNE0zYndsUVZaV3dqakZWaWFfSXRYMnBFZEk1bG9QcW9BVzZsNVM3WDQ0bVg4STB5blB1b1QwM1NicW55QnN2LXY2c2hn?oc=5"
+  },
+  {
+   "id": "n5",
+   "date": "2026-12-25",
+   "topic": "聯準會",
+   "title": "聯準會升息、美債還能買嗎？ 國銀：可分批鎖利",
+   "source_name": "經濟日報",
+   "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5uY3FhU3ZuaGlWWXdDSmZIc0t2UWVoMUVsRlNncm5JQkk3QUQ4V2toWlktMzRPQkFDcEh4X1c3SWp0ZnVBRG1QbHhtelBVMEhuM19iZkp1NkN1UdIBX0FVX3lxTE94UFBZcnRvZmdDdk9kU3JqUGwwZ0tOZ3ZySEVRV3BzbUJrb1QwcVVHTHpCUDlFaUZrdzJxTG9ZeFBvYllxb1kyRUJ2LUQyZDdiOHpqWER6REdJQzA5V21F?oc=5"
+  },
+  {
+   "id": "n4",
    "date": "2026-12-24",
    "topic": "全球股市",
    "title": "比特幣首見連兩年下跌 「四年週期」面臨考驗",
@@ -65,12 +65,12 @@
    "source_url": "https://news.google.com/rss/articles/CBMiuwNBVV95cUxOcVpRZExCNXhDcnpzRzJGNnZQY19kM2pzRnlkdFJiZ0wwUTJWSV9YR2NJU0oxbEtwUnp6WEIySThqc2Jzd3VDQ3RHWVlmZVlvQTdYWFNSRkxIZUtrM2pNWDI1ZU5vMXQzcnRlOWxJdF9WUUs2VTBLbTlzcU5aZGJTOG4tcGdzZVJwX2p0OWJleGpTbjhSWjJvWU5zUlBOdWNYbFJDeGoxa1dxejJMOS1SX1VTLUxCNXEtLXhWa3BmQWlQMmtId0tPVHpkdjZtTUpsNTJxVHZNNnJnWVZrNk94Q0ZNMThEcHhrMk9feUxaS2xiWVBDMmR3RFlIUkNNMTY3Y0kxWlVwX0tjVmNybVBUbkxldzUzSW0wb0pOM0ZWNjdmNXg2ZHI2Q2FJS0F2dWdOb0hNRlVBVW1jU3R6WllUZmZ3bnNqNzBQZDBDaGN1QXpLSXI5SXBjUzZHaXl1eGpNV1czb3k1OHVHX1phR1dMYnBGVjB5ZXVhQWxaR09DeUVVNldMTTJMMFZYNFg0WndNUXZkQnlPcVdlSmc1VWxmV1ZYUU10UDVwWVRsYTFURGhUR2U4MDFfeXY1Zw?oc=5"
   },
   {
-   "id": "n5",
-   "date": "2026-12-23",
-   "topic": "聯準會",
-   "title": "美11月核心 PCE 年升3.4%超預期 聯準會明年升息壓力加劇",
-   "source_name": "經濟日報",
-   "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9wREl3MEt1dXYwYTJOMEFZeUdpZnI0cDAyd2I4dXY1d2x3WTRfelFwWW83UlROVllTdERNMExKZVZXbnd0UEswUFNxVUJXNi0wMjU1MUdwOUVvZ9IBX0FVX3lxTE5SNk01T25DNjFTbUIyNnlVMTdrMXdqS2p5c2JIemZPMjFqWUUwZ2lJT2dZTGZYZEJrMGh2QzZtLVhpeWhsZ0FraWRVWUE1MzlCRzJXUmJRYnVORk5fWUJj?oc=5"
+   "id": "n17",
+   "date": "2026-12-24",
+   "topic": "台股",
+   "title": "三大法人買賣超 – 外資買超(2891)中信金、(2330)台積電，投信買超(6669)緯穎、(2382)廣達，法人合計買超246.59億元",
+   "source_name": "永豐金證券",
+   "source_url": "https://news.google.com/rss/articles/CBMi0wRBVV95cUxNazFKSGRJVEF5d2FlZ00wVHZNNVlmeFhiaWg5S0lxSmo3aXlURFVTRlJKUGpGREdHZGc3dWJYQU55dTNnTmhtN3FiNWVSZmt5NnZSRFREWjBWX0pySEFtX3lLNUFTUXNrV1RlVHQ5WGpIRkwyQjZaTjJaSXdKdzhjNmN5ZEZjRm1DeTRpT2lxUDViZU56YzB5SVZZRjVOeDlvNXRJb3U3bURleWFlUU55U3l2LXJ5d3Y2UDN2VUh2ZWdmdTJ0dGFoZ1o1czh4VTBBZmUxMnB4RkVxc3lmeVR3bEtHNVRLbmtBc2VWT2I5MW93eHZoZHhjSE1VRDRfUHpUVVhNNWRfYzNsZUtKZV9vV25zZUhTRHhQek44bUV6aEFqNi02cUdtb3Q3MHpRX09ILUMyS3o1RVhhVWRqWmFKd2xleXYxUXMwWWtPSEhNcmF4RXFzTkphWUFoTDRZTlBUeHFZUjVEUXhpQkdmU2lKWi1wbDRha0pObE1zOHF4NWp6R1pURUJvRFVsdUw3MF96dTEzeTlKSTdIazQwWWJnOGZLYjJpSGRlZktCa2RvTGVBdUswcnhtTnozNEwyNGQwYTk4WnIxWDJLcjRzaExZVWRENTdzaGJIVVpMNlBVNHNDNm4zUmphU0F5bnlGMVZzR25kNXZDakJUNGZGVXUtM0lRcGk1WTZ4blh1Vzl4bWxiWlJ4TlVzYUU5d3hITEZSTGlWM2FuSXBhdkR0LXA2dFdubWZST1UwT290OGJ0Q18yMk15NnQ1QV8zN29EZFV3VHhB?oc=5"
   },
   {
    "id": "n8",
@@ -84,9 +84,9 @@
    "id": "n13",
    "date": "2026-12-23",
    "topic": "AI",
-   "title": "台股開盤／台積電跌20元！台股跌近400點 AI股熄火「4族群」逆勢突圍",
+   "title": "別在低點砍AI股票！1月3日成關鍵轉折點 專家曝川普還留了一手反殺",
    "source_name": "三立新聞",
-   "source_url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5pX3Rxc3V2dkpMNXdwWnhZM0RYaEllQ1FnS0paWG9mVlNaTng5bno3cTVjVGx2R3lmdDh1cEYyTXU5YzRtSkVZT24tYw?oc=5"
+   "source_url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5rTkVuRVVQSnh4OHJfU1RMYk9yYlJYU054UUo0Z2RVcFBXa09MVGRxQV9VMllrcWdKdjBFTi1sZ3AtWjdrcWhBZFV1TQ?oc=5"
   },
   {
    "id": "n16",
