@@ -467,6 +467,15 @@
    "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
   },
   {
+   "id": "auto_sq_202702",
+   "date": "2027-02-12",
+   "tw_time": "08:00（開盤）",
+   "region": "日本",
+   "event": "日經225 月結算（SQ）",
+   "why": "以開盤價結算，開盤前後常出現大額買賣單",
+   "source_url": "https://www.jpx.co.jp/english/derivatives/rules/last-trading-day/"
+  },
+  {
    "id": "auto_mscirebal_202702",
    "date": "2027-02-26",
    "tw_time": "13:25–13:30（收盤集合競價）",
