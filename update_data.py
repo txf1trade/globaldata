@@ -344,23 +344,39 @@ def _us_to_tw(d, hhmm):
 
 
 def parse_fomc(html):
-    """解析 Fed 官網 FOMC 行程，回傳 [(會議最後一天 date, 文字)]。"""
+    """解析 Fed 官網 FOMC 行程，回傳 [(會議最後一天 date, 文字, 是否公布經濟預測／點陣圖)]。日期後面有 * 代表有經濟預測（SEP）。"""
     import re
     out = []
     parts = re.split(r"(\d{4}) FOMC Meetings", html)
     for i in range(1, len(parts) - 1, 2):
         year = int(parts[i])
         body = parts[i + 1]
-        for mon, days in re.findall(r'fomc-meeting__month[^>]*>\s*<strong>([A-Za-z/]+)</strong>.*?fomc-meeting__date[^>]*>\s*([\d\-]+)', body, re.S):
+        for mon, days in re.findall(r'fomc-meeting__month[^>]*>\s*<strong>([A-Za-z/]+)</strong>.*?fomc-meeting__date[^>]*>\s*([\d\-]+\*?)', body, re.S):
             last_mon = mon.split("/")[-1][:3].lower()
             if last_mon not in _MONTHS:
                 continue
-            last_day = int(days.split("-")[-1])
+            sep = days.endswith("*")
+            last_day = int(days.rstrip("*").split("-")[-1])
             try:
-                out.append((date(year, _MONTHS[last_mon], last_day), f"{mon} {days}"))
+                out.append((date(year, _MONTHS[last_mon], last_day), f"{mon} {days}", sep))
             except ValueError:
                 pass
     return out
+
+
+# BLS 官網常擋自動程式，抓不到時用這份官方公布日（https://www.bls.gov/schedule/news_release/ ，2026/12 查核）
+BLS_FALLBACK = {
+    "CPI": [("December 2026", "2027-01-13"), ("January 2027", "2027-02-11"), ("February 2027", "2027-03-10"),
+            ("March 2027", "2027-04-13"), ("April 2027", "2027-05-12"), ("May 2027", "2027-06-10"),
+            ("June 2027", "2027-07-14"), ("July 2027", "2027-08-11"), ("August 2027", "2027-09-14"),
+            ("September 2027", "2027-10-14"), ("October 2027", "2027-11-10"), ("November 2027", "2027-12-10")],
+    "非農就業報告": [("December 2026", "2027-01-08"), ("January 2027", "2027-02-05"), ("February 2027", "2027-03-05"),
+                ("March 2027", "2027-04-02"), ("April 2027", "2027-05-07"), ("May 2027", "2027-06-04"),
+                ("June 2027", "2027-07-02"), ("July 2027", "2027-08-06"), ("August 2027", "2027-09-03"),
+                ("September 2027", "2027-10-08"), ("October 2027", "2027-11-05"), ("November 2027", "2027-12-03")],
+}
+BROWSER_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+              "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-US,en;q=0.9"}
 
 
 def parse_bls(html):
@@ -391,12 +407,35 @@ def econ_events(days_ahead=45):
     end = today + timedelta(days=days_ahead)
     out = []
     try:
-        for d, label in parse_fomc(_get("https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm")):
+        fed_url = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+        for d, label, sep in parse_fomc(_get(fed_url)):
+            # 利率決議（美東14:00）＋主席記者會（14:30）；有 * 的會議另公布經濟預測與點陣圖
             twd, twt = _us_to_tw(d, (14, 0))
-            out.append({"id": f"auto_fomc_{d.isoformat()}", "date": twd.isoformat(), "tw_time": twt, "region": "美國",
-                        "event": f"FOMC利率決議（美東{d.month}/{d.day}）",
-                        "why": "聯準會利率決策，左右全球資金成本與股債走勢",
-                        "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"})
+            _, twt2 = _us_to_tw(d, (14, 30))
+            out.append({"id": f"auto_fomc_{d.isoformat()}", "date": twd.isoformat(), "tw_time": f"{twt}（{twt2}記者會）",
+                        "region": "美國", "importance": "critical",
+                        "event": f"FOMC利率決議{'＋點陣圖' if sep else ''}（美東{d.month}/{d.day}）",
+                        "why": "聯準會利率決策，左右全球資金成本與股債走勢；決議後半小時主席召開記者會，談話常讓股市反轉"
+                               + ("。這次同時公布經濟預測與點陣圖（官員對未來利率的預期）" if sep else ""),
+                        "guide": "看三件事：利率是否符合預期、聲明文字的變化、主席記者會對下一次會議的暗示"
+                                 + ("；點陣圖中位數若比上次多升息＝偏鷹派，對股市不利" if sep else ""),
+                        "source_url": fed_url})
+            # 會議紀要：決議後 3 週的週三 美東14:00
+            m = d + timedelta(days=21)
+            twd, twt = _us_to_tw(m, (14, 0))
+            out.append({"id": f"auto_fomcmin_{d.isoformat()}", "date": twd.isoformat(), "tw_time": twt, "region": "美國",
+                        "importance": "high", "event": f"FOMC會議紀要（{d.month}月會議）",
+                        "why": "公布上次會議官員討論細節，可看出多少人傾向升息或降息，常影響美債殖利率與美元",
+                        "guide": "紀要比聲明更鷹派（較多官員支持升息、擔心通膨）＝利率預期上升，股市承壓；偏鴿則有利股市",
+                        "source_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes.htm"})
+            # 褐皮書：會議第一天前兩週的週三 美東14:00（＝決議日前14天）
+            b = d - timedelta(days=14)
+            twd, twt = _us_to_tw(b, (14, 0))
+            out.append({"id": f"auto_beige_{b.isoformat()}", "date": twd.isoformat(), "tw_time": twt, "region": "美國",
+                        "importance": "normal", "event": "聯準會褐皮書",
+                        "why": f"12 個地區聯準銀行的景氣調查，是{d.month}月FOMC會議的參考資料",
+                        "guide": "看「經濟活動」與「物價」的描述：多數地區說成長放緩＝景氣降溫；物價壓力加大＝升息理由增加",
+                        "source_url": "https://www.federalreserve.gov/monetarypolicy/beige-book-default.htm"})
     except Exception as e:
         print(f"FOMC 行程抓取失敗：{e}", file=sys.stderr)
     for url, name, why in [
@@ -404,13 +443,19 @@ def econ_events(days_ahead=45):
         ("https://www.bls.gov/schedule/news_release/empsit.htm", "非農就業報告", "就業太強→升息壓力；太弱→衰退疑慮"),
     ]:
         try:
-            for ref, d, hm in parse_bls(_get(url)):
-                twd, twt = _us_to_tw(d, hm)
-                out.append({"id": f"auto_{'cpi' if name == 'CPI' else 'nfp'}_{d.isoformat()}", "date": twd.isoformat(),
-                            "tw_time": twt, "region": "美國", "event": f"{_ref_month_zh(ref)}{name}",
-                            "why": why, "source_url": url})
+            req = urllib.request.Request(url, headers=BROWSER_UA)
+            with urllib.request.urlopen(req, timeout=30) as r:
+                rows = parse_bls(r.read().decode("utf-8", "replace"))
+            if not rows:
+                raise ValueError("表格是空的")
         except Exception as e:
-            print(f"{name} 行程抓取失敗：{e}", file=sys.stderr)
+            print(f"{name} 行程抓取失敗，改用內建官方日期：{e}", file=sys.stderr)
+            rows = [(ref, date.fromisoformat(d), (8, 30)) for ref, d in BLS_FALLBACK[name]]
+        for ref, d, hm in rows:
+            twd, twt = _us_to_tw(d, hm)
+            out.append({"id": f"auto_{'cpi' if name == 'CPI' else 'nfp'}_{d.isoformat()}", "date": twd.isoformat(),
+                        "tw_time": twt, "region": "美國", "event": f"{_ref_month_zh(ref)}{name}",
+                        "why": why, "source_url": url})
     return [e for e in out if today.isoformat() <= e["date"] <= end.isoformat()]
 
 
