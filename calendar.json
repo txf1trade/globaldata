@@ -68,6 +68,17 @@
    "source_url": "https://www.sgx.com/derivatives/products/ftse-taiwan-index-futures"
   },
   {
+   "id": "auto_fomcmin_2026-12-09",
+   "date": "2026-12-31",
+   "tw_time": "03:00",
+   "region": "美國",
+   "importance": "high",
+   "event": "FOMC會議紀要（12月會議）",
+   "why": "公布上次會議官員討論細節，可看出多少人傾向升息或降息，常影響美債殖利率與美元",
+   "guide": "紀要比聲明更鷹派（較多官員支持升息、擔心通膨）＝利率預期上升，股市承壓；偏鴿則有利股市",
+   "source_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes.htm"
+  },
+  {
    "id": "auto_cmd_brent_ltd_2026-12-31",
    "date": "2026-12-31",
    "tw_time": "約隔日03:30",
@@ -105,6 +116,17 @@
    "source_url": "https://www.jpx.co.jp/english/derivatives/rules/last-trading-day/"
   },
   {
+   "id": "auto_nfp_2027-01-08",
+   "date": "2027-01-08",
+   "tw_time": "21:30",
+   "region": "美國",
+   "event": "12月非農就業報告",
+   "why": "就業太強→升息壓力；太弱→衰退疑慮",
+   "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "guide": "新增就業高於預估且超過+10萬＝偏強，升息壓力加大；0～+5萬＝持平（目前就業損益平衡約+0.5萬人）；負值或失業率升破4.3%＝偏弱，衰退疑慮升高",
+   "prev": "11月-0.6萬（失業率4.0%）"
+  },
+  {
    "id": "auto_twrev_2330_202612",
    "date": "2027-01-10",
    "tw_time": "10日前（多在下午）",
@@ -131,6 +153,28 @@
    "importance": "high",
    "source_url": "https://mopsov.twse.com.tw/mops/web/t05st10_ifrs",
    "prev": "11月715億元（年增+52.5%）"
+  },
+  {
+   "id": "auto_cpi_2027-01-13",
+   "date": "2027-01-13",
+   "tw_time": "21:30",
+   "region": "美國",
+   "event": "12月CPI",
+   "why": "通膨是否降溫，決定後續利率方向",
+   "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "guide": "看核心CPI月增：0.2%以下＝降溫（利多股市）；0.3%＝偏熱；0.4%以上＝過熱，升息壓力加大。公布值高於預估通常不利股市",
+   "prev": "11月年增3.7%、月增-0.1%、核心月增0.2%"
+  },
+  {
+   "id": "auto_beige_2027-01-13",
+   "date": "2027-01-14",
+   "tw_time": "03:00",
+   "region": "美國",
+   "importance": "normal",
+   "event": "聯準會褐皮書",
+   "why": "12 個地區聯準銀行的景氣調查，是1月FOMC會議的參考資料",
+   "guide": "看「經濟活動」與「物價」的描述：多數地區說成長放緩＝景氣降溫；物價壓力加大＝升息理由增加",
+   "source_url": "https://www.federalreserve.gov/monetarypolicy/beige-book-default.htm"
   },
   {
    "id": "auto_twconf_2330_2027-01-14",
@@ -230,12 +274,13 @@
   {
    "id": "auto_fomc_2027-01-27",
    "date": "2027-01-28",
-   "tw_time": "03:00",
+   "tw_time": "03:00（03:30記者會）",
    "region": "美國",
+   "importance": "critical",
    "event": "FOMC利率決議（美東1/27）",
-   "why": "聯準會利率決策，左右全球資金成本與股債走勢",
-   "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-   "guide": "照預期升1碼＝影響有限；升2碼或暗示明年多次升息＝偏鷹，股市承壓；不升息或語氣轉鴿＝利多股市"
+   "why": "聯準會利率決策，左右全球資金成本與股債走勢；決議後半小時主席召開記者會，談話常讓股市反轉",
+   "guide": "看三件事：利率是否符合預期、聲明文字的變化、主席記者會對下一次會議的暗示",
+   "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
   },
   {
    "id": "auto_earn_MSFT_2027-01-27",
@@ -395,6 +440,17 @@
    "prev": "上季EPS 1.89 美元"
   },
   {
+   "id": "auto_nfp_2027-02-05",
+   "date": "2027-02-05",
+   "tw_time": "21:30",
+   "region": "美國",
+   "event": "1月非農就業報告",
+   "why": "就業太強→升息壓力；太弱→衰退疑慮",
+   "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+   "guide": "新增就業高於預估且超過+10萬＝偏強，升息壓力加大；0～+5萬＝持平（目前就業損益平衡約+0.5萬人）；負值或失業率升破4.3%＝偏弱，衰退疑慮升高",
+   "prev": "11月-0.6萬（失業率4.0%）"
+  },
+  {
    "id": "auto_hol_XTAI_2027-02-05",
    "date": "2027-02-05",
    "tw_time": "全日",
@@ -455,6 +511,17 @@
    "event": "台股休市",
    "why": "台股與台指期休市，留意休市期間國際市場變化，復市開盤可能跳空",
    "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+  },
+  {
+   "id": "auto_cpi_2027-02-11",
+   "date": "2027-02-11",
+   "tw_time": "21:30",
+   "region": "美國",
+   "event": "1月CPI",
+   "why": "通膨是否降溫，決定後續利率方向",
+   "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+   "guide": "看核心CPI月增：0.2%以下＝降溫（利多股市）；0.3%＝偏熱；0.4%以上＝過熱，升息壓力加大。公布值高於預估通常不利股市",
+   "prev": "11月年增3.7%、月增-0.1%、核心月增0.2%"
   },
   {
    "id": "auto_sq_202702",
