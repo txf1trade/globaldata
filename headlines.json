@@ -1,15 +1,15 @@
 {
  "rows": [
   {
-   "id": "n5",
+   "id": "n1",
    "date": "2026-12-31",
-   "topic": "聯準會",
-   "title": "升息1碼還不夠？Fed會議紀要曝兩官員曾考慮升2碼 四大重點一次看",
-   "source_name": "鉅亨網",
-   "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB5ckxLbC02Mm1tZmpGdmJRcURmWVcxSEF0eVpQSjYwTVZRaThiMVhaeEhzekV1djJLWFhKOXdwenpVcHBQQnpETDJIcmFIR3c?oc=5"
+   "topic": "全球股市",
+   "title": "2027 第一季展望 | 全球、歐美成熟市場股市",
+   "source_name": "鉅亨買基金",
+   "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQb0IxY2dvYzIzazFyYWF0R0o2NUs3WFR0bkpBdWtqNE5ENEJaTko5WVlOdTJCRXpNbGxMcEx4OEtpMlNfQWY2bm44SzdFb2NWUmowRFRhOEk2RDB4ZHQyQkc4TUpjX0VKYnFSX0dkeEJXM3FwaDc2Rnd4X2trMmpHV21keF9va1lyeWlsM2s0UWJnTE5veTRHSzF3?oc=5"
   },
   {
-   "id": "n6",
+   "id": "n5",
    "date": "2026-12-31",
    "topic": "聯準會",
    "title": "整理包／Fed 鷹氣逼人！會議紀錄揭六大訊息 明年升息不只2碼？",
@@ -17,47 +17,63 @@
    "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9MWXo0eEJsQTc5eFpCRnY0RHR4QURhMl9sN0lLS1kwRkVnUXdRU25nNFEyejdjSWdHYXYtVEdtaV9FY2UwVDlmNjNHWl83VWlwSXg1N2hwYmVlQdIBX0FVX3lxTE9PNXBKbEdWMjdlVE9xS1ppWkxMWU9qOTlpa3ZXWlZ5eXM5Q0hEWVRyZE5zdnZfRGxNeHZuZHFrUm5RM3F5OU5ucVlEY1FUM1pOMnd4V0kyQjJYWElTSlpn?oc=5"
   },
   {
-   "id": "n8",
+   "id": "n6",
    "date": "2026-12-31",
    "topic": "聯準會",
-   "title": "聯準會鷹聲再起！會議紀錄曝光 有人喊「1次升2碼」",
-   "source_name": "自由財經",
-   "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE11am5YS0tDdERSZi1qNnhUZVlBSnZDVmRQdTdEckJONWJnNU9OQUFreTFvTkhaY2FqTW52cU1SdFVneEFCWUdtak5uMW91VmJweUgwakVfZk9POERXTGtr0gFkQVVfeXFMT1NKZnc1WHpEUkR6TDJEUnFQaUJpVkMwRDA5QWxIRnRUU3ZjSFktQnhwVDZyZ2NuZ2lGcmw0dW14SkNIdkUxZm5YV2tGamd3X1J3M005bzNDN3ZWdVNWQXp2SVFfMQ?oc=5"
+   "title": "升息1碼還不夠？Fed會議紀要曝兩官員曾考慮升2碼 四大重點一次看",
+   "source_name": "鉅亨網",
+   "source_url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5vdklFVTdWdWw2X3I5d2NIMlJPT2d0VU1XZktzZEo4ZGJ3cnJqWlJyR0h6dnJYb0ItdUlKNGhRRTBBOWJZa2hkTlZKRQ?oc=5"
+  },
+  {
+   "id": "n7",
+   "date": "2026-12-31",
+   "topic": "聯準會",
+   "title": "聯準會官員憂通膨壓力持續2027年可能再升息兩次| 國際",
+   "source_name": "中央社 CNA",
+   "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9kR2N0WnE2WTNtd3g3UTlTa1JoOXZGaENQYUJUS3JZRnhpVVBBRnlLTHdHTzhzaVptOVI5MnlrZE1ENDlvc3llemxFY0RDWTdwVFVlNXhHUnR0U1ZCdjRZ?oc=5"
   },
   {
    "id": "n9",
    "date": "2026-12-31",
    "topic": "美債殖利率",
-   "title": "2001年首次出現 10年期美債殖利率 年底逾5％",
+   "title": "美債殖利率升破 5% 壓抑美股 市場緊盯聯準會議事錄",
+   "source_name": "Yahoo股市",
+   "source_url": "https://news.google.com/rss/articles/CBMi3AJBVV95cUxOMUNHRTRrdlRBUFY5SXJsbWgySmtqVFVIaXhWNl9yVjJCcVg0Wml6R0ptblNBNUhrRlVFZEdLTWJTT180WVAxamlTaktiMUg0QlU0ZE5YNnJlM0VLTjNmNFpFcTB5bEhGZ1lGRWFya1gxWGFDN1NPQkRpRloyRUwtcTJaWEtvSHZmcUNvZmxObHRXS2hzdWlvN2NKaWVNTXExbGVtRU5QM2xKVHFzMkx0QTRBbHExeUdlMzVuOU12YnpMV1NZNHN1Y05lS0kwb0dxQzFoclVZejQtUmhfd3VmazFHcjQyUXBzX2tmc2x5OGpuWjg1Wm5WekkxLU5LSFRjZFQ4M2d1bmRTOGdtSkQ2QUxGOUdiUFhwRUNLNmd4YnBiRWN3NjdxQmVsMEtpc0hnYzUzZUNBRW5tSXlxbVZYZWtYcTJ3dHFFbkRBUG5Rd2laWHRuZW0ySzVIY0I?oc=5"
+  },
+  {
+   "id": "n10",
+   "date": "2026-12-31",
+   "topic": "美債殖利率",
+   "title": "2001年來首次出現 10年期美債殖利率 年底逾5％",
    "source_name": "工商時報",
    "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4tSENSbHptdUR6bGRST3JaT3NXZXhKX0lOdGJ1SFU1VExvZ25USklzemZXYkZNUk9sTTlkd0g3ODdVeTFfREVXRUxsZUUxa3JYemJyOFBZY2JRS1JkRmVv?oc=5"
   },
   {
-   "id": "n2",
-   "date": "2026-12-30",
-   "topic": "全球股市",
-   "title": "【創辦人撰文】三大循環同步趨緩，2027 全年展望：利率與流動性成關鍵！",
-   "source_name": "MacroMicro",
-   "source_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPOG9iTVdhQ2pNUTh2SVFaaGc4ek4yWmhjMHgtYWplMzNsN1FhV2c1MHhVZk5zU09IRjA0Snc1czJycF9BbFg3SjJZbWozTVdONm9ibUUydzFjYjZTMDgwZnlJb01tOXVqWThtS1AzNmlQX2IxNHhZMkd4VzU3bHd6ZmgtVVAtVDFkYXJkYTFZWkNoQldNUTNlbHF6YTVDTWpMX29PVllQU1haS2lkWFBnaEZCSVJtUDBKMktTMk9LRk1zMk5DNTh6UUgtc1lrc0dTZktfdHhwSGtCc3FUdjVjMWhHX05nS1pxckJNRk03aWdxRXBp?oc=5"
-  },
-  {
-   "id": "n11",
-   "date": "2026-12-30",
-   "topic": "美債殖利率",
-   "title": "美債殖利率衝破5%壓制避險買盤 金價反彈失利恐測3500美元",
-   "source_name": "Yahoo股市",
-   "source_url": "https://news.google.com/rss/articles/CBMi-AJBVV95cUxOQ3dNLTNmNi1iWnpvUFlKZ3hLcTkxQ1hhbXhLYjBteGN3NFNFTk1oRndoNDV5aGE3TnFXN0k2cTRzTHNtcjBxOVJFaThZb2lPdU16ZFRHYUlNb1ZjY3FJSEI5YUFNZGthT094bmVKUkZ3d2dITVVxWlVaSjhEdDExYnNUaWNQWmhibXdaNXRhaUQyZG9GU1lkOWI4TUlSQTMtVDZlMG13djRiLVJvUEJRTURYYU1uMVd4aVlNNzNWQ2hhcmZTQUlKNENUNHU1Y0h5eFJwOEZlY1FySThuMFd5Qy1XRW5LY2xkVHlBZ2FfQlNDNXBjdU9xWkVWeU9uVGcxNHB0NHpucFg2a2ZVdUg1dzRycUJ3M2d4Z1NwdFY1WkVqcGo3VjAwYzN0WlMwNzR2aFhQLUJucWdHM0hHbkhJampaX2V5RVEySFllSjExTm0zM2hqUTNUcWphdnBXdVRvcVNGQVBFVnNnMk1OY0NBbEMwWXFYcU5R?oc=5"
-  },
-  {
    "id": "n12",
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "topic": "美債殖利率",
-   "title": "《美債》地緣衝突添通膨疑慮 殖利率全面走揚 - 頭條新聞 - 新聞",
-   "source_name": "MoneyDJ理財網",
-   "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOWWRvTGZ6S0wxODdvVkR1T3lCZVNGSEFMcDladms1cERSTE5vcVdjSG1PLXZGLUcwMVhxOUYyNkphTlpsVk9vMDdaNnVFdGhfbjVLVkJnZzgxeFdoQ01ZazJxSkZoVzZzV0ptV2RwR1FYRU5HdHB2ZEhqMnExcUVkdXh6QUp4akpQN202aUU5eGkwZw?oc=5"
+   "title": "破5％！美債殖利率預計在年底創下25年新高",
+   "source_name": "自由財經",
+   "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB5WUFNdjB3dWpZcUJXSlV0MWZGSERwQ2hhTWxaeTVWRmMxWDlLdTVUeGJBSW01Y0dCUWh4cURyc3UzNDd1WmxvUFo4TE42c0RDekJBWS01YzdlbkNIYTZv0gFkQVVfeXFMTUxTNG9DUXAxTk1SUVV2WEhmNHJvcm1lb2xzN1RvVTNLSFR5NFdXcVM1X0RIOFdDSUZBYURyeDlmaWFHbUMwY1hGc0xPdzJmMWJHSXcwLVFrejh2Nkl4VFgwQXMzNg?oc=5"
   },
   {
    "id": "n13",
+   "date": "2026-12-31",
+   "topic": "AI",
+   "title": "AI股拋售潮重創對沖基金，全年回報率或創2022年以來新低",
+   "source_name": "群益期貨",
+   "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQa09WdFdqYkloSnZwN0ZrczVfX0RSbHhraFctY2s5MW5fNi03a3A5Wjg1aUppQVpFQTdKVnNYY1dCaVZMcXdXeXdTa21QRWFodWNqWWEtY3l5TlZaTC1aTkFXZWxUWElXVzFyWmhlQjlTdU9Ud0IzdEQ3YVJ0RWdnTVhWYW0ybFQ1UmNQZTFmWQ?oc=5"
+  },
+  {
+   "id": "n15",
+   "date": "2026-12-31",
+   "topic": "AI",
+   "title": "金融时报：受下半年AI股抛售拖累，对冲基金今年或创2022年以来最差表现",
+   "source_name": "TradingView",
+   "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE54ZGtLdlRHWURpM2FkMjVlT1g4X1NUa1lWbWlsbUx5dUlYQ2o4emFYY2pES3RHVFdlYUg2MkVaeW5DSzd1ZmdJSzNoQ1RTcEtHOGhtYTN1YkFjdWM5YzBYa2FGYWZYZw?oc=5"
+  },
+  {
+   "id": "n14",
    "date": "2026-12-30",
    "topic": "AI",
    "title": "標普500出現逾一年首見死亡交叉！美債殖利率衝破5.1%、AI股遭拋售",
@@ -65,7 +81,7 @@
    "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5KUUY5T09rcWZwWHdleTFybDI5MjZ1Qkp5T3VJRE5hOFptZkhHbGNlVXRFT3ktSEVCWGx5bEdHR0syd1Utdlo4dlNiNDlRbUk?oc=5"
   },
   {
-   "id": "n15",
+   "id": "n16",
    "date": "2026-12-30",
    "topic": "AI",
    "title": "【即時新聞】AI概念股WhiteFiber(WYFI)單日重挫逾10%，轉型與融資風險浮現引發拋售潮！-川爺講美股",
@@ -76,25 +92,9 @@
    "id": "n17",
    "date": "2026-12-30",
    "topic": "台股",
-   "title": "三大法人買賣超 – 外資買超(2891)中信金、(2383)台光電，投信買超(3036)文曄、(8299)群聯，法人合計買超26.31億元",
-   "source_name": "永豐金證券",
-   "source_url": "https://news.google.com/rss/articles/CBMi0gRBVV95cUxOdEgxWDZVLU9RZG9ldk9sOGxSUEhDNVhXLXdGTWpqZldXYXVaSVprbzFJczJBQU1ocWtHdFRwMW0tb0NfTWtKX1RfTTVtTVA2VkVRLUJMU1kzODJtWElRdXZLRDhWc25BY3lsNTZ3cTRxeTNscmc1THUxRnJtZnRvdnNMQU9QRkVrMnRBQzBXQVZLQnpHRWU0YS1WU2Z1NWZuMDItUmtGb0NzM29mYzlRbzM2NnZVc21yLVZnc3FSUFZIMy02cU5SSFM2LUl2OEQzNTJReVAwS0hQZWtick5xUjhyc2tHQ0daSDZjeXV6ZFh3ZW1nQ2E2bUg3aHNRbE1EeTdKTFQ5b1ZwM1VCRG1VUW9YTkhpY3dLZldYLTVKZzJLSmttYU5pUjVlUS1WRlVyd2VYZEczTGV1WFZPV2NUand0dFRidGZjVFlra3hhUFRQNEV5NlM5cS1PTFMyT3c2SzUzUHZqNUJXcXNjYl9NRnZ5Z2xwbmhZYndVdWxDU21rTS1yNV9wQTVvTUxzRWk4N3BVb0ZTT1lpS010QkxidDRsTnB0Y2lIcDI1NUl4eFdER1pIamJIX3BXRFJQZGR2Q3c2bzNldDFDZXFrYXBES25XakxzVHF1WW5DcGFuYUctUEdKMl8xT0dIa3NNbERHM1l0eEtWMy1ZX24tbHZlR1FXV28wS3JTaUJHSGVFMlo5eDNlRmczNm9scEY2bTJQOTV3Q3U0R051M1N1YVJQRXcwemZ5S0RHVGVtNDMyMGlrZVVLY05kZ0o0bHVnMTRVVEE?oc=5"
-  },
-  {
-   "id": "n18",
-   "date": "2026-12-30",
-   "topic": "台股",
    "title": "【Follow法人】外資封關前夕賣超164億元！重砍00406A近20萬張 反手買華南金、遠傳",
    "source_name": "Yahoo股市",
    "source_url": "https://news.google.com/rss/articles/CBMizwNBVV95cUxONGtadEh2TV82UnQ0bnRFVnJXX2M1aXluMFJkbDczRHFGTE5sU1lmeUVXQlRBN0tjWWstaEVzeXExX2JtUXIyTjMzSU1WaGFXd3Uwd2FTQUh5dGszcVh2dWRYN3NsU0xKUmhsUFc1N1ZsOHg5YTQtSVVBX3pfbU5TbWRlby1ZWHdDUEtWYWFKNmo5VTFfbjNTVlpfZ1V4c2llQ0FFd2NMSmtmWEc4WVI3MUk5UExfUjRFTzd3QUY0eXRxN1dSR2VUTmllenZFS0ZDZGNoUTc5WDBmeklrUTdJdV9RSDJob2l5OXpqQ1NVaUN6NzE3U24wQmllV3hYTXBRZU13MFJtVWtyRlk0YW5vcU9USmdrMlF0Z1RDUUg5RVlFQUZrY3FlbHgyUzY2X202eDJhcURoY29xRjE0dEZrcmNxSk55eHQ1d2JGblBQSmxaS2FwOWhfZ2o2czUySWxnWHlEUDFWWDN6NFQyWmVJU2hjd1dkcTA0VHNqazk0LXJEejVKZHdUemRkbkhVLUY2SUR2ai1RajdpNWlubVc2NGpoRXVoWkVzb0V4Qm92dk1vUXhNUl9oVW9aOXU1TkJkQVlWMGF6cmkxdjNSLVJj?oc=5"
-  },
-  {
-   "id": "n20",
-   "date": "2026-12-30",
-   "topic": "台股",
-   "title": "外資賣超164億元 賣超這檔 ETF 高達19.66萬最多",
-   "source_name": "經濟日報",
-   "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB5V0NaRXZSc0RiRWFfd185TlM5SUVIbDNEV0JzMDN6UkRYZDh2WXNUOURzM3VDZ0ZGdnRjbmxSNGNRME1ZM0xhc1JrelM5NDIyOFE5czhvOWIxUdIBX0FVX3lxTE9MdmJWTWI2VjMwUW1DVkpWY1VRZFQxcEM3UjhvaERyTjZyS25qaEpvWkdnRXFLSzlpTjdRRlJjY2NKbXU0R2MtUkZGTVhZb2dqR0E5aXFmeWZzRDhyZkI0?oc=5"
   }
  ]
 }

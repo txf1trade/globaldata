@@ -380,6 +380,15 @@
    "source_url": "https://www.cmegroup.com/trading/energy/"
   },
   {
+   "id": "auto_hol_XTAI_2027-02-02",
+   "date": "2027-02-02",
+   "tw_time": "全日",
+   "region": "台灣",
+   "event": "台股休市",
+   "why": "台股與台指期休市，留意休市期間國際市場變化，復市開盤可能跳空",
+   "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
+  },
+  {
    "id": "auto_earn_AMD_2027-02-02",
    "date": "2027-02-03",
    "tw_time": "05:00（美股盤後）",
@@ -395,6 +404,15 @@
    "source_url": "https://finance.yahoo.com/quote/AMD/",
    "forecast": "EPS 2.94 美元",
    "prev": "上季EPS 2.09 美元"
+  },
+  {
+   "id": "auto_hol_XTAI_2027-02-03",
+   "date": "2027-02-03",
+   "tw_time": "全日",
+   "region": "台灣",
+   "event": "台股休市",
+   "why": "台股與台指期休市，留意休市期間國際市場變化，復市開盤可能跳空",
+   "source_url": "https://www.twse.com.tw/zh/trading/holiday.html"
   },
   {
    "id": "auto_earn_GOOGL_2027-02-03",
