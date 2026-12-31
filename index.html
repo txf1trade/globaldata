@@ -124,7 +124,7 @@ select { font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 8px; 
 .fc { font-weight: 600; }
 tr.pastev td.t, tr.pastev td.n, tr.pastev .event { opacity: .55; }
 .cal tr.sep { display: block; cursor: default; padding: 0; border-bottom: 0; }
-.cal .ed-mode4 button { font-size: 13px; padding-left: 2px; padding-right: 2px; white-space: nowrap; }
+.ed-mode4 button { font-size: 13px; padding-left: 2px; padding-right: 2px; white-space: nowrap; }
 tr.sep td { display: block; }
 tr.sep td { padding: 10px 0 2px; font-size: 12px; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--line); letter-spacing: .05em; }
 .act { font-weight: 700; color: var(--fg); background: var(--track); padding: 0 4px; border-radius: 4px; }
@@ -735,7 +735,7 @@ $('reload').addEventListener('click', loadAll);
     const st = $('ed-stocks'); st.replaceChildren();
     orderedStocks().forEach((r) => st.append(row(r.id, r.name, LAYOUT.hiddenStocks.includes(r.id), 'stocks')));
     st.classList.toggle('locked', LAYOUT.stockMode !== 'custom');
-    document.querySelectorAll('.ed-mode button').forEach((b) => b.classList.toggle('on', b.dataset.mode === LAYOUT.stockMode));
+    document.querySelectorAll('.ed-mode [data-mode]').forEach((b) => b.classList.toggle('on', b.dataset.mode === LAYOUT.stockMode));
   }
   function commit() { saveLayout(); applySections(); drawEq(); }
   // 用手指按住 ≡ 拖拉：移動時跟上下一列比較位置後交換
@@ -762,7 +762,8 @@ $('reload').addEventListener('click', loadAll);
       handle.addEventListener('pointermove', move); handle.addEventListener('pointerup', up); handle.addEventListener('pointercancel', up);
     });
   }
-  document.querySelectorAll('.ed-mode button').forEach((b) => b.addEventListener('click', () => {
+  // 只綁「主要股市排序方式」的按鈕（有 data-mode），不要動到設定頁的其他按鈕
+  document.querySelectorAll('.ed-mode [data-mode]').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.mode === 'custom' && LAYOUT.stockMode !== 'custom') LAYOUT.stocks = orderedStocks().map((r) => r.id); // 從目前看到的順序開始調整
     LAYOUT.stockMode = b.dataset.mode; commit(); render();
   }));
