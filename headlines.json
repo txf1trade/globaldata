@@ -1,6 +1,14 @@
 {
  "rows": [
   {
+   "id": "n16",
+   "date": "2027-01-01",
+   "topic": "AI",
+   "title": "中港股2026逆勢收黑 中企AI股遭拋售",
+   "source_name": "新唐人電視台",
+   "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1aMU1EOVI5SVNqaXJqMUVsenctaDQ5c0h1THY4TVZGSkpzU0dRZlBadW82aExCSWM2czRjUGpkNWdBU3lpQzJOQjFyZHBSOWJZaUdkVzlUSjRYVEhhVlBSOdIBZkFVX3lxTE1mV0c3Zjc4SGU0ckNZM0RESW93WllEdzlCeGJOSS1iWnFxT1dqWThBN0xVVlhMTTdDTFFxMnB1Z1FrVnc2dGxHYW4xV180QTBBd2U2SnNxUGpWS3hENFlpYTZ1ZkdwQQ?oc=5"
+  },
+  {
    "id": "n1",
    "date": "2026-12-31",
    "topic": "全球股市",
@@ -20,12 +28,12 @@
    "id": "n6",
    "date": "2026-12-31",
    "topic": "聯準會",
-   "title": "升息1碼還不夠？Fed會議紀要曝兩官員曾考慮升2碼 四大重點一次看",
+   "title": "聯準會明年只升息兩次，都算好消息了？",
    "source_name": "鉅亨網",
-   "source_url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5vdklFVTdWdWw2X3I5d2NIMlJPT2d0VU1XZktzZEo4ZGJ3cnJqWlJyR0h6dnJYb0ItdUlKNGhRRTBBOWJZa2hkTlZKRQ?oc=5"
+   "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE11Y1RSWUVZdWdiVC1LRlZUTU5qOFdjSGxpZjc5MWVsdTNmV2pnbmdaY3NudGF6cXRGcWJnN0pPazNrM1NhVlBSRkE4c1lGNlE?oc=5"
   },
   {
-   "id": "n7",
+   "id": "n8",
    "date": "2026-12-31",
    "topic": "聯準會",
    "title": "聯準會官員憂通膨壓力持續2027年可能再升息兩次| 國際",
@@ -49,7 +57,7 @@
    "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4tSENSbHptdUR6bGRST3JaT3NXZXhKX0lOdGJ1SFU1VExvZ25USklzemZXYkZNUk9sTTlkd0g3ODdVeTFfREVXRUxsZUUxa3JYemJyOFBZY2JRS1JkRmVv?oc=5"
   },
   {
-   "id": "n12",
+   "id": "n11",
    "date": "2026-12-31",
    "topic": "美債殖利率",
    "title": "破5％！美債殖利率預計在年底創下25年新高",
@@ -73,28 +81,20 @@
    "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE54ZGtLdlRHWURpM2FkMjVlT1g4X1NUa1lWbWlsbUx5dUlYQ2o4emFYY2pES3RHVFdlYUg2MkVaeW5DSzd1ZmdJSzNoQ1RTcEtHOGhtYTN1YkFjdWM5YzBYa2FGYWZYZw?oc=5"
   },
   {
+   "id": "n2",
+   "date": "2026-12-30",
+   "topic": "全球股市",
+   "title": "【創辦人撰文】三大循環同步趨緩，2027 全年展望：利率與流動性成關鍵！",
+   "source_name": "MacroMicro",
+   "source_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPOG9iTVdhQ2pNUTh2SVFaaGc4ek4yWmhjMHgtYWplMzNsN1FhV2c1MHhVZk5zU09IRjA0Snc1czJycF9BbFg3SjJZbWozTVdONm9ibUUydzFjYjZTMDgwZnlJb01tOXVqWThtS1AzNmlQX2IxNHhZMkd4VzU3bHd6ZmgtVVAtVDFkYXJkYTFZWkNoQldNUTNlbHF6YTVDTWpMX29PVllQU1haS2lkWFBnaEZCSVJtUDBKMktTMk9LRk1zMk5DNTh6UUgtc1lrc0dTZktfdHhwSGtCc3FUdjVjMWhHX05nS1pxckJNRk03aWdxRXBp?oc=5"
+  },
+  {
    "id": "n14",
    "date": "2026-12-30",
    "topic": "AI",
    "title": "標普500出現逾一年首見死亡交叉！美債殖利率衝破5.1%、AI股遭拋售",
    "source_name": "鉅亨網",
    "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5KUUY5T09rcWZwWHdleTFybDI5MjZ1Qkp5T3VJRE5hOFptZkhHbGNlVXRFT3ktSEVCWGx5bEdHR0syd1Utdlo4dlNiNDlRbUk?oc=5"
-  },
-  {
-   "id": "n16",
-   "date": "2026-12-30",
-   "topic": "AI",
-   "title": "【即時新聞】AI概念股WhiteFiber(WYFI)單日重挫逾10%，轉型與融資風險浮現引發拋售潮！-川爺講美股",
-   "source_name": "CMoney投資網誌",
-   "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQdTQtVElYOTB4dkdoTFNzRzIwU0dLTlNjVndiZldsandRV2psVnJEd2ZYX3pWdkliWG14cmNqQWYwYVBRbkF0NklaOTZ3MllKSHBPZVFCcV9ySE5RNF9rcnJ1NmNrZ2VDcldIUE1WZGlhY1k5TDFQUEJMV25TdGNoNnNwaw?oc=5"
-  },
-  {
-   "id": "n17",
-   "date": "2026-12-30",
-   "topic": "台股",
-   "title": "【Follow法人】外資封關前夕賣超164億元！重砍00406A近20萬張 反手買華南金、遠傳",
-   "source_name": "Yahoo股市",
-   "source_url": "https://news.google.com/rss/articles/CBMizwNBVV95cUxONGtadEh2TV82UnQ0bnRFVnJXX2M1aXluMFJkbDczRHFGTE5sU1lmeUVXQlRBN0tjWWstaEVzeXExX2JtUXIyTjMzSU1WaGFXd3Uwd2FTQUh5dGszcVh2dWRYN3NsU0xKUmhsUFc1N1ZsOHg5YTQtSVVBX3pfbU5TbWRlby1ZWHdDUEtWYWFKNmo5VTFfbjNTVlpfZ1V4c2llQ0FFd2NMSmtmWEc4WVI3MUk5UExfUjRFTzd3QUY0eXRxN1dSR2VUTmllenZFS0ZDZGNoUTc5WDBmeklrUTdJdV9RSDJob2l5OXpqQ1NVaUN6NzE3U24wQmllV3hYTXBRZU13MFJtVWtyRlk0YW5vcU9USmdrMlF0Z1RDUUg5RVlFQUZrY3FlbHgyUzY2X202eDJhcURoY29xRjE0dEZrcmNxSk55eHQ1d2JGblBQSmxaS2FwOWhfZ2o2czUySWxnWHlEUDFWWDN6NFQyWmVJU2hjd1dkcTA0VHNqazk0LXJEejVKZHdUemRkbkhVLUY2SUR2ai1RajdpNWlubVc2NGpoRXVoWkVzb0V4Qm92dk1vUXhNUl9oVW9aOXU1TkJkQVlWMGF6cmkxdjNSLVJj?oc=5"
   }
  ]
 }
